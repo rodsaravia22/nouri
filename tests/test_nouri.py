@@ -43,8 +43,8 @@ def test_inicializacion(app):
         assert not db.execute("PRAGMA foreign_key_check").fetchall()
         assert len(productos()) >= 500
         assert len({p["categoria"] for p in productos()}) == 11
-        assert db.execute("SELECT COUNT(DISTINCT receta_id) FROM ingredientes").fetchone()[0] == 5
-        assert db.execute("SELECT COUNT(*) FROM recetas").fetchone()[0] == 5
+        assert db.execute("SELECT COUNT(DISTINCT receta_id) FROM ingredientes").fetchone()[0] == 60
+        assert db.execute("SELECT COUNT(*) FROM recetas").fetchone()[0] == 60
 
 
 def test_agregar_y_sumar(cliente, app):
@@ -125,6 +125,6 @@ def test_navegacion(cliente, ruta):
     assert f'href="/{ruta}"' in cliente.get("/").text
     pagina = cliente.get("/" + ruta)
     assert pagina.status_code == 200
-    assert "En desarrollo" in pagina.text
+    assert ("En desarrollo" in pagina.text) == (ruta not in {"recetas", "planificador"})
     assert 'href="/despensa"' in pagina.text
     assert 'href="/"' in pagina.text
