@@ -86,3 +86,26 @@ Se añadieron leche, tomate y espinaca y se simularon las entregas. No hubo desb
 ### Límites
 
 Prototipo local de un hogar. Los datos de entrega permanecen en SQLite, por lo que se deben usar datos ficticios. Los precios son ejemplos y muchas fichas comparten el precio de referencia del catálogo. Las fichas sin foto muestran un icono. No hay cobro, despacho, ubicación ni actualización de precios externos. Las capturas corresponden a Edge en dos anchos y no certifican otros navegadores o dispositivos físicos.
+
+## Cierre local de la fase 3
+
+14 de diciembre de 2026 · Diego Toro · feature/market-delivery. La primera ejecución de cierre dio 82 pruebas aprobadas en 46,20 s. Una consulta adicional a /pedidos/9223372036854775808 reprodujo un OverflowError. Se añadió una comprobación de rango antes de consultar SQLite. Tras reiniciar Flask, el pedido 1 y el mercado respondieron 200 y la consulta fuera de rango devolvió 404.
+
+Ejecución final con Python 3.12.0 y pytest 8.4.2 mediante `.venv/Scripts/python.exe -m pytest --tb=short -ra`. **87 aprobadas en 63,34 s**. Se ejecutaron 28 casos de test_nouri, 33 de test_presentaciones, 13 de test_recetas y 13 de test_mercado.
+
+| Requisito | Comprobación adicional | Resultado |
+|---|---|---|
+| RF07 | test_catalogo_completo | 58 páginas, 686 identificadores únicos, sin omisiones. |
+| RF08 y RF10 | test_pedido_inexistente | GET y POST con 0, 999 ausente y 2 elevado a 63 devolvieron 404. |
+| RF07 y RF09 | test_precio_y_recepcion_concurrente | Ficha de ensayo de 500 g a Bs 10 más Bs 10 de envío. Dos sesiones enviaron la recepción simultáneamente. Hubo una acreditación y el saldo pasó de 100 g a 600 g. |
+
+La base del usuario se consultó en modo de solo lectura. Se contaron 686 fichas, 650 comprables en la simulación, 36 restringidas y 60 recetas. SQLite informó integridad correcta y cero errores de claves externas.
+
+En Edge se repitió el recorrido sobre una base independiente inicialmente vacía. La búsqueda PIL y Tetra Pak dio una ficha. Cada compra de leche, tomate y espinaca sumó Bs 43,50 más Bs 10 de envío. Tras las dos entregas se observaron dos pedidos entregados, seis acreditaciones, 8 L de leche, 2 kg de tomate y 500 g de espinaca. Las seis vistas de la tabla anterior y estas dos se capturaron de nuevo en ambos anchos sin desbordamiento horizontal del documento.
+
+| Pantalla | Escritorio | Móvil |
+|---|---|---|
+| Búsqueda filtrada | [1280 px](docs/busqueda-1280.jpg) | [360 px](docs/busqueda-360.jpg) |
+| Pedido entregado | [1280 px](docs/entregado-1280.jpg) | [360 px](docs/entregado-360.jpg) |
+
+La prueba móvil empleó una ventana de Edge de 360 px. El recorrido de planificación se comprobó con el cliente de Flask. La integración en develop y la publicación permanecen pendientes. Administración, autenticación de usuarios, temporizadores y PWA quedan fuera del cierre.

@@ -98,3 +98,9 @@ Python, Flask, Jinja2, HTML5, CSS3, JavaScript vanilla cuando sea necesario, SQL
 ## Flujo de trabajo
 
 La versión estable vive en `main`. Los módulos se integran en `develop`. La primera rama de trabajo es `feature/pantry`. Diego trabaja sobre las dos primeras fases integradas en `develop`. Se creará `release/v1.0.0` únicamente tras integrar y validar la aplicación. Consulta el [plan de integración](PLAN.md#integración).
+
+## Revisión de la fase 3
+
+Con Flask en ejecución, abre /mercado, busca PIL y selecciona Tetra Pak. Al pulsar Buscar aparece la leche de 1 L. Agrega cuatro envases a un carrito vacío y verifica Bs 32 de productos y Bs 10 de envío. Completa la entrega con datos ficticios. La confirmación final suma cuatro litros al saldo anterior. Usa una copia de la base para ensayos que no quieras conservar.
+
+La base actual usa la versión 4. Consulta la [guía de migración](INTEGRACION.md) y las [pruebas y capturas](VALIDATION.md#cierre-local-de-la-fase-3). La revisión corresponde a la rama local de Diego y la integración en develop sigue pendiente.

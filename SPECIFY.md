@@ -62,3 +62,9 @@ Los criterios siguientes describen resultados esperados. Su ejecución queda pen
 ## Fase 3 · Precisiones de aceptación
 
 Para RF06 y RF07 se compran presentaciones completas. Si faltan 1500 ml y se eligen envases de 1000 ml, se proponen dos. El precio corresponde al envase del catálogo. No se fracciona una bolsa cerrada. Para RF08 y RF09 se amplía el seguimiento a cuatro etapas manuales. Confirmar, preparar y despachar dejan intacta la despensa. Solo la recepción acredita. Todos los pagos y entregas son simulados.
+
+## Criterios de cierre de RF07–RF10
+
+- RF07. Recorrer todas las páginas debe devolver cada ficha disponible una vez, incluidas las restringidas solo para consulta.
+- RF08 y RF10. Una consulta o transición de un pedido inexistente, incluso fuera del rango entero de SQLite, devuelve HTTP 404.
+- RF09. Dos sesiones que confirmen simultáneamente el mismo pedido deben dejar una sola recepción por ficha y el mismo saldo que una confirmación individual.

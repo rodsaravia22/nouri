@@ -38,3 +38,7 @@ Implementación en `feature/pantry` con revisión visual aprobada y [validación
 | R01 | Preparar versión y revisar instrucciones | RF01–RF10 | release/v1.0.0 | Equipo | I01 | Repetir instalación y pruebas, solicitar aprobación de publicación | Pendiente |
 
 **Orden de integración.** Compartir A01–A04 en develop antes de iniciar los módulos dependientes. Integrar J03 antes de A06 y M02. La autorización para implementar y la autorización para publicar se gestionan por separado.
+
+## Cierre local de M01–M05 · Diego Toro
+
+El 14 de diciembre de 2026 se repitieron los casos de mercado, planificación y despensa en feature/market-delivery. M01 y M04 incluyen ahora el caso de 500 g y dos confirmaciones simultáneas. Véase el [informe de cierre](VALIDATION.md#cierre-local-de-la-fase-3). I01 y R01 siguen pendientes del equipo.
