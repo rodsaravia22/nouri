@@ -8,6 +8,8 @@ from .importar import poblar
 def conexion():
     if "db" not in g:
         g.db = sqlite3.connect(current_app.config["DATABASE"])
+        # El titular lo resuelve Flask, nunca un campo del formulario.
+        g.db.create_function("titular", 0, lambda: g.usuario["id"] if g.get("usuario") else None)
         g.db.row_factory = sqlite3.Row
         g.db.execute("PRAGMA foreign_keys = ON")
     return g.db

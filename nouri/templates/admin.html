@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% from 'tienda.html' import token with context %}
+{% block contenido %}
+<div class="row titulo"><h1>Administración</h1><a class="link" href="/perfil">Mi perfil</a></div>
+<div class="chips secciones">{% for ruta,etiqueta in secciones.items() %}
+<a href="/admin/{{ ruta }}" {% if ruta==seccion %}aria-current="page"{% endif %}>{{ etiqueta }}</a>
+{% endfor %}</div>
+{% if seccion=='resumen' %}
+<section class="reloj"><small>Ventas simuladas · Todos los pedidos con envío</small>
+<b>{{ ventas.importe|bs }}</b><span>Promedio {{ ventas.promedio|int|bs }} por pedido</span></section>
+<div class="indicadores">
+{% for titulo,n,nota in [('Usuarios',usuarios.total,(usuarios.activos or 0) ~ ' activos'),('Productos',productos.total,productos.activos ~ ' en venta'),('Pedidos',ventas.pedidos,(ventas.abiertos or 0) ~ ' en curso'),('Entregados',ventas.entregados or 0,(ventas.recibidos or 0) ~ ' recibidos')] %}
+<section class="card bloque"><small>{{ titulo }}</small><h2>{{ n }}</h2><small>{{ nota }}</small></section>
+{% endfor %}
+</div>
+<div class="duo">
+<section class="card bloque"><h2>Más pedidos</h2>{% for p in top %}<p>{{ p.nombre }} · {{ p.n }}</p>{% else %}<p>Aún no hay ventas simuladas.</p>{% endfor %}</section>
+<section class="card bloque"><h2>Actividad reciente</h2>{% for a in cambios %}<p>{{ a.accion }} · {{ a.destino }}<small>{{ a.nombre }} · {{ a.instante }} UTC</small></p>{% else %}<p>Sin cambios registrados.</p>{% endfor %}</section>
+</div>
+{% else %}
+<form class="buscar"><button aria-label="Buscar">{{ icon('search') }}</button><input name="q" aria-label="Buscar en administración" placeholder="Buscar en {{ seccion }}" value="{{ q }}"></form>
+{% for f in filas %}
+<details class="card bloque gestion">
+<summary>
+{% if seccion=='productos' %}{{ f.nombre }} {{ f.marca }} · {{ medir(f.contenido,f.unidad_base) }} · {{ f.precio_centavos|bs }} {{ '· Inactivo' if not f.disponible }}
+{% elif seccion=='usuarios' %}{{ f.nombre }} · {{ f.rol }} · {{ 'Activo' if f.activo else 'Suspendido' }}
+{% else %}#{{ f.id }} · {{ f.nombre }} · {{ etapas[4 if f.estado=='recibido' else f.etapa] }} · {{ f.total_centavos|bs }}{% endif %}
+</summary>
+{% if seccion=='usuarios' %}
+<p>{{ f.correo }} · Alta {{ f.creado }} UTC</p>
+{% if f.rol=='usuario' %}<form method="post" action="/admin/usuarios/{{ f.id }}">{{ token() }}
+<button class="btn" name="activo" value="{{ 1-f.activo }}">{{ 'Suspender acceso' if f.activo else 'Activar acceso' }}</button></form>{% endif %}
+{% elif seccion=='productos' %}
+<small>{{ f.sku }} · {{ f.categoria }} · {{ f.subcategoria }} · {{ f.formato }}</small>
+<form method="post" action="/admin/productos/{{ f.id }}" class="cuenta">{{ token() }}
+<div class="duo"><label>Nombre<input name="nombre" required value="{{ f.nombre }}" maxlength="100"></label>
+<label>Marca<input name="marca" value="{{ f.marca }}"></label>
+<label>Precio simulado en Bs<input name="precio" inputmode="decimal" required value="{{ '%d.%02d'|format(f.precio_centavos//100,f.precio_centavos%100) }}"></label>
+<label>Foto WebP local<input name="foto_local" value="{{ f.foto_local or '' }}"></label></div>
+<label><input type="checkbox" name="disponible" {% if f.disponible %}checked{% endif %}> Disponible</label>
+<button class="btn" name="accion" value="editar">Guardar cambios</button>
+<details><summary>Crear otra ficha para {{ f.ingrediente }}</summary>
+<small>Se usarán el nombre, marca, disponibilidad, foto y precio de arriba sin modificar la ficha original.</small>
+<label>Nuevo SKU<input name="sku" maxlength="90"></label>
+<label>Presentación<select name="formato">{% for op in f.opciones %}<option {% if op==f.formato %}selected{% endif %}>{{ op }}</option>{% endfor %}</select></label>
+<label>Contenido en {{ f.unidad_base }}<input name="contenido" value="{{ f.contenido }}"></label>
+<button class="btn" name="accion" value="variante">Crear ficha</button></details></form>
+{% else %}
+<p>{{ f.fecha }} · {{ f.ciudad }} · {{ f.pago }}</p>
+{% for l in lineas(f.id) %}<p>{{ l.cantidad }} × {{ l.nombre }} · {{ l.subtotal_centavos|bs }}</p>{% endfor %}
+{% for evento,momento in historial(f.id) %}<small>{{ evento }} · {{ momento }}</small>{% endfor %}
+{% endif %}
+</details>
+{% else %}<p class="vacio card">Sin resultados</p>{% endfor %}
+<div class="row">{% if pagina>1 %}<a class="link" href="?q={{ q|urlencode }}&pagina={{ pagina-1 }}">Anterior</a>{% endif %}
+{% if mas %}<a class="link" href="?q={{ q|urlencode }}&pagina={{ pagina+1 }}">Siguiente</a>{% endif %}</div>
+{% endif %}
+{% endblock %}

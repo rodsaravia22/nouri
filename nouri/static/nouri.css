@@ -53,7 +53,7 @@ footer,.nota { color:var(--gris); font-size:13px; text-align:center; margin:26px
 
 /* Inicio */
 .hero { margin-top:18px; border-radius:24px; padding:26px 16px; overflow:hidden; position:relative; isolation:isolate; background:#d4dfcc; color:var(--bosque) }
-.hero:before { content:""; position:absolute; inset:0 -32% 0 28%; z-index:-1; background:url(semana.png) center / cover; mask-image:linear-gradient(to right, transparent,#000 26%) }
+.hero:before { content:""; position:absolute; inset:0 -32% 0 28%; z-index:-1; background:url(semana.webp) center / cover; mask-image:linear-gradient(to right, transparent,#000 26%) }
 .hero h2 { font-size:clamp(27px,7.5vw,48px); line-height:1.08; letter-spacing:-.055em; margin-bottom:22px }
 .hero .btn { font-size:12px; padding:0 13px }
 .row { justify-content:space-between; gap:6px; margin:22px 0 10px }
@@ -70,7 +70,7 @@ i { background:#e5f0e1; width:42px; height:42px; color:var(--verde); border-radi
 .atajo:nth-child(3) i { background:#fbe8df; color:#ae5341 }
 .platos { grid-template-columns:repeat(3,71%); overflow:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding-bottom:5px }
 .platos a { scroll-snap-align:start }
-.plato { aspect-ratio:1.65; background:url(platos.png) calc(var(--pos)*50%) 50% / 306% auto }
+.plato { aspect-ratio:1.65; background:url(platos.webp) calc(var(--pos)*50%) 50% / 306% auto }
 .platos strong { justify-content:space-between; padding:15px; gap:4px }
 .opciones,.grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
 .opciones a { display:flex; align-items:center; gap:8px; padding:14px 10px; border-radius:14px; background:#ebefe6; font-size:13px; font-weight:700 }

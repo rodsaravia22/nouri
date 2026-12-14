@@ -9,7 +9,7 @@ bp = Blueprint("plan", __name__)
 
 
 def activo():
-    return conexion().execute("SELECT * FROM planes WHERE activo=1").fetchone()
+    return conexion().execute("SELECT * FROM planes WHERE usuario_id=titular() AND activo=1").fetchone()
 
 
 def fecha(valor):
@@ -48,14 +48,14 @@ def planificador():
             anterior = activo()
             if str(anterior["id"] if anterior else 0) != datos.get("plan"):
                 abort(409, "Cambió el plan. Recarga la página.")
-            plan = db.execute("SELECT id FROM planes WHERE inicio=? AND duracion=?",
+            plan = db.execute("SELECT id FROM planes WHERE usuario_id=titular() AND inicio=? AND duracion=?",
                               (inicio.isoformat(), dias)).fetchone()
-            db.execute("UPDATE planes SET activo=0 WHERE activo=1")
+            db.execute("UPDATE planes SET activo=0 WHERE usuario_id=titular() AND activo=1")
             if plan:
                 pid = plan["id"]
-                db.execute("UPDATE planes SET activo=1 WHERE id=?", (pid,))
+                db.execute("UPDATE planes SET activo=1 WHERE usuario_id=titular() AND id=?", (pid,))
             else:
-                pid = db.execute("INSERT INTO planes(inicio,duracion,activo) VALUES (?,?,1)",
+                pid = db.execute("INSERT INTO planes(usuario_id,inicio,duracion,activo) VALUES (titular(),?,?,1)",
                                  (inicio.isoformat(), dias)).lastrowid
             accion = datos.get("accion")
             mensaje = "Plan activo actualizado."
@@ -86,7 +86,7 @@ def planificador():
     hoy = datetime.now(timezone(timedelta(hours=-4))).date()
     inicio = fecha(request.args.get("inicio", actual["inicio"] if actual else hoy.isoformat()))
     dias = duracion(request.args.get("dias", str(actual["duracion"]) if actual else "7"))
-    plan = db.execute("SELECT * FROM planes WHERE inicio=? AND duracion=?",
+    plan = db.execute("SELECT * FROM planes WHERE usuario_id=titular() AND inicio=? AND duracion=?",
                       (inicio.isoformat(), dias)).fetchone()
     comidas = {p["fecha"]: p for p in db.execute("""SELECT d.*,r.nombre,m.icono,m.porciones
         FROM dias_plan d JOIN recetas r ON r.id=d.receta_id
@@ -103,4 +103,4 @@ def planificador():
     return render_template("plan.html", activo="planificador", dias=dias, inicio=inicio,
                            actual=actual, plan=plan, comidas=comidas, fechas=fechas,
                            seleccion=seleccion, recetas=recetas, rid=rid, tandas=tandas,
-                           guardados=db.execute("SELECT * FROM planes ORDER BY id DESC").fetchall())
+                           guardados=db.execute("SELECT * FROM planes WHERE usuario_id=titular() ORDER BY id DESC").fetchall())

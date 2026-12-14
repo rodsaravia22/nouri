@@ -31,7 +31,7 @@ def lista():
     datos = filtros()
     filas, mas = catalogo.buscar(datos, inventario=True)
     marcas = [r[0] for r in db.execute("SELECT DISTINCT marca FROM fichas WHERE marca<>'' ORDER BY marca")]
-    total = db.execute("SELECT count(*) FROM lotes").fetchone()[0]
+    total = db.execute("SELECT count(*) FROM lotes WHERE usuario_id=titular()").fetchone()[0]
     categorias = sorted({cat for cat, sub in TAXONOMIA})
     pagina = datos.pop("pagina")
     return render_template("despensa.html", activo="despensa", visibles=filas, total=total,
@@ -59,16 +59,16 @@ def modificar(accion):
                 lote = request.form.get("lote", type=int)
                 if "lote" not in request.form:
                     # Las antiguas solicitudes por producto sólo son inequívocas con una fila.
-                    filas = db.execute("SELECT id FROM lotes WHERE ficha_id=?", (codigo,)).fetchmany(2)
+                    filas = db.execute("SELECT id FROM lotes WHERE usuario_id=titular() AND ficha_id=?", (codigo,)).fetchmany(2)
                     if len(filas) == 1:
                         lote = filas[0][0]
                 if not lote or not 0 < lote < 2**63 or not db.execute(
-                        "SELECT 1 FROM lotes WHERE id=? AND ficha_id=?", (lote, codigo)).fetchone():
+                        "SELECT 1 FROM lotes WHERE usuario_id=titular() AND id=? AND ficha_id=?", (lote, codigo)).fetchone():
                     abort(404)
             if accion == "eliminar":
                 if request.form.get("confirmar") != "si":
                     abort(400)
-                db.execute("DELETE FROM lotes WHERE id=?", (lote,))
+                db.execute("DELETE FROM lotes WHERE usuario_id=titular() AND id=?", (lote,))
                 mensaje = "Presentación eliminada"
             else:
                 medidas = calcular(request.form, item)

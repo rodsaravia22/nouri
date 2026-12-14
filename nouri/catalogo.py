@@ -22,13 +22,13 @@ def productos():
 
 
 def saldos():
-    return dict(conexion().execute("SELECT producto_id, cantidad FROM despensa"))
+    return dict(conexion().execute("SELECT producto_id, cantidad FROM despensa WHERE usuario_id=titular()"))
 
 
 def para_recetas():
     return dict(conexion().execute("""
         SELECT f.producto_id,sum(l.total) FROM lotes l JOIN fichas f ON f.id=l.ficha_id
-        WHERE f.tipo='ingrediente' GROUP BY f.producto_id
+        WHERE l.usuario_id=titular() AND f.tipo='ingrediente' GROUP BY f.producto_id
     """))
 
 
@@ -38,21 +38,21 @@ def guardar(db, ficha_id, formato, contenido, cantidad, resto, lote=None):
         raise ValueError("El total supera nueve cifras.")
     if lote is not None:
         cambio = db.execute("""UPDATE lotes SET formato=?,contenido=?,cantidad=?,resto=?
-                            WHERE id=? AND ficha_id=?""",
+                            WHERE usuario_id=titular() AND id=? AND ficha_id=?""",
                             (formato, contenido, cantidad, resto, lote, ficha_id))
         if not cambio.rowcount:
             raise ValueError("Ese registro ya no existe.")
     else:
         igual = db.execute("""SELECT id,cantidad FROM lotes
-            WHERE ficha_id=? AND formato=? AND contenido=? AND resto=0 LIMIT 1""",
+            WHERE usuario_id=titular() AND ficha_id=? AND formato=? AND contenido=? AND resto=0 LIMIT 1""",
                            (ficha_id, formato, contenido)).fetchone()
         if igual and (igual["cantidad"] + cantidad) * contenido + resto <= MAXIMO:
-            db.execute("UPDATE lotes SET cantidad=cantidad+?,resto=? WHERE id=?",
+            db.execute("UPDATE lotes SET cantidad=cantidad+?,resto=? WHERE usuario_id=titular() AND id=?",
                        (cantidad, resto, igual["id"]))
         else:
-            db.execute("""INSERT INTO lotes(ficha_id,formato,contenido,cantidad,resto)
-                          VALUES(?,?,?,?,?)""", (ficha_id, formato, contenido, cantidad, resto))
-    total = db.execute("""SELECT cantidad FROM despensa WHERE producto_id=(
+            db.execute("""INSERT INTO lotes(usuario_id,ficha_id,formato,contenido,cantidad,resto)
+                          VALUES(titular(),?,?,?,?,?)""", (ficha_id, formato, contenido, cantidad, resto))
+    total = db.execute("""SELECT cantidad FROM despensa WHERE usuario_id=titular() AND producto_id=(
         SELECT producto_id FROM fichas WHERE id=?)""", (ficha_id,)).fetchone()[0]
     if total > MAXIMO:
         raise ValueError("El saldo del ingrediente supera nueve cifras.")
@@ -76,16 +76,18 @@ def recibir_linea(db, pedido, ficha_id, cantidad):
     item = db.execute("SELECT * FROM comerciales WHERE id=?", (ficha_id,)).fetchone()
     if not item or item["alcohol"] or type(cantidad) is not int or not 0 < cantidad <= MAXIMO:
         raise ValueError("Línea de recepción inválida")
+    if not db.execute("SELECT 1 FROM pedidos WHERE id=? AND usuario_id=titular()", (pedido,)).fetchone():
+        raise ValueError("Pedido ajeno")
     nuevo = db.execute("INSERT OR IGNORE INTO recepciones VALUES(?,?)", (pedido, ficha_id))
     if nuevo.rowcount:
         guardar(db, ficha_id, item["formato"], item["contenido"], cantidad, 0)
     return bool(nuevo.rowcount)
 
 
-def buscar(filtros, inventario=False, limite=12, tienda=False):
+def buscar(filtros, inventario=False, limite=12, tienda=False, gestion=False):
     campos = "c.*"
     origen = "comerciales c"
-    condiciones = ["1" if inventario else "c.disponible=1"]
+    condiciones = ["l.usuario_id=titular()" if inventario else ("1" if gestion else "c.disponible=1")]
     parametros = []
     if inventario:
         campos += ",l.id lote,l.formato envase,l.contenido neto,l.cantidad,l.resto,l.total"
@@ -116,7 +118,7 @@ def buscar(filtros, inventario=False, limite=12, tienda=False):
     if inventario:
         for p in resultados:
             suma = conexion().execute("""SELECT sum(l.total) FROM lotes l JOIN fichas f
-                ON l.ficha_id=f.id WHERE f.producto_id=?""", (p["producto_id"],)).fetchone()[0]
+                ON l.ficha_id=f.id WHERE l.usuario_id=titular() AND f.producto_id=?""", (p["producto_id"],)).fetchone()[0]
             if suma != p["total"]:
                 p["conjunto"] = mostrar(suma, p["unidad_base"])
     return resultados, len(filas) > limite
