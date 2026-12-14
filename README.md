@@ -6,7 +6,71 @@ Proyecto final universitario de Programación I para Bolivia. Nouri propone cone
 
 ## Estado
 
-Fase 1 · Documentación aprobada para publicación. La implementación de la base está autorizada y pendiente de las instrucciones de diseño y programación. Aún no hay aplicación ejecutable, dependencias fijadas ni pruebas funcionales. Las instrucciones de instalación se añadirán con la primera base ejecutable.
+Fase 1 · Base validada en `feature/pantry`, pendiente de revisión del equipo e integración en `develop`. Inicio y despensa funcionales. Recetas, planificador, mercado, carrito y pedidos muestran avisos de desarrollo. La inspiración culinaria procede de datos de ejemplo y aún no se calcula por coincidencia.
+
+[Validación y capturas](VALIDATION.md) · [Contratos de integración para Jorge y Diego](INTEGRACION.md)
+
+## Ejecutar en Windows
+
+Desde la raíz del proyecto en PowerShell, con Python 3.12 instalado, preparar el entorno una sola vez. La instalación inicial requiere internet.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Iniciar cada sesión con el siguiente comando y abrir [Nouri local](http://127.0.0.1:5050/). Detener con Ctrl+C. Es un servidor de desarrollo para un solo hogar.
+
+```powershell
+.\.venv\Scripts\python.exe -m flask --app nouri run --host 127.0.0.1 --port 5050
+```
+
+Para personalizar el saludo, definir `$env:NOURI_NOMBRE = "Jorge"` antes de arrancar. El nombre predeterminado es Alejandro. Recargar la página después de reiniciar el servidor para renovar la sesión de formularios.
+
+Ejecutar las pruebas independientes desde la misma carpeta.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+## Guía para la demostración
+
+1. En Mi despensa, elegir Agregar y buscar leche. Elegir Paquete de 1 L. Registrar tres completos y 250 ml en otro abierto. La tarjeta indica 3,25 L. Si ya quedaba leche en otra presentación, comprobar también el saldo conjunto.
+2. Agregar arroz, elegir Gramo para registrar una cantidad suelta o Bolsa para varios envases. Filtrar por Cereales, granos y pastas. Editar un registro, cancelar una eliminación y después confirmarla. El ingrediente sigue en el catálogo.
+3. Volver a Inicio. El contador refleja productos distintos con saldo positivo. Editar a cero conserva la fila sin contarla como disponible. El carrito muestra la cantidad de productos distintos registrados.
+
+## Cómo funciona
+
+- `nouri/__init__.py` crea Flask y registra las rutas de inicio y despensa. Los formularios usan un token de sesión para evitar solicitudes falsificadas.
+- `db.py` abre una conexión SQLite por contexto y activa claves foráneas. `schema.sql` y `seed.sql` crean la base inicial con cinco recetas. `v2.sql` y `importar.py` amplían el catálogo y conservan los saldos. Solo una instalación nueva carga ocho saldos ilustrativos. La base local `instance/nouri.sqlite3` está excluida de Git.
+- `catalogo.py` comparte productos, saldos y la función `sumar(db, producto_id, cantidad)`. Quien llama confirma la transacción completa. Esto permitirá que un pedido revierta todas sus líneas si una falla.
+- `despensa.py` y `medidas.py` convierten medidas compatibles a enteros de hasta nueve cifras. Las altas suman cantidades positivas. La edición sustituye un lote y el borrado requiere confirmación. Las consultas usan parámetros.
+- `inicio.py` consulta SQLite y sirve también las pantallas pendientes. Jinja2 genera HTML en `templates/`. En `static/`, CSS adapta el diseño y JavaScript abre el formulario, actualiza las unidades y pide confirmación. Se necesita JavaScript para los diálogos.
+- Las imágenes de estilo fotográfico son originales generadas con IA. La despensa carga WebP locales bajo demanda o un icono de categoría. Manrope se distribuye con su [licencia SIL OFL](nouri/static/Manrope-LICENSE.txt). La aplicación funciona sin servicios externos después de instalar las dependencias.
+
+## Origen y carga de fichas
+
+Catálogo educativo independiente de Hipermaxi. La revisión de sus [condiciones](https://informacion.hipermaxi.com/terminos-y-condiciones-generales/) y de la tienda pública de La Paz no identificó una exportación o API pública con permiso de reutilización masiva. No se copiaron sus fichas ni imágenes. El listado propio en `nouri/alimentos.txt` aporta 683 alimentos genéricos, con otra presentación de leche y dos ejemplos comerciales. Las referencias para el nombre y tamaño son [PIL](https://farmacorp.com/collections/leches/products/7771259753599) y [Coca-Cola Bolivia](https://www.coca-cola.com/bo/es/brands/coca-cola). Los SKU NOU son internos. Todos los precios iniciales son ilustrativos, incluso cuando aparece una marca. Las categorías de origen nacional o importado son ejemplos, sin certificación de origen ni disponibilidad por tienda.
+
+La carga inicial tiene 686 fichas, 11 categorías y 113 combinaciones categoría/subcategoría. Vegetales congelados se repite en dos categorías. Hay 146 fichas con imagen representativa y 540 con iconos. La búsqueda de la página consulta únicamente las existencias. Agregar abre el catálogo, con selección de marca por filtro o ficha.
+
+Usar SQLite con FTS5 y tablas STRICT. Antes de cambiar de versión detener el servidor y respaldar la base. La versión 2 conserva la tabla antigua como `respaldo_v1` y verifica la igualdad de saldos antes de confirmar. No usar la aplicación antigua para escribir en la base nueva.
+
+### Importación autorizada
+
+Revisar previamente los derechos, la clasificación y el destino alimentario humano de cada registro. Usar UTF-8, encabezado CSV separado por comas o lista JSON de objetos con esas mismas claves. Emplear una combinación admitida de categoría y subcategoría de `alimentos.txt`. Un ejemplo ficticio para una base de prueba sería
+
+```csv
+sku,nombre,marca,ingrediente,categoria,subcategoria,formato,contenido,unidad,unidad_base,precio_centavos,fuente,fecha
+PRUEBA-800,Leche de ejemplo,,Leche,Lácteos y huevos,Paquete,800,ml,ml,650,Ejemplo local,2026-12-14
+```
+
+```powershell
+.\.venv\Scripts\python.exe -m flask --app nouri importar .\catalogo.csv
+.\.venv\Scripts\python.exe -m flask --app nouri importar .\catalogo.json
+```
+
+Elegir un archivo. Usar precio entero por presentación en centavos de Bs. Opcionales: `foto_local` (nombre de un WebP autorizado ya presente en nouri/static), `disponible` (1 o 0) y `tipo` (directo para excluir un ingrediente). Se omiten duplicados, sin actualizar precios existentes. Un error revierte el archivo completo. Para cargas grandes preferir CSV, que se lee fila por fila. Los JSON se leen completos. No versionar archivos privados del proveedor.
 
 ## Equipo y responsabilidades previstas
 

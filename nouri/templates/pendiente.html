@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<section class="vacio card">
+  <i>{{ icon(icono) }}</i>
+  <small>En desarrollo</small>
+  <h1>{{ titulo }}</h1>
+  <p>{{ texto }} Esta función estará disponible próximamente.</p>
+  {% if activo=='mercado' %}<p><a href="/carrito">Mi carrito ({{ carrito }})</a> · <a href="/pedidos">Mis pedidos</a></p>{% endif %}
+  {% if activo=='planificador' %}<p><a href="?dias=7">Plan semanal</a> · <a href="?dias=30">Plan mensual</a></p>{% endif %}
+  <a href="/despensa" class="btn">Ir a mi despensa {{ icon('arrow') }}</a>
+</section>
+{% endblock %}

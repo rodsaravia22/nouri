@@ -1,0 +1,124 @@
+# Frutas y verduras
+Frutas nacionales|unidad|Unidad|1|Palta;Plátano;Mandarina;Naranja;Lima;Limón;Durazno;Papaya;Mango;Chirimoya;Granadilla;Achachairú;Tumbo;Maracuyá;Piña;Sandía;Melón;Guayaba;Pacay;Coco;Higo;Carambola
+Frutas importadas|unidad|Unidad|1|Kiwi;Manzana Fuji;Pera Williams;Manzana Granny Smith;Ciruela;Manzana Gala;Nectarina;Pomelo
+Verduras|g|Bolsa|250|Espinaca;Acelga;Lechuga romana;Lechuga morada;Brócoli;Coliflor;Repollo;Rúcula;Berro;Apio;Repollo morado;Kale
+Hortalizas|g|Kilogramo|1000|Tomate;Cebolla morada;Zanahoria;Zapallo;Zapallito;Pepino;Berenjena;Locoto;Pimentón rojo;Pimentón verde;Cebolla blanca;Ají amarillo;Ají rojo;Rábano;Remolacha;Ajo;Puerro;Nabo;Choclo;Habas frescas;Arvejas frescas;Vainitas;Tomate cherry;Champiñón
+Tubérculos|g|Kilogramo|1000|Papa;Papa imilla;Papa holandesa;Yuca;Oca;Papalisa;Camote;Racacha;Isaño;Papa pinta boca
+Hierbas frescas|g|Bolsa|50|Cilantro;Perejil;Albahaca;Huacataya;Quirquiña;Hierbabuena;Romero;Tomillo;Orégano fresco;Menta
+Vegetales congelados|g|Bolsa|500|Arvejas congeladas;Brócoli congelado;Espinaca congelada;Choclo congelado;Habas congeladas
+# Carnes y pescados
+Carne de res|g|Bandeja|500|Carne de res;Lomo de res;Carne molida;Costilla de res;Vacío;Peceto;Osobuco;Falda de res;Hígado de res;Lengua de res;Punta de S;Bife de chorizo
+Carne de cerdo|g|Bandeja|500|Lomo de cerdo;Costilla de cerdo;Chuleta de cerdo;Pierna de cerdo;Panceta;Carne molida de cerdo;Solomillo de cerdo
+Pollo|g|Paquete|500|Pechuga de pollo;Pollo entero;Muslo de pollo;Alas de pollo;Pierna de pollo;Hígado de pollo;Filete de pollo;Mollejas de pollo
+Otras aves|g|Paquete|500|Pechuga de pavo;Pavo entero;Pato;Codorniz;Gallina criolla
+Pescados|g|Bandeja|500|Trucha;Pejerrey;Sábalo;Pacú;Surubí;Salmón;Merluza;Tilapia;Dorado;Atún fresco
+Mariscos|g|Bolsa|400|Camarón;Langostino;Pulpo;Mejillones;Calamar;Almejas
+Embutidos|g|Paquete|300|Chorizo criollo;Chorizo parrillero;Salchicha de pollo;Salchicha de res;Salame;Morcilla;Longaniza
+Fiambres|g|Paquete|200|Jamón cocido;Mortadela;Jamón de pavo;Jamón serrano;Pastrami;Tocino
+Hamburguesas|g|Caja|400|Hamburguesa de res;Hamburguesa de pollo;Hamburguesa de cerdo;Hamburguesa mixta
+Carnes procesadas|g|Paquete|250|Charque de llama;Charque de res;Cecina;Costilla ahumada;Carne deshidratada
+# Lácteos y huevos
+Leche|ml|Paquete|1000|Leche;Leche descremada;Leche semidescremada;Leche enriquecida;Leche chocolatada;Leche sabor frutilla
+Leche deslactosada|ml|Tetra Pak|1000|Leche deslactosada;Leche sin lactosa light;Leche deslactosada descremada
+Leche vegetal|ml|Tetra Pak|1000|Leche de almendra;Leche de coco;Leche de soya;Leche de avena;Leche de arroz
+Yogures|ml|Botella|1000|Yogur natural;Yogur de durazno;Yogur de frutilla;Yogur de mora;Yogur de vainilla;Yogur bebible;Yogur de coco;Yogur de mango
+Quesos|g|Paquete|250|Queso fresco;Queso criollo;Queso mozzarella;Queso parmesano;Queso chaqueño;Queso crema;Queso gouda;Queso cheddar;Quesillo;Ricota;Queso menonita;Queso azul
+Mantequilla|g|Paquete|200|Mantequilla con sal;Mantequilla sin sal;Mantequilla clarificada
+Crema de leche|ml|Caja|200|Crema de leche;Crema para batir;Crema ligera;Crema para cocinar
+Leche condensada|g|Lata|395|Leche condensada;Leche condensada sin lactosa;Leche condensada descremada
+Huevos|unidad|Bandeja|30|Huevos;Huevos de codorniz;Huevos criollos;Huevos de campo
+Otros derivados lácteos|g|Bolsa|400|Leche en polvo;Suero de leche en polvo;Yogur griego;Dulce de leche;Cuajada
+# Cereales, granos y pastas
+Arroz|g|Bolsa|5000|Arroz;Arroz integral;Arroz largo;Arroz popular;Arroz parbolizado;Arroz basmati;Arroz jazmín;Arroz para sushi;Arroz arbóreo
+Quinua|g|Bolsa|500|Quinua;Quinua roja;Quinua negra;Quinua tricolor;Quinua perlada;Hojuelas de quinua
+Avena|g|Bolsa|400|Avena;Avena instantánea;Avena integral;Salvado de avena;Avena en grano
+Fideos|g|Paquete|400|Fideo cabello de ángel;Fideo corbatita;Fideo caracol;Fideo tallarín;Fideo de arroz;Fideo de huevo;Fideo munición
+Pastas|g|Paquete|500|Espagueti;Penne;Fusilli;Lasaña;Ravioles;Ñoquis;Macarrones;Canelones;Fettuccine
+Harinas|g|Bolsa|1000|Harina de trigo;Harina integral;Harina de maíz;Harina de quinua;Harina de arroz;Harina de avena;Harina de almendra;Harina de yuca;Almidón de maíz;Almidón de yuca;Harina de garbanzo
+Lentejas|g|Bolsa|500|Lenteja verde;Lenteja roja;Lenteja marrón;Lenteja negra
+Frejoles|g|Bolsa|500|Frejol negro;Frejol rojo;Frejol blanco;Frejol carioca;Frejol canario
+Garbanzos|g|Bolsa|500|Garbanzo;Garbanzo pelado;Garbanzo partido
+Cereales de desayuno|g|Caja|300|Hojuelas de maíz;Granola;Muesli;Arroz inflado;Trigo inflado;Cereal de chocolate;Quinua inflada
+Otros granos|g|Bolsa|500|Amaranto;Cañahua;Trigo;Cebada;Maíz blanco;Maíz amarillo;Maíz morado;Maíz para pipocas;Mote;Chía;Linaza;Sésamo;Cuscús;Bulgur;Tarwi;Soya;Arveja seca;Chuño;Tunta
+# Abarrotes
+Aceites|ml|Botella|900|Aceite;Aceite de girasol;Aceite de soya;Aceite de oliva;Aceite de maíz;Aceite de canola;Aceite de sésamo
+Grasas|g|Paquete|250|Manteca vegetal;Manteca de cerdo;Margarina;Grasa de res
+Azúcar|g|Bolsa|1000|Azúcar blanca;Azúcar morena;Azúcar impalpable;Azúcar rubia;Panela;Chancaca
+Sal|g|Bolsa|500|Sal yodada;Sal gruesa;Sal marina;Sal rosada;Sal fina
+Conservas|g|Frasco|300|Aceitunas verdes;Aceitunas negras;Pepinillos;Palmitos;Alcaparras;Cebollitas en vinagre;Duraznos en almíbar
+Enlatados|g|Lata|300|Choclo en lata;Arvejas en lata;Frejol en lata;Champiñones en lata;Garbanzo en lata;Piña en almíbar
+Atún|g|Lata|170|Atún;Atún al agua;Atún en aceite;Atún ahumado;Lomitos de atún
+Sardinas|g|Lata|155|Sardina en aceite;Sardina en tomate;Sardina picante
+Extractos de tomate|g|Sachet|150|Extracto de tomate;Puré de tomate;Tomate triturado;Pasta de tomate
+Salsas|g|Frasco|300|Salsa de tomate;Salsa barbacoa;Llajua;Salsa picante;Salsa pesto;Salsa de ajo;Salsa tártara
+Aderezos|g|Sachet|200|Mayonesa;Mostaza;Kétchup;Aderezo César;Chimichurri;Aderezo ranch
+Vinagres|ml|Botella|500|Vinagre de manzana;Vinagre de vino;Vinagre blanco;Vinagre balsámico;Vinagre de arroz
+Especias|g|Sachet|30|Pimienta negra;Pimienta blanca;Comino;Cúrcuma;Canela;Clavo de olor;Nuez moscada;Pimentón dulce;Anís;Cardamomo;Laurel;Orégano seco;Ají molido
+Condimentos|g|Sachet|50|Ajo en polvo;Cebolla en polvo;Curry;Sal de ajo;Sazonador de pollo;Sazonador de carne;Ají colorado molido
+Caldos|unidad|Caja|6|Caldo de pollo en cubos;Caldo de res en cubos;Caldo de verduras en cubos;Caldo de costilla en cubos
+Sopas instantáneas|g|Paquete|80|Sopa de pollo instantánea;Sopa de carne instantánea;Sopa de verduras instantánea;Crema de choclo instantánea;Ramen
+# Panadería y repostería
+Panes|unidad|Unidad|1|Pan francés;Pan de batalla;Pan de arroz;Pan de queso;Pan de maíz;Pan de hamburguesa;Pan de hot dog;Pan de yema;Pan pita;Cuñapé
+Marraquetas|unidad|Bolsa|6|Marraqueta;Marraqueta integral;Marraqueta pequeña
+Pan de molde|g|Bolsa|500|Pan de molde blanco;Pan de molde con leche;Pan de molde sin corteza;Pan de molde multigrano
+Pan integral|g|Bolsa|500|Pan integral;Pan de centeno;Pan con salvado;Pan de avena;Pan de semillas
+Tortillas|unidad|Paquete|8|Tortilla de trigo;Tortilla de maíz;Tortilla integral;Tortilla de espinaca
+Masas|g|Paquete|500|Masa de hojaldre;Masa para pizza;Masa para empanadas;Masa filo;Masa de tarta
+Galletas|g|Paquete|150|Galletas;Galletas de avena;Galletas de quinua;Galletas de mantequilla;Galletas de maíz
+Tortas|unidad|Caja|1|Torta de chocolate;Torta de vainilla;Torta de zanahoria;Torta tres leches;Torta de frutas
+Queques|unidad|Unidad|1|Queque marmolado;Queque de naranja;Queque de plátano;Queque de limón;Queque de chocolate
+Productos de repostería|g|Paquete|100|Levadura seca;Polvo de hornear;Cacao en polvo;Coco rallado;Chispas de chocolate;Gelatina sin sabor;Bicarbonato alimentario
+# Snacks y dulces
+Chocolates|g|Paquete|100|Chocolate amargo;Chocolate con leche;Chocolate blanco;Chocolate con maní;Chocolate con almendras;Bombones
+Caramelos|g|Bolsa|100|Caramelos de miel;Caramelos de menta;Caramelos de fruta;Caramelos de leche;Toffee
+Gomitas|g|Bolsa|100|Gomitas de fruta;Gomitas ácidas;Gomitas de cola;Gomitas de ositos
+Papas fritas|g|Bolsa|150|Papas fritas clásicas;Papas fritas picantes;Papas onduladas;Papas sabor queso;Papas con limón
+Frutos secos|g|Bolsa|200|Almendras;Nueces;Castañas del Beni;Maní tostado;Pistachos;Avellanas;Pasas;Dátiles;Ciruelas secas;Cajú;Mix de frutos secos
+Barras de cereal|unidad|Caja|6|Barra de granola;Barra de avena;Barra de quinua;Barra de amaranto;Barra de frutos rojos
+Galletas dulces|g|Paquete|150|Galletas de chocolate;Galletas rellenas;Obleas;Galletas de coco;Galletas de vainilla
+Galletas saladas|g|Paquete|150|Galletas de agua;Galletas de soda;Galletas de queso;Galletas saladas integrales
+Otros snacks|g|Bolsa|100|Pipocas;Nachos;Chips de plátano;Chips de yuca;Palitos salados;Habas tostadas;Maíz tostado;Chicharrón de cerdo
+# Congelados y alimentos preparados
+Pizzas congeladas|unidad|Caja|1|Pizza margarita congelada;Pizza de jamón congelada;Pizza hawaiana congelada;Pizza vegetariana congelada
+Hamburguesas congeladas|unidad|Caja|4|Hamburguesa congelada de res;Hamburguesa congelada de pollo;Hamburguesa congelada vegetal
+Vegetales congelados|g|Bolsa|500|Mix de vegetales congelados;Zanahoria congelada;Vainitas congeladas;Coliflor congelada
+Papas congeladas|g|Bolsa|1000|Papas bastón congeladas;Papas rústicas congeladas;Papas noisette;Croquetas de papa
+Nuggets|g|Caja|400|Nuggets de pollo;Nuggets de pescado;Nuggets de queso;Nuggets vegetales
+Comidas preparadas|unidad|Unidad|1|Salteña de pollo;Salteña de carne;Empanada de queso;Tucumana;Huminta;Tamal;Sándwich de pollo;Rollito primavera
+Helados|ml|Caja|1000|Helado de vainilla;Helado de chocolate;Helado de frutilla;Helado de canela;Helado de lúcuma;Helado de coco
+Postres|g|Paquete|100|Flan;Gelatina de frutilla;Pudín de chocolate;Arroz con leche;Mousse de maracuyá
+Alimentos instantáneos|g|Caja|200|Puré de papa instantáneo;Polenta instantánea;Avena sabor manzana;Crema de arroz instantánea
+# Alimentos saludables y especiales
+Productos integrales|g|Paquete|400|Espagueti integral;Fusilli integral;Cuscús integral;Cereal integral;Tostadas integrales
+Productos sin gluten|g|Paquete|300|Pan sin gluten;Pasta sin gluten;Harina sin gluten;Galletas sin gluten;Avena sin gluten
+Productos sin azúcar|g|Paquete|150|Chocolate sin azúcar;Galletas sin azúcar;Gelatina sin azúcar;Granola sin azúcar;Caramelos sin azúcar
+Productos vegetarianos|g|Paquete|300|Hamburguesa de lenteja;Hamburguesa de quinua;Milanesa de soya;Croquetas de garbanzo;Falafel
+Productos veganos|g|Paquete|250|Tofu;Seitán;Tempeh;Queso vegetal;Soya texturizada
+Alimentos infantiles|g|Frasco|120|Puré de manzana infantil;Puré de pera infantil;Puré de durazno infantil;Puré de verduras infantil
+Alimentos orgánicos|g|Bolsa|500|Quinua orgánica;Chía orgánica;Avena orgánica;Café orgánico;Cacao orgánico
+Otros alimentos de consumo especial|g|Bolsa|250|Harina de coco;Proteína de arveja;Fibra de avena;Levadura nutricional
+# Bebidas sin alcohol
+Agua mineral|ml|Botella|1000|Agua mineral;Agua de manantial;Agua purificada;Agua de mesa
+Agua con gas|ml|Botella|600|Agua con gas;Agua mineral con gas;Agua con gas sabor limón
+Gaseosas|ml|Botella|2000|Gaseosa de cola;Gaseosa de naranja;Gaseosa de lima limón;Gaseosa de pomelo;Gaseosa de papaya;Ginger ale;Agua tónica
+Jugos|ml|Botella|1000|Jugo de naranja;Jugo de manzana;Jugo de piña;Jugo de mango;Jugo de maracuyá;Jugo de uva;Jugo de limón;Jugo de durazno
+Néctares|ml|Tetra Pak|1000|Néctar de durazno;Néctar de pera;Néctar de mango;Néctar de manzana;Néctar de naranja
+Bebidas energéticas|ml|Lata|250|Energizante clásico;Energizante sin azúcar;Energizante tropical
+Bebidas deportivas|ml|Botella|500|Bebida deportiva de limón;Bebida deportiva de naranja;Bebida deportiva de uva;Bebida deportiva tropical
+Café|g|Bolsa|250|Café molido;Café en grano;Café soluble;Café descafeinado;Café tostado;Café de los Yungas
+Té|unidad|Caja|20|Té negro;Té verde;Té rojo;Té blanco;Té de jazmín;Té de limón
+Infusiones|unidad|Caja|20|Manzanilla;Anís en infusión;Mate de coca;Mate de cedrón;Mate de menta;Infusión de jengibre
+Bebidas vegetales|ml|Tetra Pak|1000|Bebida de castaña;Bebida de almendra y cacao;Bebida de avena y vainilla;Bebida de nuez
+Bebidas instantáneas|g|Sachet|100|Api morado;Api amarillo;Tojorí instantáneo;Refresco en polvo de naranja;Refresco en polvo de piña;Chocolate instantáneo
+Otras bebidas sin alcohol|ml|Botella|1000|Mocochinchi;Chicha morada sin alcohol;Refresco de linaza;Refresco de cebada;Limonada;Té helado
+# Bebidas alcohólicas
+Cervezas|ml|Lata|350|Cerveza rubia;Cerveza negra;Cerveza roja;Cerveza de trigo;Cerveza artesanal
+Vinos|ml|Botella|750|Vino tinto;Vino blanco;Vino rosado;Vino espumante;Vino de altura
+Sidras|ml|Botella|750|Sidra de manzana;Sidra de pera;Sidra rosada
+Singani|ml|Botella|750|Singani;Singani añejado;Singani moscatel
+Ron|ml|Botella|750|Ron blanco;Ron dorado;Ron añejo
+Whisky|ml|Botella|750|Whisky escocés;Whisky de malta;Whisky irlandés
+Vodka|ml|Botella|750|Vodka clásico;Vodka cítrico;Vodka de frutos rojos
+Gin|ml|Botella|750|Gin seco;Gin rosado;Gin cítrico
+Tequila|ml|Botella|750|Tequila blanco;Tequila reposado;Tequila añejo
+Otras bebidas alcohólicas|ml|Botella|750|Licor de café;Licor de crema;Pisco;Brandy;Vermut

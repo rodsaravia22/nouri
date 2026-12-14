@@ -1,5 +1,18 @@
 # Plan técnico de Nouri
 
+La [guía de integración](INTEGRACION.md) describe las firmas, vistas SQL, rutas y responsabilidades vigentes para la entrega de fase 1. La sección de versión 2 prevalece sobre el diseño inicial. La resolución visual en presentar usa foto_local o el archivo local static/catalogo/SKU.webp y conserva las fotos originales para los alimentos sueltos. El inventario existente no requiere reimportación.
+
+## Ampliación implementada de despensa · versión 2
+
+Esta sección actualiza el modelo inicial de las tablas siguientes. SQLite mantiene `productos` como identidad genérica compatible con las recetas originales. `fichas` registra nombre comercial, SKU único, marca, subcategoría, formato, neto normalizado, importe por presentación, fuente, fecha, disponibilidad, imagen y tipo. La vista `comerciales` añade unidad, categoría y los indicadores de alcohol y aptitud culinaria. El campo fecha queda vacío para datos ilustrativos sin consulta externa.
+
+Cada ficha tiene cero o más `lotes`. La cantidad de envases completos por su contenido más el resto de otro abierto da el total. Se puede registrar un segundo abierto en otro lote. Los registros sueltos guardan contenido 1. Las altas equivalentes sin remanente anterior se acumulan. Los cambios de formato hechos en casa pertenecen al lote y no modifican la presentación vendida. `medidas.py` usa Decimal antes de convertir a g, ml o unidades. La vista `despensa` suma por ingrediente. La migración de `db.py` conserva los identificadores originales, valida los saldos y cambia user_version en una transacción.
+
+- **Jorge.** `catalogo.para_recetas()` devuelve un diccionario de identificador genérico a saldo normalizado de fichas de tipo ingrediente. Un identificador ausente equivale a cero. `saldos()` incluye también consumo directo y bebidas.
+- **Diego.** `buscar(filtros)` devuelve página y señal de continuación. `ficha(id)` consulta datos de venta. Verificar disponibilidad y excluir alcohol antes de comprar. `recibir_linea(db, pedido, ficha_id, cantidad)` toma envases completos y utiliza la clave única de recepciones por pedido y ficha. Consolidar por ficha y ejecutar todas las líneas y el cambio de estado en una sola transacción del llamador. Las claves originales de carrito y líneas todavía se basan en producto genérico. Al implementar el mercado deberán adaptarse para varias fichas de un mismo ingrediente por pedido y conservar precios históricos.
+- **Búsqueda.** FTS5 indexa los términos normalizados al insertar. Hay índices de marca, subcategoría, categoría, nombre e identificadores relacionados. La interfaz consulta `/despensa/catalogo` por páginas con espera de 180 ms al escribir. Carga las imágenes WebP bajo demanda y conserva el diseño general.
+- **Procedencia.** Consultar README para fuentes, carga local, permisos y límites. No existe conexión en tiempo de ejecución con tiendas externas.
+
 ## Arquitectura propuesta
 
 Una aplicación Flask renderiza HTML5 con Jinja2. El navegador envía formularios y recibe páginas completas. Las rutas validan entradas y llaman a funciones de negocio. Estas reciben datos simples y delegan la persistencia a consultas SQLite parametrizadas. CSS3 resuelve el diseño adaptable. JavaScript vanilla queda reservado a mejoras opcionales, como previsualizar una cantidad.
