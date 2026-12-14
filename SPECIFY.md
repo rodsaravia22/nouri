@@ -1,5 +1,19 @@
 # Especificación de Nouri · v1.0.0 propuesta
 
+## Ampliación aprobada de RF02, RF10 y RN01
+
+Estas reglas amplían el catálogo inicial y sustituyen la restricción de entrada entera para kg y L. Los saldos normalizados siguen siendo enteros.
+
+| ID | Requisito y resultado verificable |
+|---|---|
+| P01 | Catálogo independiente de al menos 500 alimentos genéricos en 11 categorías. Añadir fichas autorizadas por CSV o JSON no cambia el inventario. Un SKU repetido no duplica la ficha y un conflicto revierte la carga. |
+| P02 | Admitir unidad, paquete, bolsa, botella, caja, lata, frasco, bandeja, docena, kilogramo, gramo, litro, mililitro, pack, sachet y Tetra Pak según producto. Dos docenas dan 24 unidades. Rechazar gramos de leche, envases negativos y fracciones de unidad base. |
+| P03 | Tres paquetes de leche de 1 L y 250 ml adicionales dan 3250 ml. Dos bolsas de arroz de 5 kg dan 10000 g. Conservar marca y presentación por lote. Editar o borrar un lote mantiene los demás. |
+| P04 | Buscar por prefijos de nombre o marca sin tildes, priorizar el nombre exacto y ordenar alfabéticamente. Filtrar por categoría, subcategoría y marca. Servir 12 resultados por página y ofrecer más cuando existan. |
+| P05 | Migrar sin perder saldos, incluidos ceros. Agrupar para recetas únicamente fichas aptas. Bebidas alcohólicas solo para mayores de 18 años como catálogo académico, excluidas de recetas, planes y recepción comercial. Repetir la recepción de la misma ficha de un pedido no altera el saldo. |
+
+El catálogo admite únicamente alimentos y bebidas para humanos revisados previamente. Se excluyen los demás rubros y las fuentes sin permiso de reutilización. Ninguna imagen generada representa una fotografía oficial de marca.
+
 Los criterios siguientes describen resultados esperados. Su ejecución queda pendiente de implementación.
 
 ## Requisitos funcionales y aceptación

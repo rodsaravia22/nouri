@@ -1,5 +1,16 @@
 # Tareas de Nouri
 
+## Ampliación de despensa · feature/pantry
+
+| ID | Descripción | Requisito | Componente | Responsable previsto | Depende de | Verificación | Estado |
+|---|---|---|---|---|---|---|---|
+| A08 | Cargar fichas e importar archivos autorizados | P01, RF10 | importar.py | Alejandro Jimenez | A02 | test_importacion, test_reversion_de_importacion, test_catalogo_sin_cargar_despensa | Completada con catálogo provisional |
+| A09 | Migrar saldos y normalizar medidas | P02, P03, RF02 | medidas.py, v2.sql | Alejandro Jimenez | A08 | test_migrar, test_conversion, test_compras, test_rechazo, test_lotes | Completada |
+| A10 | Consultar catálogo y operar lotes en móvil | P04, RF02 | despensa, plantillas, CSS y JS | Alejandro Jimenez | A09 | test_busqueda y recorrido de Chrome | Completada |
+| A11 | Preparar lectura culinaria y recepción por ficha | P05, RF03, RF09 | catalogo.py | Alejandro Jimenez | A09 | test_contratos | Contratos probados, integración pendiente |
+
+Se ejecutaron 60 pruebas de Pytest en bases temporales. Se ajustaron las expectativas antiguas de 16 alimentos y seis categorías. En Chrome se verificaron tarjetas, búsqueda y formulario a 360, 390, 430, 768 y 1440 px, altas de cuatro productos, edición con remanente y eliminación. Una base temporal con 30 000 fichas sintéticas adicionales dio medias de 1 a 30 ms en cinco consultas locales de primera página (diez repeticiones por consulta). Esta medición no cubre red, concurrencia ni páginas profundas.
+
 Implementación local en `feature/pantry`, pendiente de revisión visual antes de publicar o integrar. La columna Responsable recoge la distribución prevista. Véase [SPECIFY.md](SPECIFY.md).
 
 **Verificación de la base.** Pytest cubre arranque, datos de ejemplo, saldos, reversión, filtros, validación, persistencia y navegación. Chrome se comprobó a 360, 390, 430, 768, 940, 1280 y 1440 px. El resumen y las imágenes de inspiración de A06 ya se consultan en SQLite. La receta diaria y los faltantes dependen de J02 y J03.
