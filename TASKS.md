@@ -25,10 +25,10 @@ Implementación en `feature/pantry` con revisión visual aprobada y [validación
 | A05 | Implementar altas, consultas, edición y bajas | RF02, RNF03 | Despensa | Alejandro Jimenez | A03, A04 | Validar edición, eliminación y rechazo de negativos | Completada |
 | A06 | Mostrar resumen, receta diaria y faltantes | RF01, RF03, RF06 | Inicio | Alejandro Jimenez | A05, J03 | Contrastar resumen con módulos vacíos y con datos | Parcial |
 | A07 | Probar rutas, navegación e inventario persistente | RF01, RF02, RF10 | Pruebas de base | Alejandro Jimenez | A06 | Pytest y revisión de navegación tras reinicio | Base probada, pendiente integración A06 |
-| J01 | Calcular coincidencias y mostrar preparación | RF03, RF04 | Recetas | Jorge Saravia | A03, A04 | Verificar orden, 0 %, 50 %, 100 % y pasos | Pendiente |
-| J02 | Asignar, cambiar y retirar recetas por fecha | RF05 | Plan | Jorge Saravia | J01 | Comprobar periodos de 7 y 30 días y límite de una receta | Pendiente |
-| J03 | Agregar necesidades y calcular faltantes | RF06 | Lista | Jorge Saravia | J02 | Dos veces 200 g menos 300 g producen 100 g | Pendiente |
-| J04 | Probar coincidencias, fechas y lista | RF03–RF06, RF10 | Pruebas de planificación | Jorge Saravia | J03 | Pytest con planes vacíos, repetidos y reabiertos | Pendiente |
+| J01 | Calcular coincidencias y mostrar preparación | RF03, RF04 | Recetas | Jorge Saravia | A03, A04 | Verificar orden, 0 %, 50 %, 100 % y pasos | Verificada localmente |
+| J02 | Asignar, cambiar y retirar recetas por fecha | RF05 | Plan | Jorge Saravia | J01 | Comprobar periodos de 7 y 30 días y límite de una receta | Verificada localmente |
+| J03 | Agregar necesidades y calcular faltantes | RF06 | Lista | Jorge Saravia | J02 | Dos veces 200 g menos 300 g producen 100 g | Verificada localmente |
+| J04 | Probar coincidencias, fechas y lista | RF03–RF06, RF10 | Pruebas de planificación | Jorge Saravia | J03 | Pytest con planes vacíos, repetidos y reabiertos | Verificada localmente |
 | M01 | Crear catálogo, carrito y cálculo de precios | RF07 | Mercado | Diego Toro | A03, A04 | Comprobar que 500 g a Bs 20/kg dan Bs 10 | Pendiente |
 | M02 | Importar faltantes al carrito | RF06, RF07 | Transferencia | Diego Toro | M01, J03 | Repetir transferencia y conservar cantidades mayores | Pendiente |
 | M03 | Registrar dirección, envío, detalle histórico y estado | RF08, RF10 | Pedidos | Diego Toro | M01 | Rechazar dirección vacía y verificar total tras cambiar precio | Pendiente |
