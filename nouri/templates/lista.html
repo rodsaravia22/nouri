@@ -6,16 +6,21 @@
 {% if total %}
 <p>Plan del {{ plan.inicio }} · {{ total }} comidas. Ya descontamos lo que tienes en casa.</p>
 {% if filas %}
-<p class="card interior">Las presentaciones son sugerencias. El envío al carrito estará disponible cuando se integre el mercado.</p>
+<form method="post" action="/carrito"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<p>Elige tus presentaciones. Solo añadiremos lo que aún falta en el carrito.</p>
 {% for categoria,grupo in filas|groupby('categoria') %}
 <h2>{{ categoria }}</h2>
 <div class="mosaico">{% for p in grupo %}
 <div class="card interior"><h3>{{ p.nombre }}</h3>
 <strong class="falta">Faltan {{ p.falta }} {{ 'ud.' if p.unidad_base=='unidad' else p.unidad_base }}</strong>
 <p>Necesitas {{ p.necesario }} {{ 'ud.' if p.unidad_base=='unidad' else p.unidad_base }} · Tienes {{ p.disponible }} {{ 'ud.' if p.unidad_base=='unidad' else p.unidad_base }}</p>
+{% if p.opciones %}<select aria-label="Comprar {{ p.nombre }}" name="{{ p.producto_id }}">
+{% for f in p.opciones %}<option value="{{ f.id }}">{{ f.envases }} × {{ f.nombre }} {{ f.marca }} · {{ f.formato }} {{ medir(f.contenido,p.unidad_base) }}</option>{% endfor %}
+<option value="omitir">Omitir</option></select>{% endif %}
 <details><summary>Presentaciones ({{ p.opciones|length }})</summary>
 {% for f in p.opciones %}<p class="ingrediente">{{ f.nombre }} {{ f.marca }}<small>{{ f.formato }} · {{ f.envases }} × {{ f.contenido }} {{ 'ud.' if p.unidad_base=='unidad' else p.unidad_base }}</small></p>{% else %}Sin presentación disponible.{% endfor %}</details></div>
 {% endfor %}</div>{% endfor %}
+<button class="btn" name="accion" value="lista">Añadir faltantes al carrito</button></form>
 {% else %}<p>¡Tienes todo para preparar el plan!</p>{% endif %}
 {% else %}<p>Tu lista está vacía. Añade una comida al plan activo para calcular los faltantes.</p><a class="btn" href="/planificador">Planificar comidas</a>{% endif %}
 </div>

@@ -55,3 +55,57 @@ En Edge con Playwright y base aislada de demostración se buscó arroz con huevo
 | Lista | [1280](docs/lista-1280.jpg) | [360](docs/lista-360.jpg) |
 
 La propuesta para el carrito se verificó en memoria. La transferencia efectiva depende de M02. Las recetas y sus tiempos son orientativos y no se han probado en cocina. La composición de imágenes representa ingredientes cuando no existe fotografía del plato.
+
+## Fase 3 · 14 de diciembre de 2026
+
+En feature/market-delivery, `.venv/Scripts/python.exe -m pytest -q --tb=short` terminó con **82 passed in 47.37s**. Se conservaron 74 casos y se añadieron ocho. Los casos anteriores de navegación y versión esperan ahora pantallas funcionales y versión 4.
+
+| Requisito | Evidencia en tests/test_mercado.py | Resultado |
+|---|---|---|
+| RF01–RF06 | test_plan_a_despensa | Dos transferencias conservan un envase por ficha. La receta 4 pasa de 0 a 100 % tras recibir. |
+| RF06 | test_leche_y_variantes | 1500 ml requieren dos paquetes de litro. Cambiar de marca al repetir no duplica. |
+| RF07 | test_catalogo, test_carrito, test_filtros_precio_y_persistencia | Búsqueda, filtros, orden, bloqueo de alcohol, cantidades, eliminación, confirmación y reapertura correctos. |
+| RF08, RF10 | test_checkout | Rechazo de campos vacíos y total manipulado ignorado. Cuatro paquetes a Bs 8 más Bs 10 conservan Bs 42 al cambiar el precio y reabrir. |
+| RF09 | test_recibir, test_reversion | Dos paquetes más cuatro quedan en seis litros. Repetir no suma. Un fallo en la segunda línea revierte todo. |
+
+SQLite local pasó de 3 a 4 con integrity_check ok y sin infracciones de claves externas. Comparación exacta con el respaldo de 683 productos, 686 fichas, 10 lotes, 60 recetas, 245 ingredientes y 60 detalles. Planes y días estaban vacíos.
+
+### Capturas de Edge en una base de ensayo independiente
+
+Se añadieron leche, tomate y espinaca y se simularon las entregas. No hubo desbordamiento horizontal en las doce mediciones. Las imágenes de mercado muestran la primera pantalla.
+
+| Pantalla | Escritorio | Móvil |
+|---|---|---|
+| Mercado | [1280 px](docs/mercado-1280.jpg) | [360 px](docs/mercado-360.jpg) |
+| Carrito | [1280 px](docs/carrito-1280.jpg) | [360 px](docs/carrito-360.jpg) |
+| Checkout | [1280 px](docs/checkout-1280.jpg) | [360 px](docs/checkout-360.jpg) |
+| Seguimiento | [1280 px](docs/seguimiento-1280.jpg) | [360 px](docs/seguimiento-360.jpg) |
+| Historial | [1280 px](docs/historial-1280.jpg) | [360 px](docs/historial-360.jpg) |
+| Despensa tras recibir | [1280 px](docs/recepcion-1280.jpg) | [360 px](docs/recepcion-360.jpg) |
+
+### Límites
+
+Prototipo local de un hogar. Los datos de entrega permanecen en SQLite, por lo que se deben usar datos ficticios. Los precios son ejemplos y muchas fichas comparten el precio de referencia del catálogo. Las fichas sin foto muestran un icono. No hay cobro, despacho, ubicación ni actualización de precios externos. Las capturas corresponden a Edge en dos anchos y no certifican otros navegadores o dispositivos físicos.
+
+## Cierre local de la fase 3
+
+14 de diciembre de 2026 · Diego Toro · feature/market-delivery. La primera ejecución de cierre dio 82 pruebas aprobadas en 46,20 s. Una consulta adicional a /pedidos/9223372036854775808 reprodujo un OverflowError. Se añadió una comprobación de rango antes de consultar SQLite. Tras reiniciar Flask, el pedido 1 y el mercado respondieron 200 y la consulta fuera de rango devolvió 404.
+
+Ejecución final con Python 3.12.0 y pytest 8.4.2 mediante `.venv/Scripts/python.exe -m pytest --tb=short -ra`. **87 aprobadas en 63,34 s**. Se ejecutaron 28 casos de test_nouri, 33 de test_presentaciones, 13 de test_recetas y 13 de test_mercado.
+
+| Requisito | Comprobación adicional | Resultado |
+|---|---|---|
+| RF07 | test_catalogo_completo | 58 páginas, 686 identificadores únicos, sin omisiones. |
+| RF08 y RF10 | test_pedido_inexistente | GET y POST con 0, 999 ausente y 2 elevado a 63 devolvieron 404. |
+| RF07 y RF09 | test_precio_y_recepcion_concurrente | Ficha de ensayo de 500 g a Bs 10 más Bs 10 de envío. Dos sesiones enviaron la recepción simultáneamente. Hubo una acreditación y el saldo pasó de 100 g a 600 g. |
+
+La base del usuario se consultó en modo de solo lectura. Se contaron 686 fichas, 650 comprables en la simulación, 36 restringidas y 60 recetas. SQLite informó integridad correcta y cero errores de claves externas.
+
+En Edge se repitió el recorrido sobre una base independiente inicialmente vacía. La búsqueda PIL y Tetra Pak dio una ficha. Cada compra de leche, tomate y espinaca sumó Bs 43,50 más Bs 10 de envío. Tras las dos entregas se observaron dos pedidos entregados, seis acreditaciones, 8 L de leche, 2 kg de tomate y 500 g de espinaca. Las seis vistas de la tabla anterior y estas dos se capturaron de nuevo en ambos anchos sin desbordamiento horizontal del documento.
+
+| Pantalla | Escritorio | Móvil |
+|---|---|---|
+| Búsqueda filtrada | [1280 px](docs/busqueda-1280.jpg) | [360 px](docs/busqueda-360.jpg) |
+| Pedido entregado | [1280 px](docs/entregado-1280.jpg) | [360 px](docs/entregado-360.jpg) |
+
+La prueba móvil empleó una ventana de Edge de 360 px. El recorrido de planificación se comprobó con el cliente de Flask. La integración en develop y la publicación permanecen pendientes. Administración, autenticación de usuarios, temporizadores y PWA quedan fuera del cierre.

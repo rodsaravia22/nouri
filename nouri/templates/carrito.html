@@ -1,0 +1,10 @@
+{% extends 'tienda.html' %}
+{% block tienda %}
+{% if filas %}<div class="columnas"><div class="card panel">
+{{ detalle(filas,true) }}
+<details><summary>Vaciar carrito</summary><form method="post">{{ token() }}<input type="hidden" name="accion" value="vaciar">¿Eliminar todos los productos? <button name="confirmar" value="si">Sí, vaciar</button></form></details></div>
+<div class="card panel"><h2>Resumen de compra</h2>{{ importes(subtotal,envio,total) }}
+<a class="btn" href="/checkout">Continuar al checkout {{ icon('next') }}</a></div></div>
+{% else %}<h2>Tu carrito está vacío</h2>{% endif %}
+<a class="link" href="/mercado">← Continuar comprando</a>
+{% endblock %}

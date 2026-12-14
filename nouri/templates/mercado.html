@@ -1,0 +1,27 @@
+{% extends 'tienda.html' %}
+{% block tienda %}
+<form class="buscador">
+<label class="buscar">{{ icon('search') }}<input type="search" name="q" placeholder="Buscar producto o marca" value="{{ request.args.q }}"></label>
+<button class="btn">Buscar</button>
+<div class="seleccion">
+{% for k,s in opciones.items() %}<select name="{{ k }}" aria-label="{{ k }}"><option value="">{{ ['Categorías','Subcategorías','Presentaciones'][loop.index0] }}</option>
+{% for x in s %}<option {% if request.args.get(k)==x %}selected{% endif %}>{{ x }}</option>{% endfor %}</select>{% endfor %}
+<select name="orden" aria-label="Ordenar">{% for k,t in [('','Destacados'),('nombre','Nombre A–Z'),('menor','Menor precio'),('mayor','Mayor precio')] %}<option value="{{ k }}" {% if request.args.orden==k %}selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+</div></form>
+<div class="par"><h2>{{ request.args.categoria or ('Resultados' if request.args.q else 'Explora el mercado') }}</h2><a class="link" href="/mercado">Limpiar filtros</a></div>
+<div class="vitrina">
+{% for p in filas %}
+<article class="card">
+{{ imagen(p) }}
+<small>{{ p.marca or p.subcategoria }}</small><strong>{{ p.nombre }}</strong>
+<small>{{ p.formato }} · {{ medir(p.contenido,p.unidad_base) }}</small>
+<b>{{ p.precio_centavos|bs }}</b>
+{% if p.alcohol %}<strong>+18 · Venta restringida</strong>{% else %}
+<form method="post" action="/carrito{{ enlace(pagina) }}">{{ token() }}<input type="hidden" name="id" value="{{ p.id }}">
+<input aria-label="Cantidad de {{ p.nombre }}" type="number" name="cantidad" min="1" value="1" required>
+<button class="btn" name="accion" value="agregar" aria-label="Agregar {{ p.nombre }}">{{ icon('plus') }}<span>Agregar</span></button></form>{% endif %}
+</article>
+{% else %}<p>Sin resultados. Prueba con otra marca o presentación.</p>{% endfor %}
+</div>
+<div class="par">{% if pagina>1 %}<a class="link" href="{{ enlace(pagina-1) }}">← Anterior</a>{% endif %}Página {{ pagina }}{% if mas %}<a class="btn" href="{{ enlace(pagina+1) }}">Siguiente →</a>{% endif %}</div>
+{% endblock %}

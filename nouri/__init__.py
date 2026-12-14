@@ -5,7 +5,7 @@ from pathlib import Path
 
 from flask import Flask, abort, request, session
 
-from . import db, inicio, despensa, recetas, plan, lista
+from . import pedidos, mercado, db, inicio, despensa, recetas, plan, lista
 
 
 def create_app(config=None):
@@ -24,6 +24,7 @@ def create_app(config=None):
     with app.app_context():
         db.inicializar()
         recetas.migrar(db.conexion())
+        mercado.migrar(db.conexion())
 
     @app.before_request
     def proteger_formularios():
@@ -36,6 +37,8 @@ def create_app(config=None):
             session["csrf"] = secrets.token_urlsafe()
 
     app.register_blueprint(inicio.bp)
+    app.register_blueprint(mercado.bp)
+    app.register_blueprint(pedidos.bp)
     app.register_blueprint(recetas.bp)
     app.register_blueprint(plan.bp)
     app.register_blueprint(lista.bp)

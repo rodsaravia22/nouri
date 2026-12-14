@@ -106,3 +106,9 @@ Publicar únicamente las ramas, etiquetas y cambios autorizados.
 - **Integración.** Usar cliente de pruebas Flask con SQLite temporal por caso. Verificar claves, fechas límite, entradas inválidas, persistencia al reabrir, precio histórico, doble confirmación y reversión tras un fallo en la segunda línea.
 - **Recorrido.** Registrar 300 g, planificar dos veces 200 g, transferir dos veces el faltante de 100 g, pedir, recibir dos veces y comprobar 400 g finales antes del consumo manual.
 - **Interfaz.** Revisar RNF01 en móvil y escritorio, textos de simulación, estados vacíos y navegación por teclado. Registrar resultados reales y pendientes en cada revisión. No hay pruebas de aplicación ejecutadas en esta fase.
+
+## Fase 3 · Diseño implementado
+
+M01 y M02 reutilizan la vista comerciales y el índice FTS5. La consulta pagina de doce en doce. El carrito guarda envases por ficha. La lista agrupa las necesidades por ingrediente y resta el saldo del hogar una vez. Se resta también la cobertura del carrito y se redondea hacia arriba solo la diferencia positiva. El usuario puede omitir ingredientes.
+
+M03 conserva cantidades, nombres, formato, contenido, unidad, precio y subtotal al confirmar. Cada presentación tiene precio propio en centavos. El servidor multiplica enteros y añade 1000 centavos por pedido. M04 usa una transacción de escritura para comprobar la etapa, acreditar y cerrar el pedido. M05 se documenta en VALIDATION.md.

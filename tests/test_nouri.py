@@ -125,6 +125,6 @@ def test_navegacion(cliente, ruta):
     assert f'href="/{ruta}"' in cliente.get("/").text
     pagina = cliente.get("/" + ruta)
     assert pagina.status_code == 200
-    assert ("En desarrollo" in pagina.text) == (ruta not in {"recetas", "planificador"})
+    assert "En desarrollo" not in pagina.text
     assert 'href="/despensa"' in pagina.text
     assert 'href="/"' in pagina.text

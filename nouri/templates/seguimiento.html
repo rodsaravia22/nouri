@@ -1,0 +1,13 @@
+{% extends 'tienda.html' %}
+{% block tienda %}
+<div class="card panel"><div class="par"><h2>Seguimiento</h2><small>{{ p.fecha }}</small></div>
+<ol class="ruta">{% for e in etapas %}<li class="{{ 'hecho' if loop.index0<=p.etapa }}" {% if loop.index0==p.etapa %}aria-current="step"{% endif %}><span>{{ icon('check') if loop.index0<=p.etapa else loop.index }}</span>{{ e }}</li>{% endfor %}</ol>
+{% if p.etapa<3 %}<form method="post">{{ token() }}<input type="hidden" name="etapa" value="{{ p.etapa }}">
+<button class="btn">{{ ['Simular preparación','Simular salida a reparto','Confirmar recepción simulada'][p.etapa] }}</button></form>
+<small>La despensa se actualizará solo al confirmar la recepción.</small>
+{% else %}<strong>Entrega recibida · {{ p.recibido_en }}</strong><a class="link" href="/despensa">Ver despensa actualizada →</a>{% endif %}</div>
+<div class="columnas"><div class="card panel"><h2>Productos</h2>
+{% for f in filas %}<div class="par"><div><strong>{{ f.nombre }}</strong><small>{{ f.cantidad }} × {{ medir(f.referencia,f.unidad) }} · {{ f.precio_centavos|bs }} cada uno</small></div><b>{{ f.subtotal_centavos|bs }}</b></div>{% endfor %}</div>
+<div class="card panel"><h2>{{ p.destinatario }}</h2><p>{{ p.direccion }} · {{ p.ciudad }}</p><small>{{ p.referencia }}</small><p>{{ p.pago }}</p>
+{{ importes(p.total_centavos-p.envio_centavos,p.envio_centavos,p.total_centavos) }}</div></div>
+{% endblock %}

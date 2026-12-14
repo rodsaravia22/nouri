@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="/static/nouri.css">
   {% if activo in ("recetas","planificador") %}<link rel="stylesheet" href="/static/cocina.css">{% endif %}
   <script src="/static/app.js" defer></script>
+  {% if activo=='mercado' or titulo=='Lista de compras' %}<link rel="stylesheet" href="/static/mercado.css">{% endif %}
 </head>
 <body>
 {{ simbolos() }}
