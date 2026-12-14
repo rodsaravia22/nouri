@@ -57,11 +57,13 @@ def guardar(db, ficha_id, formato, contenido, cantidad, resto, lote=None):
 def sumar(db, producto_id, cantidad):
     if type(cantidad) is not int or not 0 < cantidad <= MAXIMO:
         raise ValueError("Cantidad fuera de rango")
-    fila = db.execute("SELECT unidad_base FROM productos WHERE id=?", (producto_id,)).fetchone()
+    fila = db.execute("""SELECT unidad_base,id FROM comerciales WHERE producto_id=?
+                       ORDER BY marca<>'',id LIMIT 1""",
+                      (producto_id,)).fetchone()
     if not fila:
         import sqlite3
         raise sqlite3.IntegrityError("Producto inexistente")
-    return guardar(db, producto_id, BASE[fila[0]], 1, cantidad, 0)
+    return guardar(db, fila["id"], BASE[fila["unidad_base"]], 1, cantidad, 0)
 
 
 def recibir_linea(db, pedido, ficha_id, cantidad):
@@ -94,16 +96,27 @@ def buscar(filtros, inventario=False, limite=12):
     pagina = int(filtros.get("pagina", 1))
     pagina = max(1, min(pagina, 10**12))
     orden = "c.clave,c.id" + (",l.id" if inventario else "")
+    if palabras:
+        orden = "(c.clave=?) DESC," + orden
+        parametros.append(clave(filtros["q"].strip()[:120]))
     sql = f"SELECT {campos} FROM {origen} WHERE {' AND '.join(condiciones)} ORDER BY {orden} LIMIT ? OFFSET ?"
     filas = conexion().execute(sql, (*parametros, limite+1, (pagina-1)*limite)).fetchall()
-    return [presentar(p) for p in filas[:limite]], len(filas) > limite
+    resultados = [presentar(p) for p in filas[:limite]]
+    if inventario:
+        for p in resultados:
+            suma = conexion().execute("""SELECT sum(l.total) FROM lotes l JOIN fichas f
+                ON l.ficha_id=f.id WHERE f.producto_id=?""", (p["producto_id"],)).fetchone()[0]
+            if suma != p["total"]:
+                p["conjunto"] = mostrar(suma, p["unidad_base"])
+    return resultados, len(filas) > limite
 
 
 def presentar(fila):
     p = dict(fila)
     p["opciones"] = opciones(p["unidad_base"], p["subcategoria"])
     p["imagen"] = p["foto_local"]
-    if p["foto"] >= 0 and (not p["imagen"] or p.get("envase") == BASE[p["unidad_base"]]):
+    if p["foto"] >= 0 and (not p["imagen"] and p["id"] == p["producto_id"]
+                          or p.get("envase") == BASE[p["unidad_base"]]):
         p["imagen"] = f"p{p['foto']}.webp"
     if "lote" in p:
         p["medida"] = mostrar(p["total"], p["unidad_base"])

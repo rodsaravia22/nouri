@@ -1,30 +1,42 @@
-import unicodedata
-
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 
 from . import catalogo
 from .db import conexion
+from .importar import TAXONOMIA
+from .medidas import calcular, mostrar
 
 bp = Blueprint("despensa", __name__, url_prefix="/despensa")
 
 
-def normalizar(texto):
-    letras = unicodedata.normalize("NFD", texto.casefold())
-    return "".join(c for c in letras if not unicodedata.combining(c))
+def filtros():
+    datos = {campo: request.args.get(campo, "").strip()[:120]
+             for campo in ("q", "categoria", "subcategoria", "marca")}
+    if datos["categoria"] == "Cereales y granos":
+        datos["categoria"] = "Cereales, granos y pastas"
+    pagina = request.args.get("pagina", 1, type=int)
+    datos["pagina"] = max(1, min(pagina, 10**12))
+    return datos
+
+
+@bp.get("/catalogo")
+def catalogo_json():
+    datos = filtros()
+    filas, mas = catalogo.buscar(datos)
+    return dict(productos=filas, mas=mas)
 
 
 @bp.get("")
 def lista():
-    todos = catalogo.productos()
-    inventario = [p for p in todos if p["cantidad"] is not None]
-    categoria = request.args.get("categoria", "")
-    busqueda = request.args.get("q", "").strip()
-    visibles = [p for p in inventario
-                if (not categoria or p["categoria"] == categoria)
-                and normalizar(busqueda) in normalizar(p["nombre"])]
-    return render_template("despensa.html", activo="despensa", productos=todos,
-                           total=len(inventario), visibles=visibles, q=busqueda,
-                           categorias=sorted({p["categoria"] for p in todos}), categoria=categoria)
+    db = conexion()
+    datos = filtros()
+    filas, mas = catalogo.buscar(datos, inventario=True)
+    marcas = [r[0] for r in db.execute("SELECT DISTINCT marca FROM fichas WHERE marca<>'' ORDER BY marca")]
+    total = db.execute("SELECT count(*) FROM lotes").fetchone()[0]
+    categorias = sorted({cat for cat, sub in TAXONOMIA})
+    pagina = datos.pop("pagina")
+    return render_template("despensa.html", activo="despensa", visibles=filas, total=total,
+                           marcas=marcas, categorias=categorias, grupos=sorted(TAXONOMIA),
+                           pagina=pagina, mas=mas, filtros=datos, mostrar=mostrar)
 
 
 @bp.post("/<accion>")
@@ -32,39 +44,43 @@ def modificar(accion):
     if accion not in ("agregar", "editar", "eliminar"):
         abort(404)
     identificador = request.form.get("producto", "")
-    if not identificador.isdecimal() or len(identificador) > 9:
+    if not identificador.isdecimal() or len(identificador) > 18:
         abort(400)
-    producto = catalogo.producto(int(identificador))
-    if producto is None:
+    item = catalogo.ficha(int(identificador))
+    if item is None or not item["disponible"] and accion == "agregar":
         abort(404)
-    codigo = producto["id"]
+    codigo = item["id"]
     db = conexion()
-    with db:
-        if accion == "eliminar":
-            if request.form.get("confirmar") != "si":
-                abort(400)
-            resultado = db.execute("DELETE FROM despensa WHERE producto_id=?", (codigo,))
-            if not resultado.rowcount:
-                abort(404)
-            mensaje = "Alimento eliminado"
-        else:
-            valor = request.form.get("cantidad", "").strip()
-            if not valor.isdecimal() or len(valor) > 9:
-                abort(400, "Usa un número entero de hasta nueve cifras.")
-            cantidad = int(valor)
-            if accion == "agregar":
-                if cantidad == 0:
-                    abort(400, "Agrega una cantidad mayor que cero.")
-                db.execute("BEGIN IMMEDIATE")
-                if catalogo.saldos().get(codigo, 0) + cantidad > 999999999:
-                    abort(400, "La cantidad total supera el máximo permitido.")
-                catalogo.sumar(db, codigo, cantidad)
-                mensaje = "Cantidad agregada"
-            else:
-                resultado = db.execute("UPDATE despensa SET cantidad=? WHERE producto_id=?",
-                                       (cantidad, codigo))
-                if not resultado.rowcount:
+    try:
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            lote = None
+            if accion != "agregar":
+                lote = request.form.get("lote", type=int)
+                if "lote" not in request.form:
+                    # Las antiguas solicitudes por producto sólo son inequívocas con una fila.
+                    filas = db.execute("SELECT id FROM lotes WHERE ficha_id=?", (codigo,)).fetchmany(2)
+                    if len(filas) == 1:
+                        lote = filas[0][0]
+                if not lote or not 0 < lote < 2**63 or not db.execute(
+                        "SELECT 1 FROM lotes WHERE id=? AND ficha_id=?", (lote, codigo)).fetchone():
                     abort(404)
-                mensaje = "Cantidad actualizada"
-    flash(f"{mensaje} · {producto['nombre']}")
+            if accion == "eliminar":
+                if request.form.get("confirmar") != "si":
+                    abort(400)
+                db.execute("DELETE FROM lotes WHERE id=?", (lote,))
+                mensaje = "Presentación eliminada"
+            else:
+                medidas = calcular(request.form, item)
+                if accion == "agregar" and not any(medidas[2:]):
+                    raise ValueError("Agrega una cantidad mayor que cero.")
+                catalogo.guardar(db, codigo, *medidas, lote=lote)
+                mensaje = "Cantidad agregada" if accion == "agregar" else "Cantidad actualizada"
+    except ValueError as error:
+        if request.headers.get("Accept") == "application/json":
+            return {"error": str(error)}, 400
+        abort(400, str(error))
+    flash(f"{mensaje} · {item['nombre']}")
+    if request.headers.get("Accept") == "application/json":
+        return {"ok": True}
     return redirect(url_for("despensa.lista"), code=303)

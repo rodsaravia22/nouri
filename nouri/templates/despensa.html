@@ -1,35 +1,58 @@
 {% extends 'base.html' %}
+{% macro filtros_ui(f) %}
+<div class="filtros">
+  <select name="categoria" aria-label="Categoría"><option value="">Categorías</option>
+    {% for cat in categorias %}<option value="{{ cat }}" {% if cat==f.categoria %}selected{% endif %}>{{ cat }}{{ ' · +18' if cat=='Bebidas alcohólicas' }}</option>{% endfor %}
+  </select>
+  <select name="subcategoria" aria-label="Subcategoría"><option value="">Subcategorías</option>
+    {% for cat,sub in grupos %}<option data-cat="{{ cat }}" {% if sub==f.subcategoria and (not f.categoria or f.categoria==cat) %}selected{% endif %}>{{ sub }}</option>{% endfor %}
+  </select>
+  <select name="marca" aria-label="Marca"><option value="">Marcas</option>
+    {% for m in marcas %}<option {% if m==f.marca %}selected{% endif %}>{{ m }}</option>{% endfor %}
+  </select>
+</div>
+{% endmacro %}
 {% block contenido %}
 <div class="row titulo">
   <h1>Mi despensa</h1>
   <button class="btn" data-accion="agregar">{{ icon('plus') }} Agregar</button>
 </div>
-<form class="buscar" action="/despensa">
-  <input type="hidden" name="categoria" value="{{ categoria }}">
-  <button aria-label="Buscar">{{ icon('search') }}</button>
-  <input type="search" name="q" value="{{ q }}" aria-label="Buscar alimentos" placeholder="Buscar alimentos">
+<form id="inventario" action="/despensa">
+  <div class="buscar">
+    <button aria-label="Buscar">{{ icon('search') }}</button>
+    <input type="search" name="q" value="{{ filtros.q }}" maxlength="120" placeholder="Alimento o marca en casa" aria-label="Buscar en mi despensa">
+  </div>
+  {{ filtros_ui(filtros) }}
 </form>
-<div class="chips">
-  {% for cat in [''] + categorias %}
-  <a href="{{ url_for('despensa.lista', categoria=cat, q=q) }}" {% if categoria==cat %}aria-current="true"{% endif %}>{{ cat or 'Todas' }}</a>
-  {% endfor %}
-</div>
+<div class="row"><h2>Presentaciones <small>{{ total }}</small></h2>
+{% if filtros.values()|select|list %}<a href="/despensa" class="link">Quitar filtros</a>{% endif %}</div>
 {% if visibles %}
-<div class="row"><h2>Alimentos <small>{{ visibles|length }}</small></h2>
-{% if categoria or q %}<a href="/despensa" class="link">Quitar filtros</a>{% endif %}</div>
 <div class="grid">
   {% for p in visibles %}
-    <article class="card" data-id="{{ p.id }}">
-      {{ foto(p) }}
-      <small>{{ p.categoria }}</small>
+    <article class="card" data-id="{{ p.id }}" data-item='{{ p|tojson }}'>
+      {% if p.imagen %}<img class="alimento" loading="lazy" alt="" src="/static/{{ p.imagen }}">
+      {% else %}<div class="sustituto" data-grupo="{{ p.categoria }}">{{ icon('cat' ~ categorias.index(p.categoria)) }}</div>{% endif %}
+      <small>{{ p.categoria }}{{ ' · +18' if p.alcohol }}</small>
       <strong>{{ p.nombre }}</strong>
-      <span>{{ p.cantidad }} {{ 'unidades' if p.unidad_base=='unidad' and p.cantidad!=1 else p.unidad_base }}</span>
+      {% if p.marca %}<small>{{ p.marca }}</small>{% endif %}
+      {% if not p.suelto %}
+      <span>{{ p.cantidad }} {{ p.envase|lower }}{{ 's' if p.cantidad!=1 }}</span>
+      <small>{{ mostrar(p.neto,p.unidad_base) }} por {{ p.envase|lower }}</small>
+      {% if p.resto %}<small>Abierto · {{ mostrar(p.resto,p.unidad_base) }}</small>{% endif %}
+      {% endif %}
+      <span class="saldo" title="{{ p.total }} {{ p.unidad_base }}">Total: {{ p.medida }}</span>
+      {% if p.conjunto %}<small>{{ p.ingrediente }} en casa: {{ p.conjunto }}</small>{% endif %}
       <div class="acciones">
         <button data-accion="editar" aria-label="Editar {{ p.nombre }}">{{ icon('edit') }}Editar</button>
         <button data-accion="eliminar" aria-label="Eliminar {{ p.nombre }}">{{ icon('trash') }}</button>
       </div>
     </article>
   {% endfor %}
+</div>
+<div class="row">
+  {% if pagina>1 %}<a class="link" href="{{ url_for('despensa.lista',pagina=pagina-1,**filtros) }}">Anterior</a>{% endif %}
+  {% if mas or pagina>1 %}Página {{ pagina }}{% endif %}
+  {% if mas %}<a class="link" href="{{ url_for('despensa.lista',pagina=pagina+1,**filtros) }}">Siguiente {{ icon('arrow') }}</a>{% endif %}
 </div>
 {% else %}
 <section class="card vacio">
@@ -43,22 +66,42 @@
 </section>
 {% endif %}
 <dialog aria-labelledby="titulo">
-  <form method="post" id="cambio">
+  <div class="row"><h2 id="titulo">Agregar alimento</h2><button aria-label="Cerrar" class="cerrar">{{ icon('close') }}</button></div>
+  <form id="explorar">
+    <div class="buscar">{{ icon('search') }}<input type="search" name="q" maxlength="120" autocomplete="off" aria-label="Buscar en catálogo" placeholder="Producto o marca"></div>
+    {{ filtros_ui({}) }}
+    <small>Catálogo de demostración · Bebidas alcohólicas solo para mayores de 18 años, sin venta.</small>
+    <div id="resultados" aria-live="polite"></div>
+    <button type="button" id="mas">Cargar más</button>
+  </form>
+  <form method="post" id="cambio" hidden>
     <input type="hidden" name="csrf" value="{{ session.csrf }}">
-    <div class="row"><h2 id="titulo"></h2><button type="button" aria-label="Cerrar" class="cerrar">{{ icon('close') }}</button></div>
-    <label>Alimento
-      <select name="producto" required>
-        {% for p in productos %}
-        <option value="{{ p.id }}" data-unidad="{{ p.unidad_base }}" data-saldo="{{ p.cantidad or 0 }}">{{ p.nombre }}</option>
-        {% endfor %}
-      </select>
-    </label>
-    <p id="saldo"></p>
-    <label id="campo"><span></span>
-      <input name="cantidad" type="number" inputmode="numeric" max="999999999" step="1" required>
-    </label>
-    <p id="pregunta">¿Eliminar este alimento de tu despensa? El producto seguirá en el catálogo.</p>
-    <button class="btn" name="confirmar" value="si"></button>
+    <input type="hidden" name="producto">
+    <input type="hidden" name="lote">
+    <input type="hidden" name="confirmar" value="si">
+    <div id="seleccion"></div>
+    <button type="button" id="volver" class="link">Cambiar producto o marca</button>
+    <fieldset>
+      <label>Presentación<select name="formato"></select></label>
+      <label id="numero" for="cuantos">Cantidad</label>
+      <div class="paso">
+        <button type="button" aria-label="Disminuir">−</button>
+        <input id="cuantos" name="cantidad" inputmode="decimal" required>
+        <button type="button" aria-label="Aumentar">+</button>
+      </div>
+      <div class="medida">
+        <label>Contenido individual<input name="contenido" inputmode="decimal" required></label>
+        <label>Unidad<select name="unidad"></select></label>
+      </div>
+      <div class="medida">
+        <label>Resto de otro envase abierto<input name="resto" inputmode="decimal" placeholder="0"></label>
+        <label>Unidad<select name="unidad_resto"></select></label>
+      </div>
+      <output class="saldo" aria-live="polite"></output>
+    </fieldset>
+    <p id="pregunta">¿Eliminar esta presentación? Las demás se conservarán.</p>
+    <p id="error" role="alert"></p>
+    <button class="btn" type="submit"></button>
     <button class="cerrar" type="button">Cancelar</button>
   </form>
 </dialog>

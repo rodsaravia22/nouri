@@ -43,7 +43,7 @@ def tipo_para(cat, sub):
     return "ingrediente"
 
 
-def registrar(db, fila, interno=False):
+def registrar(db, fila, interno=False, principal=False):
     nombre = fila["nombre"].strip()
     ingrediente = fila["ingrediente"].strip()
     marca = fila.get("marca", "").strip()
@@ -65,6 +65,9 @@ def registrar(db, fila, interno=False):
     if foto and (not re.fullmatch(r"[\w-]+[.]webp", foto) or not (CARPETA/"static"/foto).is_file()):
         raise ValueError("Foto local no válida")
     existente = db.execute("SELECT * FROM productos WHERE nombre=?", (ingrediente,)).fetchone()
+    if not interno and not existente:
+        existente = db.execute("SELECT * FROM productos WHERE nombre_normalizado=?",
+                               (clave(ingrediente),)).fetchone()
     if existente:
         pid = existente["id"]
         if existente["unidad_base"] != base:
@@ -75,8 +78,9 @@ def registrar(db, fila, interno=False):
             raise ValueError("El ingrediente pertenece a otra categoría")
     else:
         pid = db.execute("""INSERT INTO productos
-            (nombre,categoria,unidad_base,referencia,precio_centavos,foto) VALUES(?,?,?,?,?,-1)""",
-                         (ingrediente, cat, base, contenido, precio)).lastrowid
+            (nombre,categoria,unidad_base,referencia,precio_centavos,foto,nombre_normalizado)
+            VALUES(?,?,?,?,?,-1,?)""",
+                         (ingrediente, cat, base, contenido, precio, clave(ingrediente))).lastrowid
     llave = clave(nombre + " " + marca)
     anterior = db.execute("SELECT * FROM fichas WHERE sku=?", (sku,)).fetchone()
     if anterior:
@@ -89,12 +93,15 @@ def registrar(db, fila, interno=False):
         (id,sku,producto_id,nombre,marca,subcategoria,formato,contenido,precio_centavos,
          fuente,fecha,tipo,disponible,foto_local,clave) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
         ON CONFLICT(producto_id,clave,formato,contenido) DO NOTHING""",
-               (pid if interno and not marca else None, sku, pid, nombre, marca, sub, forma,
+               (pid if principal else None, sku, pid, nombre, marca, sub, forma,
                 contenido, precio, fila["fuente"], fecha, tipo, disponible, foto, llave))
     return bool(db.execute("SELECT changes()").fetchone()[0])
 
 
 def poblar(db):
+    for fila in db.execute("SELECT id,nombre FROM productos").fetchall():
+        db.execute("UPDATE productos SET nombre_normalizado=? WHERE id=?",
+                   (clave(fila["nombre"]), fila["id"]))
     ejemplos = {}
     for cat, sub, base, forma, contenido, nombres in grupos():
         for nombre in nombres:
@@ -103,12 +110,14 @@ def poblar(db):
                         unidad_base=base, unidad=base, contenido=contenido, formato=forma,
                         sku="NOU-" + clave(nombre).replace(" ", "-"), precio_centavos=1200,
                         fuente=DEMO, fecha="", foto_local=foto)
-            registrar(db, fila, True)
+            registrar(db, fila, interno=True, principal=True)
             ejemplos[nombre] = fila
     # Precios por presentación derivados de los precios ilustrativos de la primera versión.
     db.execute("""UPDATE fichas SET precio_centavos=(
         SELECT (p.precio_centavos*fichas.contenido+p.referencia/2)/p.referencia
         FROM productos p WHERE p.id=fichas.producto_id)""")
+    registrar(db, dict(ejemplos["Leche"], formato="Bolsa", contenido=900,
+                       sku="NOU-LECHE-900", precio_centavos=720, foto_local=None), True)
     registrar(db, dict(ejemplos["Leche"], nombre="Leche natural", marca="PIL", formato="Tetra Pak",
                        sku="NOU-PIL-1L", fecha="2026-12-13", precio_centavos=800,
                        fuente="https://farmacorp.com/collections/leches/products/7771259753599"), True)

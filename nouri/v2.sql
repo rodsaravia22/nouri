@@ -1,4 +1,6 @@
 ALTER TABLE despensa RENAME TO respaldo_v1;
+ALTER TABLE productos ADD COLUMN nombre_normalizado TEXT;
+CREATE UNIQUE INDEX por_generico ON productos(nombre_normalizado);
 CREATE TABLE fichas (
     id INTEGER PRIMARY KEY,
     sku TEXT NOT NULL UNIQUE,

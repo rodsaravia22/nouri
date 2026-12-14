@@ -162,3 +162,39 @@ dialog .btn,form>.cerrar { width:100%; margin-top:14px }
 @media(prefers-reduced-motion:reduce) {
   * { animation:none!important; transition:none!important }
 }
+
+/* Presentaciones y búsqueda incremental */
+.filtros { display:grid; gap:7px; grid-template-columns:1fr 1.2fr .85fr; margin:12px 0 }
+.filtros select { min-width:0; margin:0; font-size:13px; padding:8px; background:white; color:var(--bosque); text-overflow:ellipsis }
+.alimento,.sustituto { width:86%; max-width:156px; aspect-ratio:1; align-self:center; margin:2px 0 12px; object-fit:contain }
+.sustituto { display:grid; place-items:center; color:var(--verde); background:#eef4eb; border-radius:22px }
+.sustituto svg { width:44%; height:auto; stroke-width:1.3 }
+article,.saldo,#resultados,#seleccion { overflow-wrap:anywhere }
+.saldo { display:block; width:100%; background:var(--menta); color:var(--bosque); font-weight:800; padding:9px; border-radius:10px; margin-top:10px }
+article>span.saldo { font-size:13px; color:var(--bosque) }
+dialog { padding:18px; max-width:490px; max-height:91dvh; overscroll-behavior:contain }
+dialog .row { margin:0 0 12px }
+#explorar .buscar { padding-left:14px; gap:10px; background:var(--crema) }
+#explorar .buscar input { font-size:16px; background:transparent }
+#resultados { margin-top:12px; max-height:44dvh; overflow-y:auto }
+#resultados button,#seleccion { width:100%; display:flex; align-items:center; justify-content:flex-start; text-align:left; gap:14px; padding:10px 6px; border-bottom:var(--borde) }
+#resultados button:hover,#resultados button:focus-visible { background:var(--crema); outline-offset:-3px }
+#resultados img,#seleccion img { width:52px; height:52px; object-fit:contain; border-radius:10px }
+#seleccion img { width:72px; height:72px }
+#mas { width:100%; color:var(--verde) }
+#cambio fieldset { border:0; padding:0; margin:0; min-width:0 }
+.medida,.paso { display:grid; align-items:end; gap:10px; margin:6px 0 12px; grid-template-columns:1fr 85px }
+.paso { grid-template-columns:46px 1fr 46px; align-items:center }
+.paso button { background:var(--menta); color:var(--bosque); border-radius:50%; font-size:23px }
+.paso input { margin:0; text-align:center }
+#numero,#pregunta { margin-top:12px }
+#error { color:#9d392d; font-size:14px; margin-top:6px }
+button:disabled { opacity:.55; cursor:default }
+@media(max-width:480px) {
+  .filtros { grid-template-columns:1.2fr 1fr }
+  .filtros select:first-child { grid-column:span 2 }
+  dialog { padding:14px 16px calc(14px + env(safe-area-inset-bottom)) }
+  dialog input,dialog select { padding:9px }
+  #seleccion img { width:54px; height:54px }
+  .medida,.paso { margin-bottom:8px }
+}
