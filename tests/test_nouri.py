@@ -41,8 +41,8 @@ def test_inicializacion(app):
         db = conexion()
         assert db.execute("PRAGMA foreign_keys").fetchone()[0] == 1
         assert not db.execute("PRAGMA foreign_key_check").fetchall()
-        assert len(productos()) == 16
-        assert len({p["categoria"] for p in productos()}) == 6
+        assert len(productos()) >= 500
+        assert len({p["categoria"] for p in productos()}) == 11
         assert db.execute("SELECT COUNT(DISTINCT receta_id) FROM ingredientes").fetchone()[0] == 5
         assert db.execute("SELECT COUNT(*) FROM recetas").fetchone()[0] == 5
 
@@ -74,7 +74,8 @@ def test_borrar_con_confirmacion(cliente, app):
     with app.app_context():
         inicializar()
         assert saldos() == {}
-        assert len(productos()) == 16
+        assert len(productos()) >= 500
+        assert any(p["nombre"] == "Arroz" for p in productos())
 
 
 @pytest.mark.parametrize("valor", ["", "-1", "0.5", "1e2", "arroz", "1000000000", "1; DROP TABLE productos"])
