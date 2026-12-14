@@ -82,7 +82,7 @@ def recibir_linea(db, pedido, ficha_id, cantidad):
     return bool(nuevo.rowcount)
 
 
-def buscar(filtros, inventario=False, limite=12):
+def buscar(filtros, inventario=False, limite=12, tienda=False):
     campos = "c.*"
     origen = "comerciales c"
     condiciones = ["1" if inventario else "c.disponible=1"]
@@ -98,10 +98,16 @@ def buscar(filtros, inventario=False, limite=12):
         if filtros.get(campo):
             condiciones.append("c." + campo + "=?")
             parametros.append(filtros[campo])
+    if tienda and filtros.get("formato"):
+        condiciones.append("c.formato=?")
+        parametros.append(filtros["formato"])
     pagina = int(filtros.get("pagina", 1))
     pagina = max(1, min(pagina, 10**12))
     orden = "c.clave,c.id" + (",l.id" if inventario else "")
-    if palabras:
+    if tienda:
+        orden = {"menor": "c.precio_centavos,c.clave", "mayor": "c.precio_centavos DESC,c.clave",
+                 "nombre": "c.clave"}.get(filtros.get("orden"), "c.alcohol,c.id>16,c.foto_local IS NULL,c.id") + ",c.id"
+    elif palabras:
         orden = "(c.clave=?) DESC," + orden
         parametros.append(clave(filtros["q"].strip()[:120]))
     sql = f"SELECT {campos} FROM {origen} WHERE {' AND '.join(condiciones)} ORDER BY {orden} LIMIT ? OFFSET ?"
