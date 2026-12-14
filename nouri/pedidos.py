@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 from flask import Blueprint, abort, flash, redirect, render_template, request
 
 from .db import conexion
+from .catalogo import recibir_linea
 from .mercado import resumen
 
 bp = Blueprint("pedidos", __name__)
@@ -75,7 +76,26 @@ def avanzar(pid):
         db.execute("BEGIN IMMEDIATE")
         p = consultar(pid)
         etapa = request.form.get("etapa", type=int)
-        if etapa != p["etapa"] or etapa not in (0, 1):
+        if p["etapa"] == 3 and etapa == 2:
+            flash("El pedido ya fue recibido")
+            return redirect(f"/pedidos/{pid}", 303)
+        if etapa != p["etapa"] or etapa not in (0, 1, 2) or p["estado"] != "en_camino":
             abort(409, "Actualiza el seguimiento")
-        db.execute("UPDATE pedidos SET etapa=etapa+1 WHERE id=?", (pid,))
+        if etapa == 2:
+            lineas = db.execute("""SELECT l.*,f.contenido FROM lineas_pedido l
+                JOIN fichas f ON f.id=l.ficha_id WHERE pedido_id=?""", (pid,)).fetchall()
+            if not lineas:
+                abort(409, "Pedido sin productos")
+            try:
+                for linea in lineas:
+                    if linea["contenido"] != linea["referencia"] or not recibir_linea(
+                            db, pid, linea["ficha_id"], linea["cantidad"]):
+                        abort(409, "Revisa las presentaciones del pedido")
+            except ValueError as error:
+                abort(409, str(error))
+            db.execute("""UPDATE pedidos SET estado='recibido', recibido_en=?, etapa=3
+                          WHERE id=?""", (ahora(), pid))
+            flash("Pedido recibido. Tu despensa está actualizada")
+        else:
+            db.execute("UPDATE pedidos SET etapa=etapa+1 WHERE id=?", (pid,))
     return redirect(f"/pedidos/{pid}", 303)
