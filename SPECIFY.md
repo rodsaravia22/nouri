@@ -1,5 +1,27 @@
 # Especificación de Nouri · v1.0.0 propuesta
 
+## Contrato de aceptación de la beta
+
+| Requisitos | Resultado exigible |
+|---|---|
+| RF11 registro, RF12 acceso, RF13 salida | Correo válido y único, credenciales erróneas rechazadas y sesión anterior revocada al salir. |
+| RF14 perfil, RF15 direcciones, RF16 aislamiento | Editar datos, elegir una dirección principal y reutilizarla en checkout. Dos titulares independientes no pueden leer ni alterar registros ajenos. |
+| RF17 permisos, RF18 contraseña | Registro sin rol privilegiado, acceso administrativo ajeno devuelve 403. Se exige la clave vigente para cambiar correo o clave. |
+| RF19 instalación, RF20 caché | Manifiesto standalone, iconos válidos y worker activo. Al desconectar, mostrar aviso genérico sin contenido privado. |
+| RF21 entrega, RF22 contador, RF23 demostración | La recarga conserva el plazo. Transiciones a 300, 1200 y 2100 segundos o a 10, 35 y 60 en la demo visible. |
+| RF24 historial, RF25 recepción | Registrar los hitos y acreditar una sola vez tras confirmación del titular, incluso con peticiones simultáneas. |
+| RF26 panel, RF27 usuarios, RF28 productos | Consultar estadísticas, suspender y reactivar usuarios, crear variantes y editar precio y disponibilidad sin alterar importes históricos. |
+| RF29 pedidos, RF30 ventas, RF31 auditoría | Buscar pedidos, consultar líneas y eventos, sumar importes simulados con envío y registrar actor y destino de las ediciones administrativas. |
+| RF32 experiencia | Navegación adaptable, avisos en español, controles de foco y alternativa de movimiento reducido. |
+
+RNF06–09 requieren hash scrypt, alcance por usuario, sesión persistente revocable y respaldo consistente. RNF10–13 exigen caché pública limitada, paginación de gestión, foco visible y ausencia de desbordamiento de página entre 320 y 1920 px. RNF14–17 requieren regresión completa, trazabilidad de operaciones, migraciones versionadas y reloj de servidor independiente de la pestaña. Véase [validación](VALIDATION.md).
+
+---
+
+## Antecedentes de las fases 1 a 3
+
+Las secciones siguientes conservan el contexto histórico. Para la beta prevalecen las indicaciones anteriores.
+
 La [validación de fase 1](VALIDATION.md) distingue los requisitos verificados de los objetivos de la versión completa. En el catálogo inicial cada SKU debe aparecer una sola vez al recorrer todas las páginas. Si una ficha declara una imagen, el recurso local debe responder correctamente. Las fichas pendientes conservan un icono de categoría.
 
 ## Ampliación aprobada de RF02, RF10 y RN01

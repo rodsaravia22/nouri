@@ -1,0 +1,22 @@
+# Migración de una instalación local
+
+En este equipo ya se preparó la beta. No repitas la importación. El archivo operativo es instance/beta.sqlite3. Las escrituras posteriores en la base antigua no se sincronizan.
+
+## Para otro equipo con v4
+
+1. Detén los servidores, cierra las conexiones y conserva una copia fuera de la carpeta de trabajo en almacenamiento privado. No publiques instance. Antes del primer arranque comprueba que no existe beta.sqlite3. Si ya existe, compara ambas bases y decide cuál usar sin sobrescribir archivos.
+2. Desde la raíz y con el entorno instalado, ejecuta en PowerShell la copia consistente. Los comandos siguientes requieren una fuente v4 válida. Para instalaciones nuevas sin datos omite este paso.
+
+```powershell
+.\.venv\Scripts\python.exe -c "import sqlite3; from pathlib import Path; from nouri.migraciones import copia; db=sqlite3.connect('file:instance/nouri.sqlite3?mode=ro',uri=True); assert db.execute('pragma user_version').fetchone()[0]==4; copia(db,Path('instance/fase4-original.sqlite3')); copia(db,Path('instance/beta.sqlite3'))"
+```
+
+3. Inicia una sola instancia. La fábrica hace un respaldo SQLite antes de cada cambio v5, v6 y v7, verifica integridad y relaciones y confirma cada versión en su propia transacción. En un equipo nuevo genera los datos iniciales para el hogar reservado.
+4. Compara recuentos, saldos agrupados por producto, líneas de pedidos y recepciones con la copia v4. El hogar 1 comienza bloqueado. Solo el operador local debe vincularlo al titular verificado. Usa correos distintos para estas dos órdenes interactivas. El segundo comando crea una cuenta independiente.
+
+```powershell
+.\.venv\Scripts\python.exe -m flask --app nouri crear-cuenta --hogar-anterior
+.\.venv\Scripts\python.exe -m flask --app nouri crear-cuenta --admin
+```
+
+5. Si falla la validación, detén el servicio, conserva la base fallida y sus archivos auxiliares por separado. Restaura el último respaldo verificado en una ruta vacía con el código compatible. Revisa las escrituras posteriores al respaldo antes de reanudar. No reduzcas manualmente user_version. Para volver a la aplicación anterior usa su base v4 conservada. Rota la clave de sesión al restaurar para invalidar cookies antiguas.

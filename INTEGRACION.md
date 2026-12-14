@@ -1,5 +1,24 @@
 # Guía de integración de la base de Nouri
 
+## Contrato vigente · SQLite v7
+
+La fábrica usa instance/beta.sqlite3. Ver [procedimiento de copia](MIGRATIONS.md) antes del primer inicio sobre una instalación v4. No accedas directamente a las tablas de otro titular.
+
+- v5 introduce usuarios, intentos, direcciones y usuario_id en lotes, planes, carrito y pedidos. La vista despensa agrupa por usuario_id y producto_id. carrito tiene clave compuesta de usuario y ficha. Solo puede haber una dirección principal y un plan activo por titular. El propietario 1 se reserva para el hogar anterior.
+- g.usuario se resuelve en auth.acceso. SQLite titular() devuelve su id o NULL fuera de sesión. Todas las lecturas y escrituras personales deben limitarse por usuario_id=titular(). Los hijos dias_plan, lineas_pedido, recepciones e historial_pedido se consultan tras validar su padre. Especifica el propietario al insertar. Los valores predeterminados de migración no sustituyen este requisito.
+- Conserva productos.id, fichas.id, SKU y las unidades normalizadas. Usa catalogo.saldos() y para_recetas() para inventario. Las fotografías pasan por catalogo.presentar(). Mantén los importes en centavos y la referencia de cada línea inmutable.
+- v6 añade inicio_utc y duracion a pedidos. Usa delivery.sincronizar() antes de leer y delivery.actualizar(db) dentro de una transacción existente. La etapa 0–3 determina el progreso y estado recibido identifica la confirmación. historial_pedido usa (pedido_id,paso). Las horas se presentan en UTC−4. El historial anterior conserva solo fechas conocidas.
+- v7 registra actor, acción y destino administrativo en auditoria. Reserva el alcance global de sincronización y estadísticas para admin. El panel consulta pedidos y eventos. El titular confirma la recepción.
+- GET y POST /login, /registro, /perfil. POST /salir y /direcciones. GET /checkout?ubicacion=ID y POST /checkout con modo normal o demo. GET /admin, /admin/usuarios, /admin/productos y /admin/pedidos. POST /admin/usuarios/ID y /admin/productos/ID. Todos los POST incluyen el token csrf de sesión.
+- Reutiliza base.html, ui.html, tienda.html y beta.css. El documento de acceso también importa pwa.html. Los recursos privados quedan fuera de sw.js. [Guía PWA](PWA.md).
+- Ejecuta la suite desde la raíz con el comando del README. tests/__init__.py prepara exclusivamente el hogar de los casos históricos. Para pruebas nuevas crea la app de nouri con DATABASE temporal y registra cada cliente como en tests/test_beta.py.
+
+---
+
+## Antecedentes de las fases 1 a 3
+
+Las secciones siguientes conservan el contexto histórico. Para la beta prevalecen las indicaciones anteriores.
+
 ## Revisar y comenzar
 
 Cada integrante debe usar su propia sesión de GitHub y su propia identidad Git. Para revisar antes del merge, clonar el repositorio y consultar la rama publicada. Si ya hay una copia local, revisar git status y usar git fetch origin en ella.
