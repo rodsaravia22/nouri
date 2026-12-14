@@ -1,0 +1,59 @@
+# Python y pruebas
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Entornos
+.venv/
+venv/
+env/
+ENV/
+.tox/
+
+# Datos locales de Flask y SQLite
+instance/
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-*
+*.sqlite3-*
+*.db-*
+
+# Configuración privada y credenciales
+.env
+.env.*
+!.env.example
+.envrc
+.flaskenv
+secrets/
+secrets.*
+credentials.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+.netrc
+.git-credentials
+
+# Archivos temporales y editores
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

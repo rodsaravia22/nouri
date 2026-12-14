@@ -1,0 +1,44 @@
+# Especificación de Nouri · v1.0.0 propuesta
+
+Los criterios siguientes describen resultados esperados. Su ejecución queda pendiente de implementación.
+
+## Requisitos funcionales y aceptación
+
+| ID | Comportamiento requerido | Criterio verificable |
+|---|---|---|
+| RF01 | Navegar entre inicio, despensa, recetas, plan y mercado | Desde inicio se abre cada módulo y se vuelve a inicio. Desde plan se llega a la lista y desde mercado al carrito y los pedidos. La sección activa se identifica. |
+| RF02 | Registrar, consultar, editar y eliminar alimentos | Registrar 300 g de arroz, editar a 100 g y recargar muestra 100 g en una fila. Eliminarlo lo quita de despensa y mantiene el producto en catálogo. Un valor negativo se rechaza sin modificar el saldo. |
+| RF03 | Ordenar recetas por ingredientes suficientes | Con 199 de 200 g de arroz y 2 de 2 huevos se obtiene 50 %. Con 200 g se obtiene 100 %. Una receta al 100 % aparece antes que una al 50 %. |
+| RF04 | Consultar detalle de receta | Abrir una receta muestra todos sus ingredientes, cantidades, unidades y pasos en orden. Las existencias permanecen iguales. |
+| RF05 | Planificar una receta por día en 7 o 30 días | Con inicio el 1 de abril se incluyen hasta el 7 o el 30 de abril, respectivamente. Reemplazar la receta del día 2 deja una sola asignación. Se rechaza una fecha exterior. |
+| RF06 | Generar lista de compras desde el plan y transferirla al carrito | Dos días de 200 g de arroz y 300 g en casa generan 100 g faltantes. Con 400 g la fila desaparece. Transferir dos veces 100 g deja 100 g si el carrito estaba vacío y conserva 150 g si ya tenía 150 g. |
+| RF07 | Explorar catálogo y gestionar carrito en Bs | Con al menos 15 productos, añadir 500 g a Bs 20/kg da Bs 10 de subtotal. Cambiar a 250 g da Bs 5. Eliminar la línea deja el carrito vacío. |
+| RF08 | Registrar pedido con dirección y simular envío | Un carrito de Bs 10 más envío da Bs 20. Una dirección vacía o un carrito vacío impiden confirmar. Un pedido válido conserva dirección, detalle y total, queda en camino y aún no modifica la despensa. |
+| RF09 | Confirmar recepción una sola vez | Con 100 g en casa, recibir 500 g deja 600 g y marca el pedido recibido. Repetir la confirmación mantiene 600 g. Si falla una línea, se revierte toda la recepción. |
+| RF10 | Persistir los datos del hogar en SQLite | Reiniciar conserva inventario, recetas, plan, carrito y pedidos. Cambiar un precio del catálogo no altera el detalle ni el total de un pedido previo. |
+
+## Reglas de negocio
+
+- **RN01.** Un hogar y un catálogo compartido. Cada producto mantiene una unidad base entre g, ml y unidad. Mínimo de 15 productos y 5 recetas con ingredientes y preparación. Ninguna cantidad puede ser negativa.
+- **RN02.** Coincidencia = 100 × número de ingredientes distintos con existencia suficiente / número de ingredientes distintos requeridos. Sumar requisitos repetidos del mismo producto antes de comparar. Un producto ausente vale cero. No se pondera por peso ni se usa inteligencia artificial.
+- **RN03.** Para cada producto, sumar los requisitos de todas las fechas incluidas, incluso si se repite la receta. Restar el inventario una sola vez y mostrar solo diferencias positivas. El plan no reserva ni descuenta existencias. El consumo se registra manualmente.
+- **RN04.** Al transferir, cada cantidad queda en el máximo entre lo que ya hay en el carrito y lo que falta. Conservar los demás productos. El usuario puede editar el resultado.
+- **RN05.** Precios ilustrativos en bolivianos. Subtotal = precio de referencia × cantidad base / cantidad de referencia. Un kilogramo equivale a 1000 g y un litro a 1000 ml. Añadir Bs 10 una vez por pedido. Congelar precios, referencias, subtotales y envío al registrar.
+- **RN06.** Solo la primera recepción acreditará todas las líneas del pedido. El estado y las cantidades deben cambiar juntos.
+
+## Requisitos no funcionales y restricciones
+
+| ID | Condición de verificación |
+|---|---|
+| RNF01 | A 360 y 1280 px se completa el recorrido sin desplazamiento horizontal de la página. Los controles tienen nombre, foco visible y funcionan con teclado. |
+| RNF02 | Las funciones de cálculo se pueden probar con Pytest sin navegador. Las pruebas de datos usan una base temporal independiente del hogar. |
+| RNF03 | Flask valida en servidor cantidades, fechas, productos, dirección y estado. Manipular el precio enviado desde el navegador no cambia el total calculado. |
+| RNF04 | El flujo funciona localmente sin cuentas, pagos, reparto real, servicios de IA ni APIs externas obligatorias. Las pantallas de pedido indican que es una simulación y usan direcciones ficticias en la demostración. |
+| RNF05 | Código legible para Programación I, organizado en funciones breves con nombres descriptivos. La revisión comprueba que las plantillas no contienen reglas de negocio y que los cálculos tienen ejemplos de prueba. |
+
+## Supuestos propuestos para aprobación
+
+- Usar cantidades enteras en medidas base. Permitir cero en despensa, exigir valores positivos en ingredientes y líneas de compra. Rechazar fracciones de unidad y referencias de precio iguales a cero.
+- Ordenar por porcentaje sin redondear y desempatar por nombre. Mostrar el porcentaje redondeado a un decimal. Rechazar recetas sin ingredientes.
+- Un plan activo con fecha inicial elegida, días opcionalmente vacíos y ventanas consecutivas de 7 o 30 días. Conservar planes anteriores al crear otro. Permitir retirar una asignación ya cocinada para excluirla del cálculo sin alterar la despensa.
+- Redondear cada subtotal al centavo más próximo, con medios hacia arriba, antes de sumar. Vaciar el carrito al registrar correctamente el pedido. Simular el trayecto con dos estados, en camino y recibido, sin temporizador.

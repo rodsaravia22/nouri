@@ -1,0 +1,27 @@
+# Tareas de Nouri
+
+La publicación documental y el inicio de la base están autorizados. Antes de A01 se esperan las instrucciones de diseño y programación. Los supuestos de [SPECIFY.md](SPECIFY.md) se revisarán antes de implementar las reglas correspondientes. Las asignaciones representan responsabilidades previstas.
+
+| ID | Descripción | Requisito | Componente | Responsable | Depende de | Verificación prevista | Estado |
+|---|---|---|---|---|---|---|---|
+| D01 | Revisar alcance inicial y acordar el orden de creación de ramas | RF01–RF10 | Documentación | Equipo | — | Aprobación explícita y flujo recogido en PLAN.md | Aprobada |
+| A01 | Crear aplicación Flask y documentar instalación | RF01, RNF05 | Base | Alejandro Jimenez | D01 | Arranque desde entorno limpio | Pendiente |
+| A02 | Definir esquema, carga inicial y catálogo común | RF10, RN01 | SQLite | Alejandro Jimenez | A01 | Cargar dos veces y verificar claves, al menos 15 productos y 5 recetas sin duplicar | Pendiente |
+| A03 | Preparar operaciones compartidas de saldo y base temporal | RF02, RF09, RNF02 | Inventario | Alejandro Jimenez | A02 | Probar saldo ausente, suma y reversión | Pendiente |
+| A04 | Crear plantilla, navegación y estilos adaptables | RF01, RNF01 | Interfaz | Alejandro Jimenez | A01 | Revisar foco y navegación a 360 y 1280 px | Pendiente |
+| A05 | Implementar altas, consultas, edición y bajas | RF02, RNF03 | Despensa | Alejandro Jimenez | A03, A04 | Validar edición, eliminación y rechazo de negativos | Pendiente |
+| A06 | Mostrar resumen, receta diaria y faltantes | RF01, RF03, RF06 | Inicio | Alejandro Jimenez | A05, J03 | Contrastar resumen con módulos vacíos y con datos | Pendiente |
+| A07 | Probar rutas, navegación e inventario persistente | RF01, RF02, RF10 | Pruebas de base | Alejandro Jimenez | A06 | Pytest y revisión de navegación tras reinicio | Pendiente |
+| J01 | Calcular coincidencias y mostrar preparación | RF03, RF04 | Recetas | Jorge Saravia | A03, A04 | Verificar orden, 0 %, 50 %, 100 % y pasos | Pendiente |
+| J02 | Asignar, cambiar y retirar recetas por fecha | RF05 | Plan | Jorge Saravia | J01 | Comprobar periodos de 7 y 30 días y límite de una receta | Pendiente |
+| J03 | Agregar necesidades y calcular faltantes | RF06 | Lista | Jorge Saravia | J02 | Dos veces 200 g menos 300 g producen 100 g | Pendiente |
+| J04 | Probar coincidencias, fechas y lista | RF03–RF06, RF10 | Pruebas de planificación | Jorge Saravia | J03 | Pytest con planes vacíos, repetidos y reabiertos | Pendiente |
+| M01 | Crear catálogo, carrito y cálculo de precios | RF07 | Mercado | Diego Toro | A03, A04 | Comprobar que 500 g a Bs 20/kg dan Bs 10 | Pendiente |
+| M02 | Importar faltantes al carrito | RF06, RF07 | Transferencia | Diego Toro | M01, J03 | Repetir transferencia y conservar cantidades mayores | Pendiente |
+| M03 | Registrar dirección, envío, detalle histórico y estado | RF08, RF10 | Pedidos | Diego Toro | M01 | Rechazar dirección vacía y verificar total tras cambiar precio | Pendiente |
+| M04 | Confirmar entrega en una transacción | RF09 | Recepción | Diego Toro | M03, A03 | Recibir 500 g dos veces sobre 100 g deja 600 g | Pendiente |
+| M05 | Probar carrito, pedidos y fallos parciales | RF07–RF10, RNF03 | Pruebas de mercado | Diego Toro | M02, M04 | Pytest con precio manipulado y reversión de varias líneas | Pendiente |
+| I01 | Validar flujo integrado en develop | RF01–RF10, RNF01–RNF05 | Integración | Equipo | A07, J04, M05 | Ejecutar el recorrido de PLAN.md, documentar resultados y errores | Pendiente |
+| R01 | Preparar versión y revisar instrucciones | RF01–RF10 | release/v1.0.0 | Equipo | I01 | Repetir instalación y pruebas, solicitar aprobación de publicación | Pendiente |
+
+**Orden de integración.** Compartir A01–A04 en develop antes de iniciar los módulos dependientes. Integrar J03 antes de A06 y M02. La autorización para implementar y la autorización para publicar se gestionan por separado.
