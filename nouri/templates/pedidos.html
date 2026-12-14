@@ -1,0 +1,8 @@
+{% extends 'tienda.html' %}
+{% block tienda %}
+{% for p in pedidos %}
+<a class="card panel pedido" href="/pedidos/{{ p.id }}"><div class="par"><h2>Pedido #{{ p.id }}</h2><b class="estado">{{ etapas[p.etapa] }}</b></div>
+<small>{{ p.fecha }} · {{ p.ciudad }} · {{ p.direccion }}</small>
+<div class="par"><strong>{{ p.total_centavos|bs }}</strong><span>Ver detalle →</span></div></a>
+{% else %}<h2>Aún no tienes pedidos</h2><a class="link" href="/mercado">Explorar el mercado →</a>{% endfor %}
+{% endblock %}

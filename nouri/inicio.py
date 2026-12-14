@@ -1,17 +1,10 @@
 from datetime import datetime, timedelta, timezone
 
-from flask import Blueprint, abort, render_template
+from flask import Blueprint, render_template
 
 from .db import conexion
 
 bp = Blueprint("inicio", __name__)
-PENDIENTES = {
-    "mercado": ("Mercado", "Encuentra los ingredientes que te faltan para la semana.", "bag"),
-    "carrito": ("Mi carrito", "Revisa tus productos antes de hacer un pedido simulado.", "cart"),
-    "pedidos": ("Mis pedidos", "Consulta tus entregas simuladas y confirma su recepción.", "box"),
-}
-
-
 @bp.app_context_processor
 def contexto():
     fecha = datetime.now(timezone(timedelta(hours=-4)))
@@ -29,11 +22,3 @@ def inicio():
     """).fetchone()
     platos = conexion().execute("SELECT * FROM recetas WHERE foto IS NOT NULL ORDER BY id").fetchall()
     return render_template("inicio.html", activo="inicio", resumen=resumen, platos=platos)
-
-
-@bp.get("/<seccion>")
-def pendiente(seccion):
-    if seccion not in PENDIENTES:
-        abort(404)
-    titulo, texto, icono = PENDIENTES[seccion]
-    return render_template("pendiente.html", activo=seccion, titulo=titulo, texto=texto, icono=icono)

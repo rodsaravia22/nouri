@@ -5,7 +5,7 @@ from pathlib import Path
 
 from flask import Flask, abort, request, session
 
-from . import mercado, db, inicio, despensa, recetas, plan, lista
+from . import pedidos, mercado, db, inicio, despensa, recetas, plan, lista
 
 
 def create_app(config=None):
@@ -38,6 +38,7 @@ def create_app(config=None):
 
     app.register_blueprint(inicio.bp)
     app.register_blueprint(mercado.bp)
+    app.register_blueprint(pedidos.bp)
     app.register_blueprint(recetas.bp)
     app.register_blueprint(plan.bp)
     app.register_blueprint(lista.bp)
