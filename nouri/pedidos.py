@@ -55,6 +55,8 @@ def historial():
 
 
 def consultar(pid):
+    if not 1 <= pid <= 2**63 - 1:
+        abort(404)
     p = conexion().execute("SELECT * FROM pedidos WHERE id=?", (pid,)).fetchone()
     if not p:
         abort(404)
