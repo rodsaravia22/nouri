@@ -1,13 +1,11 @@
 from datetime import datetime, timedelta, timezone
 
-from flask import Blueprint, abort, render_template, request
+from flask import Blueprint, abort, render_template
 
 from .db import conexion
 
 bp = Blueprint("inicio", __name__)
 PENDIENTES = {
-    "recetas": ("Recetas", "Descubre qué cocinar según los ingredientes de tu despensa.", "chef"),
-    "planificador": ("Planificador", "Organiza tus comidas para 7 o 30 días.", "calendar"),
     "mercado": ("Mercado", "Encuentra los ingredientes que te faltan para la semana.", "bag"),
     "carrito": ("Mi carrito", "Revisa tus productos antes de hacer un pedido simulado.", "cart"),
     "pedidos": ("Mis pedidos", "Consulta tus entregas simuladas y confirma su recepción.", "box"),
@@ -38,6 +36,4 @@ def pendiente(seccion):
     if seccion not in PENDIENTES:
         abort(404)
     titulo, texto, icono = PENDIENTES[seccion]
-    if seccion == "planificador" and request.args.get("dias") in ("7", "30"):
-        titulo = "Plan semanal" if request.args["dias"] == "7" else "Plan mensual"
     return render_template("pendiente.html", activo=seccion, titulo=titulo, texto=texto, icono=icono)

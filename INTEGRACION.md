@@ -69,3 +69,17 @@ Ejemplo con una única ficha de tres envases de 1 L y un resto de 250 ml. El gen
 | GET /recetas, /planificador, /mercado, /carrito y /pedidos | Vistas temporales de inicio.pendiente. El plan acepta dias=7 o dias=30. Sustituirlas con rutas específicas de cada Blueprint y registrar esos módulos en create_app. |
 
 Las plantillas extienden base.html y definen el bloque contenido. Pasar activo con el identificador del menú y titulo para la pestaña. ui.html aporta icon(nombre) y simbolos(). Para alimentos usar la ruta static de imagen resuelta con carga diferida y el icono de categoría si falta. Reutilizar .card, .btn, .row, .grid, .link y .vacio en nouri.css. Mantener foco visible, navegación inferior y barra lateral. El script app.js contiene lógica específica de despensa, por lo que los futuros diálogos deben tener inicialización independiente. Todo POST debe incluir session.csrf y un GET inicial para establecer la sesión. Tras reiniciar Flask recargar las vistas abiertas.
+
+## Fase 2 · J01 a J04 · versión 3
+
+Esta sección sustituye las referencias anteriores a las rutas provisionales de recetas y plan. Al iniciar Flask, después de v2, recetas.migrar ejecuta una transacción. Crea detalles_receta, añade dias_plan.tandas con valor inicial 1 y carga recetario.txt. Las primeras cinco filas amplían las recetas existentes. Para las restantes se resuelve el nombre normalizado y la unidad al cargar. Las consultas posteriores usan producto_id. Las imágenes proceden de platos.png y de los recursos locales ya presentes en el catálogo de Nouri. Si falta una imagen se muestra un símbolo del plato.
+
+GET /recetas admite q, categoria, minimo y tiempo. GET /recetas/<id> admite tandas de 1 a 6. Se escala por recetas completas para mantener enteras las unidades. El tiempo es una estimación para la tanda original. El agua de cocción se considera disponible. La disponibilidad se vuelve a calcular al consultar la página.
+
+GET /planificador permite previsualizar inicio (ISO) y dias (7 o 30). Cada combinación identifica un plan independiente. POST con csrf, plan (id activo o 0), inicio, dias y accion permite activar, guardar o quitar. Guardar requiere fecha, receta y tandas. Quitar requiere fecha y el plan activo. Cambiar de rango conserva los planes anteriores. GET /lista muestra solo el plan activo.
+
+### Interfaz para Diego · M02
+
+En contexto Flask, nouri.lista.faltantes() devuelve una lista de diccionarios con producto_id, nombre, categoria, unidad_base, necesario, disponible, falta y opciones. Cada opción ofrece id de ficha, producto_id, nombre, marca, formato, contenido y envases mínimos redondeados hacia arriba. Son alternativas entre sí. Confirmar la selección comercial antes de crear líneas. Una bolsa de 5000 g puede cubrir una falta de 100 g y la necesidad sigue siendo 100 g.
+
+nouri.lista.para_carrito(actual) recibe y devuelve un diccionario de producto_id a cantidad en unidad base. Para cada falta conserva el máximo entre el valor existente y el necesario. Repetir la operación con el mismo plan e inventario conserva el resultado. Mantiene otros productos y no escribe en SQLite. Diego debe aplicar la propuesta dentro de su transacción y validar fichas, cantidades y disponibilidad. La persistencia de la transferencia queda en M02.

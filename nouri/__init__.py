@@ -5,7 +5,7 @@ from pathlib import Path
 
 from flask import Flask, abort, request, session
 
-from . import db, inicio, despensa
+from . import db, inicio, despensa, recetas, plan, lista
 
 
 def create_app(config=None):
@@ -23,6 +23,7 @@ def create_app(config=None):
     app.teardown_appcontext(db.cerrar)
     with app.app_context():
         db.inicializar()
+        recetas.migrar(db.conexion())
 
     @app.before_request
     def proteger_formularios():
@@ -30,12 +31,24 @@ def create_app(config=None):
             return
         if request.method == "POST":
             if not session.get("csrf") or request.form.get("csrf") != session["csrf"]:
-                abort(400, "Sesión vencida. Recarga la despensa antes de continuar.")
+                abort(400, "Sesión vencida. Recarga la página antes de continuar.")
         elif "csrf" not in session:
             session["csrf"] = secrets.token_urlsafe()
 
     app.register_blueprint(inicio.bp)
+    app.register_blueprint(recetas.bp)
+    app.register_blueprint(plan.bp)
+    app.register_blueprint(lista.bp)
     app.register_blueprint(despensa.bp)
+
+    @app.errorhandler(400)
+    @app.errorhandler(409)
+    def error_formulario(error):
+        if request.blueprint not in ("recetas", "plan"):
+            return error
+        from flask import render_template
+        seccion = "recetas" if request.blueprint == "recetas" else "planificador"
+        return render_template("error_cocina.html", activo=seccion, mensaje=error.description), error.code
 
     @app.cli.command("importar")
     @click.argument("archivo", type=click.Path(exists=True))

@@ -36,3 +36,22 @@ En el primer intento, Escape limpió la búsqueda sin cerrar el diálogo. La rep
 - A06 es parcial. La inspiración no es una recomendación calculada. Tampoco se validaron planificación, lista automática, ventas, pedidos ni reparto como módulos terminados.
 - La aplicación se limita a un hogar local. No se ensayaron concurrencia, despliegue productivo ni dispositivos físicos. Las pruebas de anchos corresponden al navegador de escritorio.
 - La integración queda pendiente de revisión y aprobación de Jorge Saravia o Diego Toro. Este informe no constituye una aprobación del PR.
+
+## Fase 2 · Validación local del 14 de diciembre de 2026
+
+En feature/recipes-planner se ejecutó .\.venv\Scripts\python.exe -m pytest -q --tb=short con 74 casos aprobados en 38,44 s. Se mantienen los 61 casos anteriores con expectativas actualizadas en test_inicializacion y test_navegacion para las 60 recetas y las dos rutas habilitadas. Los 13 casos de test_recetas.py cubren RF03–RF06 y RF10, incluidos saldos parciales, tres litros de leche, tandas, límites temporales, cambios y reapertura del plan, agregación, propuestas repetidas y conservación del inventario.
+
+Se compararon las filas de productos, fichas, lotes y recetas previas al migrar la base local. Permanecieron los 683 genéricos, las 686 fichas, los 9 lotes y las cinco recetas originales. SQLite devolvió ok en integrity_check y ninguna infracción en foreign_key_check. La base final tiene 60 recetas. Inicio, despensa, recetas, detalle, planificador, lista y mercado respondieron HTTP 200 en el puerto 5050.
+
+### Evidencia visual
+
+En Edge con Playwright y base aislada de demostración se buscó arroz con huevo, se abrió el detalle, se guardaron dos comidas y se volvió a consultar el calendario y la lista. Se comprobó que el plan mensual presenta 30 días. La lista mostró 400 g necesarios, 300 g disponibles y 100 g faltantes de arroz. Se revisaron visualmente las capturas. La anchura del documento coincidió con 360 y 1280 px en las cuatro vistas. Para las capturas móviles largas se amplió la altura para situar la navegación fija al final. Son vistas de navegador, sin validación en un teléfono físico.
+
+| Vista | Escritorio | Móvil |
+|---|---|---|
+| Recetas | [1280](docs/recetas-1280.jpg) | [360](docs/recetas-360.jpg) |
+| Detalle | [1280](docs/detalle-1280.jpg) | [360](docs/detalle-360.jpg) |
+| Plan | [1280](docs/plan-1280.jpg) | [360](docs/plan-360.jpg) |
+| Lista | [1280](docs/lista-1280.jpg) | [360](docs/lista-360.jpg) |
+
+La propuesta para el carrito se verificó en memoria. La transferencia efectiva depende de M02. Las recetas y sus tiempos son orientativos y no se han probado en cocina. La composición de imágenes representa ingredientes cuando no existe fotografía del plato.

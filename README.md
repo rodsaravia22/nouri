@@ -6,7 +6,7 @@ Proyecto final universitario de Programación I para Bolivia. Nouri propone cone
 
 ## Estado
 
-Fase 1 · Base validada en `feature/pantry`, pendiente de revisión del equipo e integración en `develop`. Inicio y despensa funcionales. Recetas, planificador, mercado, carrito y pedidos muestran avisos de desarrollo. La inspiración culinaria procede de datos de ejemplo y aún no se calcula por coincidencia.
+Fase 2 · La base de despensa está integrada en develop. En feature/recipes-planner se pueden consultar 60 recetas, ajustar cantidades, organizar un plan de 7 o 30 días y revisar su lista. Mercado, carrito y pedidos siguen pendientes. La inspiración de inicio mantiene las tres fotos originales y enlaza a sus detalles.
 
 [Validación y capturas](VALIDATION.md) · [Contratos de integración para Jorge y Diego](INTEGRACION.md)
 

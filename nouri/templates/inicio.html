@@ -17,7 +17,7 @@
 <div class="row"><h2>Inspiración culinaria</h2><a class="link" href="/recetas">Ver recetas {{ icon('arrow') }}</a></div>
 <div class="platos">
   {% for plato in platos %}
-    <a class="card" href="/recetas"><div class="plato" style="--pos:{{ plato.foto }}"></div><strong>{{ plato.nombre }}{{ icon('next') }}</strong></a>
+    <a class="card" href="/recetas/{{ plato.id }}"><div class="plato" style="--pos:{{ plato.foto }}"></div><strong>{{ plato.nombre }}{{ icon('next') }}</strong></a>
   {% endfor %}
 </div>
 <div class="row"><h2>Organiza tu semana</h2></div>
@@ -27,5 +27,5 @@
   <a href="/carrito">{{ icon('cart') }}Carrito ({{ carrito }})</a>
   <a href="/pedidos">{{ icon('box') }}Mis pedidos</a>
 </div>
-<p class="nota">Próximamente podrás usar las recetas, el planificador y las compras. La despensa ya está disponible.</p>
+<p class="nota"><a class="link" href="/lista">Consultar lista de compras {{ icon("arrow") }}</a></p>
 {% endblock %}

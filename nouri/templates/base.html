@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#F8F7F2">
   <title>{{ titulo|default(activo|capitalize) }} · Nouri</title>
   <link rel="stylesheet" href="/static/nouri.css">
+  {% if activo in ("recetas","planificador") %}<link rel="stylesheet" href="/static/cocina.css">{% endif %}
   <script src="/static/app.js" defer></script>
 </head>
 <body>

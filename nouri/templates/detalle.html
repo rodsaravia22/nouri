@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% from 'recetas.html' import portada %}
+{% block contenido %}
+<div class="cocina">
+<a class="link" href="/recetas">← Todas las recetas</a>
+<div class="card pareja">
+{{ portada(r) }}
+<div class="interior">
+<small>{{ r.categoria }} · {{ r.minutos }} min · {{ r.dificultad }}</small>
+<h1>{{ r.nombre }}</h1><p>{{ r.descripcion }}</p>
+<form class="linea"><label>Porciones<select name="tandas">{% for n in range(1,7) %}<option value="{{ n }}" {% if n==tandas %}selected{% endif %}>{{ n*r.porciones }}</option>{% endfor %}</select></label><button class="link">Recalcular</button></form>
+<a class="btn" href="/planificador?receta={{ r.id }}&tandas={{ tandas }}#elegir">{{ icon('plus') }} Añadir al plan</a>
+{% if r.faltan %}<a class="link" href="#faltantes">Ver faltantes ({{ r.faltan|length }})</a>{% endif %}
+</div></div>
+<div class="pareja columnas">
+<div class="card interior"><h2>Ingredientes <small>{{ r.personas }} pers.</small></h2>
+{% for grupo,items in [('Disponibles',r.items_receta|rejectattr('falta')|list),('Faltantes',r.faltan)] %}
+{% if items %}<h3 {% if grupo=='Faltantes' %}id="faltantes"{% endif %}>{{ grupo }}</h3>{% endif %}
+{% for p in items %}<div class="ingrediente"><strong>{{ p.nombre }} · {{ p.necesario }} {{ 'ud.' if p.unidad_base=='unidad' else p.unidad_base }}</strong><small>En casa: {{ p.disponible }} {{ 'ud.' if p.unidad_base=='unidad' else p.unidad_base }}</small>
+{% if p.falta %}<b class="falta">Faltan {{ p.falta }} {{ 'ud.' if p.unidad_base=='unidad' else p.unidad_base }}</b>{% else %}<b>✓ Suficiente</b>{% endif %}</div>{% endfor %}
+{% endfor %}</div>
+<div class="card interior"><h2>Preparación</h2><ol>{% for paso in r.pasos %}<li>{{ paso }}</li>{% endfor %}</ol></div>
+</div></div>
+{% endblock %}

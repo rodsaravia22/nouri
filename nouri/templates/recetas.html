@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% macro portada(r) %}
+<div class="portada" aria-hidden="true">
+{% if r.foto is not none %}<div class="plato" style="--pos:{{ r.foto }}"></div>
+{% elif r.imagenes %}{% for imagen in r.imagenes %}<img loading="lazy" src="/static/{{ imagen }}" alt="">{% endfor %}
+{% else %}<span>{{ r.icono }}</span>{% endif %}
+<b>{{ r.porcentaje_texto }} % disponible</b>
+</div>
+{% endmacro %}
+{% block contenido %}
+<div class="cocina">
+<div class="linea"><h1>Recetas</h1><a href="/planificador" class="link">{{ icon('calendar') }} Mi plan</a></div>
+<p>Primero, los platos para los que tienes más ingredientes suficientes.</p>
+<form class="herramientas" role="search">
+<input type="search" aria-label="Buscar receta o ingrediente" placeholder="Receta o ingrediente" name="q" value="{{ request.args.get('q','') }}">
+{% for campo,etiqueta,opciones in [('categoria','Categoría',categorias),('minimo','Disponibilidad',['50','75','100']),('tiempo','Tiempo',['15','30','45','60'])] %}
+<select name="{{ campo }}" aria-label="{{ etiqueta }}"><option value="">{{ etiqueta }}</option>
+{% for op in opciones %}<option value="{{ op }}" {% if request.args.get(campo)==op %}selected{% endif %}>{{ op if campo=='categoria' else ('Desde '~op~' %' if campo=='minimo' else 'Hasta '~op~' min') }}</option>{% endfor %}</select>
+{% endfor %}
+<button class="btn">{{ icon('search') }} Buscar</button><a class="link" href="/recetas">Limpiar</a>
+</form>
+<h2>Para ti <small>{{ platos|length }}</small></h2>
+<div class="mosaico">
+{% for r in platos %}
+<a class="card receta" href="/recetas/{{ r.id }}">{{ portada(r) }}
+<div class="interior"><small>{{ r.categoria }} · {{ r.minutos }} min · {{ r.dificultad }}</small>
+<h3>{{ r.nombre }}</h3><p>{{ r.descripcion }}</p>
+<div class="linea"><strong>{{ 'Faltan ' ~ r.faltan|length if r.faltan|length > 1 else ('Falta 1' if r.faltan else 'Todo listo') }}{{ ' ingredientes' if r.faltan|length > 1 else (' ingrediente' if r.faltan else '') }}</strong>{{ icon('next') }}</div></div></a>
+{% else %}<p>Sin coincidencias. Prueba otro ingrediente o limpia los filtros.</p>{% endfor %}
+</div></div>
+{% endblock %}
