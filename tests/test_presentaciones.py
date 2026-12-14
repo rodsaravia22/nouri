@@ -150,6 +150,30 @@ def test_catalogo_sin_cargar_despensa(app):
         assert filas[0]["producto_id"] == filas[1]["producto_id"]
 
 
+def test_recursos_y_paginacion_completa(app):
+    cliente = app.test_client()
+    codigos = set()
+    fotos = set()
+    pagina = 1
+    while True:
+        datos = cliente.get("/despensa/catalogo", query_string={"pagina": pagina}).json
+        assert len(datos["productos"]) <= 12
+        for p in datos["productos"]:
+            assert p["sku"] not in codigos
+            codigos.add(p["sku"])
+            if p["imagen"]:
+                fotos.add(p["imagen"])
+        if not datos["mas"]:
+            break
+        pagina += 1
+    assert len(codigos) == 686
+    assert "catalogo/NOU-MANDARINA.webp" in fotos
+    for foto in fotos:
+        with cliente.get("/static/" + foto) as respuesta:
+            assert respuesta.status_code == 200
+            assert respuesta.data[8:12] == b"WEBP"
+
+
 def test_contratos(app,enviar):
     enviar()
     with app.app_context():

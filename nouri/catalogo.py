@@ -1,7 +1,12 @@
 import re
+from pathlib import Path
 from .db import conexion
 from .importar import clave
 from .medidas import BASE, MAXIMO, opciones, mostrar
+
+# Resolver por SKU también en instalaciones existentes, sin reescribir el inventario.
+FOTOS_SKU = {p.stem: "catalogo/" + p.name
+             for p in (Path(__file__).parent / "static" / "catalogo").glob("NOU-*.webp")}
 
 
 def producto(identificador):
@@ -114,7 +119,7 @@ def buscar(filtros, inventario=False, limite=12):
 def presentar(fila):
     p = dict(fila)
     p["opciones"] = opciones(p["unidad_base"], p["subcategoria"])
-    p["imagen"] = p["foto_local"]
+    p["imagen"] = p["foto_local"] or FOTOS_SKU.get(p["sku"])
     if p["foto"] >= 0 and (not p["imagen"] and p["id"] == p["producto_id"]
                           or p.get("envase") == BASE[p["unidad_base"]]):
         p["imagen"] = f"p{p['foto']}.webp"
