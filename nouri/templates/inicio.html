@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h1>¡Hola, {{ config.NOMBRE }}!</h1>
+<section class="hero">
+  <h2>Tu semana<br>empieza aquí</h2>
+  <a class="btn" href="/planificador">Planificar comidas {{ icon('arrow') }}</a>
+</section>
+<div class="row"><h2>Tu cocina</h2><a class="link" href="/despensa">{{ icon('pantry') }} Ver despensa</a></div>
+<div class="atajos">
+  {% for ruta,dibujo,nombre,detalle in [
+    ('despensa','pantry','Mi despensa',resumen.total ~ (' alimento' if resumen.total == 1 else ' alimentos') ~ ' en stock'),
+    ('recetas','chef','Recetas','Recomendadas'),
+    ('mercado','bag','Mercado','Explorar productos')] %}
+    <a href="/{{ ruta }}" class="atajo card"><i>{{ icon(dibujo) }}</i><div><strong>{{ nombre }}</strong><small>{{ detalle }}</small></div>{{ icon('next') }}</a>
+  {% endfor %}
+</div>
+<div class="row"><h2>Inspiración culinaria</h2><a class="link" href="/recetas">Ver recetas {{ icon('arrow') }}</a></div>
+<div class="platos">
+  {% for plato in platos %}
+    <a class="card" href="/recetas"><div class="plato" style="--pos:{{ plato.foto }}"></div><strong>{{ plato.nombre }}{{ icon('next') }}</strong></a>
+  {% endfor %}
+</div>
+<div class="row"><h2>Organiza tu semana</h2></div>
+<div class="opciones">
+  <a href="/planificador?dias=7">{{ icon('calendar') }}Plan semanal</a>
+  <a href="/planificador?dias=30">{{ icon('calendar') }}Plan mensual</a>
+  <a href="/carrito">{{ icon('cart') }}Carrito ({{ carrito }})</a>
+  <a href="/pedidos">{{ icon('box') }}Mis pedidos</a>
+</div>
+<p class="nota">Próximamente podrás usar las recetas, el planificador y las compras. La despensa ya está disponible.</p>
+{% endblock %}

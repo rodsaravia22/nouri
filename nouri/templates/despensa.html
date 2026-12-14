@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<div class="row titulo">
+  <h1>Mi despensa</h1>
+  <button class="btn" data-accion="agregar">{{ icon('plus') }} Agregar</button>
+</div>
+<form class="buscar" action="/despensa">
+  <input type="hidden" name="categoria" value="{{ categoria }}">
+  <button aria-label="Buscar">{{ icon('search') }}</button>
+  <input type="search" name="q" value="{{ q }}" aria-label="Buscar alimentos" placeholder="Buscar alimentos">
+</form>
+<div class="chips">
+  {% for cat in [''] + categorias %}
+  <a href="{{ url_for('despensa.lista', categoria=cat, q=q) }}" {% if categoria==cat %}aria-current="true"{% endif %}>{{ cat or 'Todas' }}</a>
+  {% endfor %}
+</div>
+{% if visibles %}
+<div class="row"><h2>Alimentos <small>{{ visibles|length }}</small></h2>
+{% if categoria or q %}<a href="/despensa" class="link">Quitar filtros</a>{% endif %}</div>
+<div class="grid">
+  {% for p in visibles %}
+    <article class="card" data-id="{{ p.id }}">
+      {{ foto(p) }}
+      <small>{{ p.categoria }}</small>
+      <strong>{{ p.nombre }}</strong>
+      <span>{{ p.cantidad }} {{ 'unidades' if p.unidad_base=='unidad' and p.cantidad!=1 else p.unidad_base }}</span>
+      <div class="acciones">
+        <button data-accion="editar" aria-label="Editar {{ p.nombre }}">{{ icon('edit') }}Editar</button>
+        <button data-accion="eliminar" aria-label="Eliminar {{ p.nombre }}">{{ icon('trash') }}</button>
+      </div>
+    </article>
+  {% endfor %}
+</div>
+{% else %}
+<section class="card vacio">
+  <i>{{ icon('pantry') }}</i>
+  {% if total %}
+    <h2>Sin resultados</h2><p>Prueba con otro nombre o categoría.</p><a class="btn" href="/despensa">Quitar filtros</a>
+  {% else %}
+    <h2>Tu despensa está vacía</h2><p>Registra los ingredientes que tienes en casa.</p>
+    <button data-accion="agregar" class="btn">Agregar alimento</button>
+  {% endif %}
+</section>
+{% endif %}
+<dialog aria-labelledby="titulo">
+  <form method="post" id="cambio">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <div class="row"><h2 id="titulo"></h2><button type="button" aria-label="Cerrar" class="cerrar">{{ icon('close') }}</button></div>
+    <label>Alimento
+      <select name="producto" required>
+        {% for p in productos %}
+        <option value="{{ p.id }}" data-unidad="{{ p.unidad_base }}" data-saldo="{{ p.cantidad or 0 }}">{{ p.nombre }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <p id="saldo"></p>
+    <label id="campo"><span></span>
+      <input name="cantidad" type="number" inputmode="numeric" max="999999999" step="1" required>
+    </label>
+    <p id="pregunta">¿Eliminar este alimento de tu despensa? El producto seguirá en el catálogo.</p>
+    <button class="btn" name="confirmar" value="si"></button>
+    <button class="cerrar" type="button">Cancelar</button>
+  </form>
+</dialog>
+{% endblock %}
