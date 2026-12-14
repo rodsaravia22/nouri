@@ -2,6 +2,12 @@
 
 En este equipo ya se preparó la beta. No repitas la importación. El archivo operativo es instance/beta.sqlite3. Las escrituras posteriores en la base antigua no se sincronizan.
 
+## Reanudar tras el error de función de fecha en SQLite 3.37.2
+
+Detén los procesos y respalda la base persistente antes de reiniciar con el código corregido. Comprueba `PRAGMA user_version`, `PRAGMA integrity_check` y `PRAGMA foreign_key_check`. Si falló la migración transaccional v6, la versión debe seguir en 5, sin columnas inicio_utc ni duracion en pedidos y sin tabla historial_pedido. Reinicia con la misma ruta. La fábrica retoma v6 y v7. Desde v6 solo aplica v7 y en v7 no repite la importación.
+
+Si hay cambios de esquema incompletos que no concuerdan con la versión, conserva la base y compara con el respaldo anterior a v6 en una copia independiente antes de continuar. No fuerces el número de versión ni borres tablas. La conversión usa strftime con segundos enteros, conserva el ajuste de cuatro horas y omite fechas inválidas.
+
 ## Para otro equipo con v4
 
 1. Detén los servidores, cierra las conexiones y conserva una copia fuera de la carpeta de trabajo en almacenamiento privado. No publiques instance. Antes del primer arranque comprueba que no existe beta.sqlite3. Si ya existe, compara ambas bases y decide cuál usar sin sobrescribir archivos.

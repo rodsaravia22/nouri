@@ -8,8 +8,8 @@ CREATE TABLE historial_pedido (
 ) STRICT;
 -- No inventar tiempos para transiciones anteriores. Guardar sólo el dato conocido.
 INSERT INTO historial_pedido
-SELECT id,0,unixepoch(fecha,'+4 hours') FROM pedidos WHERE unixepoch(fecha,'+4 hours') IS NOT NULL;
+SELECT id,0,CAST(strftime('%s',fecha,'+4 hours') AS INTEGER) FROM pedidos WHERE CAST(strftime('%s',fecha,'+4 hours') AS INTEGER) IS NOT NULL;
 INSERT INTO historial_pedido
-SELECT id,4,unixepoch(recibido_en,'+4 hours') FROM pedidos
-WHERE estado='recibido' AND unixepoch(recibido_en,'+4 hours') IS NOT NULL;
+SELECT id,4,CAST(strftime('%s',recibido_en,'+4 hours') AS INTEGER) FROM pedidos
+WHERE estado='recibido' AND CAST(strftime('%s',recibido_en,'+4 hours') AS INTEGER) IS NOT NULL;
 CREATE INDEX entregas_abiertas ON pedidos(usuario_id,etapa) WHERE etapa<3;
