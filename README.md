@@ -6,7 +6,9 @@ Proyecto final universitario de Programación I para Bolivia. Nouri propone cone
 
 ## Estado
 
-Fase IMPLEMENT · Base local en `feature/pantry`. Inicio y despensa funcionales. Recetas, planificador, mercado, carrito y pedidos muestran avisos de desarrollo. La inspiración culinaria procede de datos de ejemplo y aún no se calcula por coincidencia.
+Fase 1 · Base validada en `feature/pantry`, pendiente de revisión del equipo e integración en `develop`. Inicio y despensa funcionales. Recetas, planificador, mercado, carrito y pedidos muestran avisos de desarrollo. La inspiración culinaria procede de datos de ejemplo y aún no se calcula por coincidencia.
+
+[Validación y capturas](VALIDATION.md) · [Contratos de integración para Jorge y Diego](INTEGRACION.md)
 
 ## Ejecutar en Windows
 
@@ -50,7 +52,7 @@ Ejecutar las pruebas independientes desde la misma carpeta.
 
 Catálogo educativo independiente de Hipermaxi. La revisión de sus [condiciones](https://informacion.hipermaxi.com/terminos-y-condiciones-generales/) y de la tienda pública de La Paz no identificó una exportación o API pública con permiso de reutilización masiva. No se copiaron sus fichas ni imágenes. El listado propio en `nouri/alimentos.txt` aporta 683 alimentos genéricos, con otra presentación de leche y dos ejemplos comerciales. Las referencias para el nombre y tamaño son [PIL](https://farmacorp.com/collections/leches/products/7771259753599) y [Coca-Cola Bolivia](https://www.coca-cola.com/bo/es/brands/coca-cola). Los SKU NOU son internos. Todos los precios iniciales son ilustrativos, incluso cuando aparece una marca. Las categorías de origen nacional o importado son ejemplos, sin certificación de origen ni disponibilidad por tienda.
 
-La carga inicial tiene 686 fichas, 11 categorías y 113 combinaciones categoría/subcategoría. Vegetales congelados se repite en dos categorías. Hay 21 fichas con imagen representativa y 665 con iconos. La búsqueda de la página consulta únicamente las existencias. Agregar abre el catálogo, con selección de marca por filtro o ficha.
+La carga inicial tiene 686 fichas, 11 categorías y 113 combinaciones categoría/subcategoría. Vegetales congelados se repite en dos categorías. Hay 146 fichas con imagen representativa y 540 con iconos. La búsqueda de la página consulta únicamente las existencias. Agregar abre el catálogo, con selección de marca por filtro o ficha.
 
 Usar SQLite con FTS5 y tablas STRICT. Antes de cambiar de versión detener el servidor y respaldar la base. La versión 2 conserva la tabla antigua como `respaldo_v1` y verifica la igualdad de saldos antes de confirmar. No usar la aplicación antigua para escribir en la base nueva.
 

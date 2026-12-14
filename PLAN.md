@@ -1,5 +1,7 @@
 # Plan técnico de Nouri
 
+La [guía de integración](INTEGRACION.md) describe las firmas, vistas SQL, rutas y responsabilidades vigentes para la entrega de fase 1. La sección de versión 2 prevalece sobre el diseño inicial. La resolución visual en presentar usa foto_local o el archivo local static/catalogo/SKU.webp y conserva las fotos originales para los alimentos sueltos. El inventario existente no requiere reimportación.
+
 ## Ampliación implementada de despensa · versión 2
 
 Esta sección actualiza el modelo inicial de las tablas siguientes. SQLite mantiene `productos` como identidad genérica compatible con las recetas originales. `fichas` registra nombre comercial, SKU único, marca, subcategoría, formato, neto normalizado, importe por presentación, fuente, fecha, disponibilidad, imagen y tipo. La vista `comerciales` añade unidad, categoría y los indicadores de alcohol y aptitud culinaria. El campo fecha queda vacío para datos ilustrativos sin consulta externa.

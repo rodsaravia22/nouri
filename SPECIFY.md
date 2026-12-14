@@ -1,5 +1,7 @@
 # Especificación de Nouri · v1.0.0 propuesta
 
+La [validación de fase 1](VALIDATION.md) distingue los requisitos verificados de los objetivos de la versión completa. En el catálogo inicial cada SKU debe aparecer una sola vez al recorrer todas las páginas. Si una ficha declara una imagen, el recurso local debe responder correctamente. Las fichas pendientes conservan un icono de categoría.
+
 ## Ampliación aprobada de RF02, RF10 y RN01
 
 Estas reglas amplían el catálogo inicial y sustituyen la restricción de entrada entera para kg y L. Los saldos normalizados siguen siendo enteros.

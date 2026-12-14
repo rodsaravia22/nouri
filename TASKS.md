@@ -11,7 +11,7 @@
 
 Se ejecutaron 60 pruebas de Pytest en bases temporales. Se ajustaron las expectativas antiguas de 16 alimentos y seis categorías. En Chrome se verificaron tarjetas, búsqueda y formulario a 360, 390, 430, 768 y 1440 px, altas de cuatro productos, edición con remanente y eliminación. Una base temporal con 30 000 fichas sintéticas adicionales dio medias de 1 a 30 ms en cinco consultas locales de primera página (diez repeticiones por consulta). Esta medición no cubre red, concurrencia ni páginas profundas.
 
-Implementación local en `feature/pantry`, pendiente de revisión visual antes de publicar o integrar. La columna Responsable recoge la distribución prevista. Véase [SPECIFY.md](SPECIFY.md).
+Implementación en `feature/pantry` con revisión visual aprobada y [validación técnica de fase 1](VALIDATION.md) realizada. Se añadieron 125 imágenes y una prueba de paginación y recursos, para un total final de 61 pruebas aprobadas. Quedan 540 fichas con iconos. Pendiente de revisión de Jorge o Diego antes de integrar. La columna Responsable recoge la distribución prevista. Véase [SPECIFY.md](SPECIFY.md).
 
 **Verificación de la base.** Pytest cubre arranque, datos de ejemplo, saldos, reversión, filtros, validación, persistencia y navegación. Chrome se comprobó a 360, 390, 430, 768, 940, 1280 y 1440 px. El resumen y las imágenes de inspiración de A06 ya se consultan en SQLite. La receta diaria y los faltantes dependen de J02 y J03.
 

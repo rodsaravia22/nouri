@@ -1,5 +1,9 @@
 # Descubrimiento de Nouri
 
+## Estado tras la primera fase
+
+El hogar de demostración ya distingue los alimentos del catálogo de los envases que tiene en casa. Puede registrar existencias sueltas y abiertas y conservarlas al reiniciar. La revisión visual de la despensa fue aprobada por el responsable del proyecto. Esta aprobación no mide el ahorro de tiempo ni valida las hipótesis sobre compras o desperdicio. Las recetas recomendadas, el plan y los pedidos siguen pendientes. Consultar [resultados y límites](VALIDATION.md).
+
 ## Problema y público
 
 El proyecto parte de una dificultad cotidiana para personas en Bolivia con poco tiempo para cocinar y hacer compras. Al decidir qué preparar, necesitan saber qué alimentos tienen, en qué cantidad y qué necesitarán durante los días siguientes. Separar estas decisiones puede provocar compras repetidas, desperdicio y pérdida de tiempo.
