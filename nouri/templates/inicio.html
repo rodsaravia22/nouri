@@ -8,9 +8,9 @@
 <div class="row"><h2>Tu cocina</h2><a class="link" href="/despensa">{{ icon('pantry') }} Ver despensa</a></div>
 <div class="atajos">
   {% for ruta,dibujo,nombre,detalle in [
-    ('despensa','pantry','Mi despensa',resumen.total ~ (' alimento' if resumen.total == 1 else ' alimentos') ~ ' en stock'),
+    ('despensa','pantry','Mi despensa',resumen.total ~ (' alimento' if resumen.total == 1 else ' alimentos')),
     ('recetas','chef','Recetas','Recomendadas'),
-    ('mercado','bag','Mercado','Explorar productos')] %}
+    ('mercado','bag','Mercado','Ver productos')] %}
     <a href="/{{ ruta }}" class="atajo card"><i>{{ icon(dibujo) }}</i><div><strong>{{ nombre }}</strong><small>{{ detalle }}</small></div>{{ icon('next') }}</a>
   {% endfor %}
 </div>

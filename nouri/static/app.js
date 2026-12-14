@@ -1,6 +1,9 @@
 const aviso = document.querySelector('.aviso');
 if (aviso) setTimeout(() => aviso.remove(), 3500);
 
+const filtro = document.querySelector('.chips [aria-current]');
+if (filtro) filtro.scrollIntoView({block: 'nearest', inline: 'nearest'});
+
 const dialogo = document.querySelector('dialog');
 if (dialogo) {
   const form = document.querySelector('#cambio');
@@ -22,11 +25,16 @@ if (dialogo) {
     cantidad.min = agregar ? 1 : 0;
     cantidad.max = agregar ? 999999999 - Number(saldo) : 999999999;
     cantidad.value = agregar ? '' : saldo;
+    cantidad.setCustomValidity('');
     campo.querySelector('span').textContent =
       (agregar ? 'Cantidad a sumar' : 'Nueva cantidad total') + ' (' + unidad + ')';
   }
 
   producto.addEventListener('change', actualizar);
+  cantidad.addEventListener('input', () => {
+    const invalida = cantidad.value && !/^[0-9]{1,9}$/.test(cantidad.value);
+    cantidad.setCustomValidity(invalida ? 'Usa un entero de hasta nueve cifras.' : '');
+  });
   document.querySelectorAll('[data-accion]').forEach(boton => {
     boton.addEventListener('click', () => {
       accion = boton.dataset.accion;

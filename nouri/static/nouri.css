@@ -16,6 +16,8 @@
   --sombra:0 5px 18px #234d3808,0 1px 3px #234d3805;
 }
 * { box-sizing:border-box }
+html { scroll-padding-bottom:100px }
+.aviso { pointer-events:none }
 [hidden] { display:none!important }
 body { margin:0; background:var(--crema); color:var(--texto); font:500 15px/1.45 Manrope, sans-serif }
 svg { width:22px; height:22px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
@@ -61,7 +63,7 @@ footer,.nota { color:var(--gris); font-size:13px; text-align:center; margin:26px
 .atajos,.platos { grid-template-columns:repeat(3,minmax(0,1fr)) }
 .atajos { gap:7px }
 .atajo { flex-direction:column; padding:14px 2px; text-align:center; gap:10px; border-radius:16px; font-size:12px }
-.atajo small { font-size:10px; margin-top:3px }
+.atajo small { font-size:11px; margin-top:3px; padding-inline:3px; text-wrap:balance }
 .atajo>svg { display:none }
 i { background:#e5f0e1; width:42px; height:42px; color:var(--verde); border-radius:14px; flex:none }
 .atajo:nth-child(2) i { background:#fff0dc; color:#a95c24 }
@@ -90,7 +92,7 @@ article>span:not(.foto) { color:var(--verde); font-weight:750; font-size:14px }
 .acciones button:last-child { color:#a04132 }
 .vacio { margin:32px auto; padding:48px 18px; max-width:620px; text-align:center }
 .vacio p { color:var(--gris); max-width:360px; margin:16px auto 26px }
-.vacio a:not(.btn) { text-decoration:underline }
+.vacio a:not(.btn) { text-decoration:underline; display:inline-flex; align-items:center; min-height:44px }
 .vacio i { width:64px; height:64px; border-radius:50%; margin-bottom:20px }
 .vacio small { color:var(--verde); margin-bottom:10px; font-weight:800 }
 dialog { margin:auto auto 0; width:100%; max-width:440px; max-height:95dvh; border:none; border-radius:26px 26px 0 0; color:inherit; padding:20px 24px calc(20px + env(safe-area-inset-bottom)) }
