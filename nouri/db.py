@@ -2,6 +2,7 @@ import sqlite3
 from pathlib import Path
 
 from flask import current_app, g
+from .importar import poblar
 
 
 def conexion():
@@ -20,6 +21,9 @@ def cerrar(error=None):
 
 def inicializar():
     db = conexion()
+    version = db.execute("PRAGMA user_version").fetchone()[0]
+    if version >= 2:
+        return
     carpeta = Path(__file__).parent
     esquema = (carpeta / "schema.sql").read_text(encoding="utf8")
     datos = (carpeta / "seed.sql").read_text(encoding="utf8")
@@ -31,3 +35,15 @@ def inicializar():
                 db.execute("""INSERT OR IGNORE INTO despensa VALUES
                             (1,500),(2,2),(5,400),(7,750),(9,300),(12,6),(14,200),(16,250)""")
             db.execute("PRAGMA user_version = 1")
+
+    # Sólo se sustituye la tabla antigua si coinciden todos los saldos.
+    with db:
+        db.executescript("BEGIN IMMEDIATE;\n" + (carpeta / "v2.sql").read_text(encoding="utf8"))
+        poblar(db)
+        db.execute("""INSERT INTO lotes(ficha_id,formato,contenido,cantidad,resto)
+            SELECT r.producto_id, CASE p.unidad_base WHEN 'ml' THEN 'Mililitro'
+                   WHEN 'g' THEN 'Gramo' ELSE 'Unidad' END,1,r.cantidad,0
+            FROM respaldo_v1 r JOIN productos p ON p.id=r.producto_id""")
+        if dict(db.execute("SELECT * FROM respaldo_v1")) != dict(db.execute("SELECT * FROM despensa")):
+            raise ValueError("Migración cancelada por diferencia de inventario")
+        db.execute("PRAGMA user_version = 2")

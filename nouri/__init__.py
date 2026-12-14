@@ -1,5 +1,6 @@
 import os
 import secrets
+import click
 from pathlib import Path
 
 from flask import Flask, abort, request, session
@@ -35,4 +36,14 @@ def create_app(config=None):
 
     app.register_blueprint(inicio.bp)
     app.register_blueprint(despensa.bp)
+
+    @app.cli.command("importar")
+    @click.argument("archivo", type=click.Path(exists=True))
+    def importar_catalogo(archivo):
+        from .importar import importar
+        try:
+            click.echo(f"Fichas nuevas: {importar(db.conexion(), archivo)}")
+        except (ValueError, KeyError, TypeError, AttributeError) as error:
+            raise click.ClickException(f"Importación cancelada: {error}") from error
+
     return app
