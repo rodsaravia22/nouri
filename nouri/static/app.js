@@ -71,6 +71,7 @@ function iniciarDespensa() {
     query.set('pagina', numero);
     try {
       const respuesta = await fetch('/despensa/catalogo?' + query, {signal:solicitud.signal});
+      if (respuesta.redirected || respuesta.status === 401) return location.assign('/login');
       const datos = await respuesta.json();
       if (numero === 1) resultados.replaceChildren();
       if (!datos.productos.length) resultados.textContent = 'Sin resultados. Prueba otro filtro.';
@@ -194,15 +195,28 @@ function iniciarDespensa() {
   });
   form.onsubmit = async e => {
     e.preventDefault();
+    if (!navigator.onLine) {
+      error.textContent = 'Sin conexión. Vuelve a conectarte para guardar.';
+      return;
+    }
+    if (form.hasAttribute('aria-busy')) return;
+    form.setAttribute('aria-busy','true');
     guardar.disabled = true;
+    const etiqueta = guardar.textContent;
+    guardar.textContent = 'Guardando…';
     try {
       const r = await fetch(form.action, {method:'POST', body:new FormData(form),
                                          headers:{Accept:'application/json'}});
-      if (r.ok) return location.assign('/despensa');
-      error.textContent = (await r.json()).error;
+      if (r.redirected || r.status === 401) return location.assign('/login');
+      if (!r.headers.get('content-type')?.includes('application/json')) {
+        error.textContent = 'Recarga la despensa para renovar tu sesión.';
+      } else if (r.ok) return location.assign('/despensa');
+      else error.textContent = (await r.json()).error;
     } catch {
       error.textContent = 'No se pudo confirmar. Recarga la despensa y comprueba el saldo.';
     }
+    form.removeAttribute('aria-busy');
+    guardar.textContent = etiqueta;
     guardar.disabled = false;
   };
   document.querySelectorAll('[data-accion]').forEach(boton => {

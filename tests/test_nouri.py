@@ -2,7 +2,7 @@ import sqlite3
 
 import pytest
 
-from nouri import create_app
+from tests import create_app
 from nouri.catalogo import productos, saldos, sumar
 from nouri.db import conexion, inicializar
 

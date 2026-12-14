@@ -1,6 +1,6 @@
 import pytest
 
-from nouri import create_app
+from tests import create_app
 from nouri.catalogo import guardar, saldos
 from nouri.db import conexion
 from nouri.mercado import resumen
@@ -13,8 +13,11 @@ def app(tmp_path):
 
 
 @pytest.fixture
-def cliente(app):
+def cliente(app, monkeypatch):
+    from nouri import delivery
     c = app.test_client()
+    c.tiempo = 1800000000
+    monkeypatch.setattr(delivery, "reloj", lambda: c.tiempo)
     c.get("/")
     with c.session_transaction() as sesion:
         token = sesion["csrf"]
@@ -71,7 +74,10 @@ def test_checkout(app, cliente):
 
 
 def avanzar(c, etapa):
-    return c.enviar("/pedidos/1", etapa=etapa).status_code
+    if etapa in (0,1):
+        c.tiempo += [300,900][etapa]
+        return c.get("/pedidos/1").status_code
+    return c.enviar("/pedidos/1", etapa=3).status_code
 
 
 def test_recibir(app, cliente):
@@ -82,11 +88,12 @@ def test_recibir(app, cliente):
     cliente.agregar(7, 4)
     cliente.enviar("/checkout", **DATOS)
     assert avanzar(cliente, 2) == 409
-    assert avanzar(cliente, 0) == 303
-    assert avanzar(cliente, 0) == 409
-    assert avanzar(cliente, 1) == 303
+    assert avanzar(cliente, 0) == 200
+    assert cliente.enviar("/pedidos/1",etapa=0).status_code == 409
+    assert avanzar(cliente, 1) == 200
     with app.app_context():
         assert saldos()[7] == 2000
+    cliente.tiempo += 900
     assert avanzar(cliente, 2) == avanzar(cliente, 2) == 303
     with app.app_context():
         assert saldos()[7] == 6000
@@ -103,6 +110,7 @@ def test_reversion(app, cliente):
         db = conexion()
         db.execute("UPDATE fichas SET contenido=2 WHERE id=9")
         db.commit()
+    cliente.tiempo += 900
     assert avanzar(cliente, 2) == 409
     with app.app_context():
         assert not saldos()
@@ -119,11 +127,11 @@ def test_plan_a_despensa(app, cliente):
     for _ in range(2):
         assert cliente.enviar("/carrito", accion="lista", **{"9":9, "12":12}).status_code == 303
     with app.app_context():
-        assert dict(conexion().execute("SELECT * FROM carrito")) == {9:1, 12:1}
+        assert dict(conexion().execute("SELECT ficha_id,cantidad FROM carrito")) == {9:1, 12:1}
         assert recomendaciones(4)[0]["porcentaje"] == 0
     cliente.enviar("/checkout", **DATOS)
-    for paso in range(3):
-        assert avanzar(cliente, paso) == 303
+    cliente.tiempo += 2100
+    assert avanzar(cliente, 2) == 303
     with app.app_context():
         assert recomendaciones(4)[0]["porcentaje"] == 100
     assert "Tienes todo" in cliente.get("/lista").text
@@ -143,7 +151,7 @@ def test_leche_y_variantes(app, cliente):
         datos["7"] = fid
         assert cliente.enviar("/carrito", accion="lista", **datos).status_code == 303
     with app.app_context():
-        assert dict(conexion().execute("SELECT * FROM carrito")) == {7: 2}
+        assert dict(conexion().execute("SELECT ficha_id,cantidad FROM carrito")) == {7: 2}
 
 
 def test_filtros_precio_y_persistencia(app, cliente):
@@ -191,7 +199,8 @@ def test_precio_y_recepcion_concurrente(app, cliente):
         db.commit()
     cliente.agregar(5, 1)
     assert cliente.enviar("/checkout", **DATOS).status_code == 303
-    assert avanzar(cliente, 0) == avanzar(cliente, 1) == 303
+    assert avanzar(cliente, 0) == avanzar(cliente, 1) == 200
+    cliente.tiempo += 900
     with app.app_context():
         assert saldos()[5] == 100
         assert conexion().execute("SELECT total_centavos FROM pedidos").fetchone()[0] == 2000
@@ -203,7 +212,7 @@ def test_precio_y_recepcion_concurrente(app, cliente):
             with c.session_transaction() as sesion:
                 token = sesion["csrf"]
             salida.wait()
-            return c.post("/pedidos/1", data=dict(etapa=2, csrf=token)).status_code
+            return c.post("/pedidos/1", data=dict(etapa=3, csrf=token)).status_code
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         respuestas = [pool.submit(recibir) for _ in range(2)]

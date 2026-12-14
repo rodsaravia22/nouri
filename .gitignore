@@ -57,3 +57,5 @@ Thumbs.db
 desktop.ini
 .idea/
 .vscode/
+*.secret
+acceso-beta.txt

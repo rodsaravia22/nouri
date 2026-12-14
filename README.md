@@ -4,11 +4,13 @@
 
 Proyecto final universitario de Programación I para Bolivia. Nouri propone conectar la despensa de un hogar con la elección de recetas, la planificación de comidas y la compra simulada de los ingredientes faltantes.
 
-## Estado
+## Beta local · Fase 4
 
-Fase 3 · En feature/market-delivery ya se puede pasar del plan de 7 o 30 días a la lista, elegir presentaciones y realizar una compra simulada. El catálogo conserva 686 fichas y el recetario 60 recetas. Hay 650 fichas habilitadas y 36 restringidas para adultos.
+Registro e inicio de sesión, perfil y direcciones, despensa privada, recetas, planes, lista, carrito, pedidos simulados y administración por rol. Se mantienen 686 fichas y 60 recetas. Hay 36 fichas restringidas para adultos. Las cuentas nuevas empiezan con la despensa vacía.
 
-Para probar el flujo, añade una comida al plan, abre la lista, selecciona las presentaciones y pulsa **Añadir faltantes al carrito**. También puedes buscar por marca en Mercado y pulsar Buscar para aplicar filtros. Revisa el carrito y confirma con datos ficticios. En Mis pedidos, simula la preparación y la salida. Confirma la recepción para actualizar la despensa y vuelve a consultar las recetas. Cada pedido queda guardado en el equipo.
+Antes de iniciar por primera vez en otro equipo con datos, consulta [migración y alta de administrador](MIGRATIONS.md). La beta opera en instance/beta.sqlite3 y deja intacta la base v4. [Instalación PWA y configuración WSGI para HTTPS](PWA.md) · [Seguridad](SECURITY.md)
+
+Para revisar la beta, crea una cuenta o inicia sesión. Abre Mi perfil desde la inicial. Guarda una dirección ficticia, elige productos en Mercado y selecciona Demostración acelerada en la compra. Comprueba el contador tras recargar y confirma la recepción al minuto. El modo normal tarda unos 35 minutos. Solo los pedidos anteriores sin reloj conservan los controles manuales.
 
 [Validación y capturas](VALIDATION.md) · [Contratos de integración para Jorge y Diego](INTEGRACION.md)
 
@@ -21,13 +23,13 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Iniciar cada sesión con el siguiente comando y abrir [Nouri local](http://127.0.0.1:5050/). Detener con Ctrl+C. Es un servidor de desarrollo para un solo hogar.
+Iniciar cada sesión con el siguiente comando y abrir [Nouri local](http://127.0.0.1:5054/). Detener con Ctrl+C. Es un servidor de desarrollo local.
 
 ```powershell
-.\.venv\Scripts\python.exe -m flask --app nouri run --host 127.0.0.1 --port 5050
+.\.venv\Scripts\python.exe -m flask --app nouri run --host 127.0.0.1 --port 5054
 ```
 
-Para personalizar el saludo, definir `$env:NOURI_NOMBRE = "Jorge"` antes de arrancar. El nombre predeterminado es Alejandro. Recargar la página después de reiniciar el servidor para renovar la sesión de formularios.
+El saludo usa el nombre del perfil. Usa cuentas de prueba y datos ficticios.
 
 Ejecutar las pruebas independientes desde la misma carpeta.
 
@@ -35,7 +37,11 @@ Ejecutar las pruebas independientes desde la misma carpeta.
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-## Guía para la demostración
+## Archivo histórico de las fases 1–3
+
+Las instrucciones anteriores prevalecen para la beta. Los datos y pasos que siguen describen las versiones anteriores.
+
+### Guía para la demostración
 
 1. En Mi despensa, elegir Agregar y buscar leche. Elegir Paquete de 1 L. Registrar tres completos y 250 ml en otro abierto. La tarjeta indica 3,25 L. Si ya quedaba leche en otra presentación, comprobar también el saldo conjunto.
 2. Agregar arroz, elegir Gramo para registrar una cantidad suelta o Bolsa para varios envases. Filtrar por Cereales, granos y pastas. Editar un registro, cancelar una eliminación y después confirmarla. El ingrediente sigue en el catálogo.

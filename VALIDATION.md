@@ -1,4 +1,105 @@
-# Validación de la primera fase de Nouri
+# Validación de Nouri
+
+## Revisión final · 14 de diciembre de 2026
+
+**95 aprobadas, 0 fallidas en 103,35 s** con `.venv\Scripts\python.exe -m pytest -q --tb=short`. Se añadió una prueba de la entrada wsgi.py con variables temporales, rechazo de secreto ausente, HTTP y host ajeno, reinicio sobre la misma ruta y recuentos de 686 fichas y 60 recetas. La prueba reveló una redirección en vez de rechazo al dominio ajeno. Se corrigió y repitió satisfactoriamente.
+
+En Chrome con base temporal se registró una cuenta, se añadió arroz desde la despensa y se seleccionó Arroz con huevo con un 50 % disponible. Se planificó, se transfirieron los huevos al carrito, se completó la demo de 60 segundos y se confirmó la recepción. La lista mostró que ya había existencias suficientes. La suite comprueba la idempotencia y la concurrencia. En la revisión de 18 vistas entre 320 y 1920 px no se registró desbordamiento del documento. La prueba de instalación en perfil normal devolvió cero errores. Siguen pendientes HTTPS externo y teléfonos físicos.
+
+Los derivados semana.webp y platos.webp suman 1 026 216 bytes frente a los 6 902 437 bytes de los originales conservados. La base local superó la verificación de integridad. En el servidor actualizado, /admin respondió 200 para el administrador y 403 para el usuario normal. Las capturas y cifras de la sección siguiente corresponden a la revisión anterior.
+
+## Fase 4 · 14 de diciembre de 2026
+
+Rama local feature/final-polish, sobre 0801cd5. Ejecución completa con `.venv\Scripts\python.exe -m pytest -q --tb=short` en Windows. **94 aprobadas, 0 fallidas en 98,99 s**. Incluye 87 pruebas históricas adaptadas al contexto de cuenta y 7 de beta. Los siguientes controles intermedios se solapan y no se suman.
+
+| Etapa | Evidencia |
+|---|---|
+| 4.1 | 1 prueba dirigida de migración. Copia v4 anterior al cambio y respaldos antes de v5, v6 y v7. |
+| 4.2 | 90 pruebas en esa revisión. Registro, CSRF, sesiones, rol y aislamiento de dos cuentas. |
+| 4.3 | 1 prueba dirigida de perfil, contraseña, dirección ajena y checkout. |
+| 4.4 | 18 pruebas de mercado y beta. Reloj controlado, confirmación, concurrencia y reversión. |
+| 4.5 | 1 prueba dirigida de permisos, suspensión, catálogo, precio histórico y auditoría. |
+| 4.6 | 19 pruebas de recetas y beta. Chrome con datos ficticios en 18 vistas a 320, 360, 390, 430, 768, 1024, 1280, 1440 y 1920 px. Sin desbordamiento del documento en esa muestra. Corregido el tipo MIME de JavaScript en Windows. |
+| 4.7 | 1 prueba de manifiesto, PNG y política HTTPS simulada. Chrome local con perfil persistente temporal devolvió installabilityErrors vacío. Worker activo, seis recursos públicos en Cache Storage. Sin red se mostró una pantalla genérica. Tras salir, /admin redirigió al acceso. |
+| 4.8 | Suite completa, comparación con v4, accesos diferenciados y demostración de entrega de 60 segundos en Chrome hasta confirmar recepción. |
+
+La copia mantiene 683 productos genéricos, 686 fichas, 60 recetas, 245 filas de ingredientes, 11 lotes, 9 saldos, un pedido, una línea, una recepción, cero planes y carrito vacío. Se compararon los campos originales de estas tablas o vistas con v4. Integridad SQLite correcta. Las fotos de 146 fichas existen en disco y 540 conservan iconos. Los datos sin respaldo comercial autorizado son ilustrativos. No hay cobros, envíos ni ventas reales.
+
+Prueba final con Chrome sobre la aplicación en 127.0.0.1:5054. Las dos cuentas abrieron la despensa. El panel respondió 200 al administrador y 403 al titular ordinario.
+
+### Archivos de la fase 4
+
+- `.gitignore`
+- `DISCOVERY.md`
+- `INTEGRACION.md`
+- `PLAN.md`
+- `README.md`
+- `SPECIFY.md`
+- `TASKS.md`
+- `VALIDATION.md`
+- `nouri/__init__.py`
+- `nouri/catalogo.py`
+- `nouri/db.py`
+- `nouri/despensa.py`
+- `nouri/inicio.py`
+- `nouri/lista.py`
+- `nouri/mercado.py`
+- `nouri/pedidos.py`
+- `nouri/plan.py`
+- `nouri/templates/base.html`
+- `nouri/templates/checkout.html`
+- `nouri/templates/inicio.html`
+- `nouri/templates/pedidos.html`
+- `nouri/templates/seguimiento.html`
+- `tests/test_mercado.py`
+- `tests/test_nouri.py`
+- `tests/test_presentaciones.py`
+- `tests/test_recetas.py`
+- `MIGRATIONS.md`
+- `PWA.md`
+- `SECURITY.md`
+- `nouri/admin.py`
+- `nouri/auth.py`
+- `nouri/delivery.py`
+- `nouri/migraciones.py`
+- `nouri/perfil.py`
+- `nouri/pwa.py`
+- `nouri/static/acceso.js`
+- `nouri/static/beta.css`
+- `nouri/static/delivery.js`
+- `nouri/static/manifest.webmanifest`
+- `nouri/static/nouri-180.png`
+- `nouri/static/nouri-192.png`
+- `nouri/static/nouri-512.png`
+- `nouri/static/nouri.svg`
+- `nouri/static/offline.html`
+- `nouri/static/pwa.js`
+- `nouri/static/sw.js`
+- `nouri/templates/acceso.html`
+- `nouri/templates/admin.html`
+- `nouri/templates/aviso.html`
+- `nouri/templates/perfil.html`
+- `nouri/templates/pwa.html`
+- `nouri/v5.sql`
+- `nouri/v6.sql`
+- `nouri/v7.sql`
+- `tests/__init__.py`
+- `tests/test_beta.py`
+- [19 capturas de navegador](docs/beta/)
+
+### Evidencia de navegador
+
+Capturas reales sobre una base temporal independiente. El usuario, pedido y cifras de ejemplo no corresponden a la cuenta migrada.
+
+[Acceso](docs/beta/acceso-1440.jpg) · [Inicio](docs/beta/inicio-1440.jpg) · [Perfil](docs/beta/perfil-390.jpg) · [Despensa](docs/beta/despensa-390.jpg) · [Recetas](docs/beta/recetas-390.jpg) · [Mercado](docs/beta/mercado-1440.jpg) · [Panel](docs/beta/panel-1440.jpg) · [Cuenta regresiva](docs/beta/entrega-390.jpg) · [Entregado](docs/beta/entregado.jpg) · [Recibido](docs/beta/recibido.jpg) · [Sin conexión](docs/beta/offline.jpg)
+
+Se usaron ventanas de Chrome de distintos tamaños. No se verificaron teléfonos físicos, una instalación final en cada sistema, certificados públicos ni un despliegue externo. El modo normal de 35 minutos se probó con reloj controlado. Los hitos vencidos se registran al consultar el pedido o el panel, sin servicio en segundo plano.
+
+---
+
+## Antecedentes de las fases 1 a 3
+
+Las secciones siguientes conservan el contexto histórico. Para la beta prevalecen las indicaciones anteriores.
 
 14 de diciembre de 2026 · Rama feature/pantry · Código validado en 7eba6e3.
 

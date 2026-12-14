@@ -1,6 +1,6 @@
 import pytest
 
-from nouri import create_app
+from tests import create_app
 from nouri.catalogo import guardar, saldos, sumar
 from nouri.db import conexion
 from nouri.lista import faltantes, para_carrito
@@ -58,7 +58,7 @@ def test_catalogo(app):
         assert not db.execute("""SELECT producto_id FROM ingredientes EXCEPT
                               SELECT producto_id FROM comerciales WHERE apto AND NOT alcohol""").fetchall()
         assert all(r["items_receta"] and len(r["pasos"]) >= 2 for r in recomendaciones())
-        assert db.execute("PRAGMA user_version").fetchone()[0] == 4
+        assert db.execute("PRAGMA user_version").fetchone()[0] == 7
     cliente = app.test_client()
     assert "Ensalada de quinua" in cliente.get("/recetas?q=QUINUA&categoria=Ensaladas").text
     assert "Ensalada de quinua" not in cliente.get("/recetas?tiempo=15").text
@@ -109,7 +109,7 @@ def test_lista_y_contrato(app, enviar):
         assert saldos() == {9: 300}
         sumar(db, 9, 100)
         assert 9 not in para_carrito({})
-        assert not db.execute("SELECT * FROM carrito").fetchall()
+        assert not db.execute("SELECT ficha_id,cantidad FROM carrito").fetchall()
 
 
 def test_planes_anteriores(app, enviar):

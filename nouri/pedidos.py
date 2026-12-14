@@ -3,11 +3,13 @@ from datetime import datetime, timedelta, timezone
 from flask import Blueprint, abort, flash, redirect, render_template, request
 
 from .db import conexion
+from . import delivery
 from .catalogo import recibir_linea
 from .mercado import resumen
+from .perfil import direccion, direcciones
 
 bp = Blueprint("pedidos", __name__)
-ETAPAS = ("Pedido confirmado", "En preparación", "En camino", "Entregado")
+ETAPAS = delivery.ETAPAS
 PAGOS = ("Efectivo al recibir", "QR simulado")
 
 
@@ -30,26 +32,34 @@ def checkout():
             abort(409, "Retira los productos no disponibles del carrito")
         campos = ("destinatario", "ciudad", "direccion", "referencia", "pago")
         datos = {k: request.form.get(k, "").strip() for k in campos}
-        valido = all(len(v) <= 150 and (v or k == "referencia") for k, v in datos.items())
+        lugares = direcciones()
+        if request.method == "GET":
+            if "ubicacion" in request.args:
+                datos = direccion(request.args.get("ubicacion",type=int))
+            elif lugares:
+                datos = lugares[0]
+        valido = request.method == "POST" and all(len(v) <= 150 and (v or k == "referencia") for k, v in datos.items())
         if request.method == "GET" or not valido or datos["pago"] not in PAGOS:
             return render_template("checkout.html", activo="mercado", titulo="Confirmar compra",
-                                   pagos=PAGOS, datos=datos, **compra), 400 if request.method == "POST" else 200
-        pedido = db.execute("""INSERT INTO pedidos(fecha,destinatario,ciudad,direccion,referencia,
+                                   pagos=PAGOS, lugares=lugares, datos=datos, **compra), 400 if request.method == "POST" else 200
+        pedido = db.execute("""INSERT INTO pedidos(usuario_id,fecha,destinatario,ciudad,direccion,referencia,
             pago,envio_centavos,total_centavos,estado,etapa)
-            VALUES(?,?,?,?,?,?,?,?,'en_camino',0)""",
+            VALUES(titular(),?,?,?,?,?,?,?,?,'en_camino',0)""",
             (ahora(), *datos.values(), compra["envio"], compra["total"])).lastrowid
+        delivery.programar(db, pedido, request.form.get("modo") == "demo")
         for p in compra["filas"]:
             nombre = f"{p['nombre']} {p['marca']}".strip() + " · " + p["formato"]
             db.execute("""INSERT INTO lineas_pedido VALUES(?,?,?,?,?,?,?,?)""",
                        (pedido, p["id"], nombre, p["unidad_base"], p["cantidad"],
                         p["contenido"], p["precio_centavos"], p["subtotal"]))
-        db.execute("DELETE FROM carrito")
+        db.execute("DELETE FROM carrito WHERE usuario_id=titular()")
     return redirect(f"/pedidos/{pedido}", 303)
 
 
 @bp.get("/pedidos")
 def historial():
-    pedidos = conexion().execute("SELECT * FROM pedidos ORDER BY id DESC").fetchall()
+    delivery.sincronizar()
+    pedidos = conexion().execute("SELECT * FROM pedidos WHERE usuario_id=titular() ORDER BY id DESC").fetchall()
     return render_template("pedidos.html", activo="mercado", titulo="Mis pedidos",
                            pedidos=pedidos, etapas=ETAPAS)
 
@@ -57,7 +67,7 @@ def historial():
 def consultar(pid):
     if not 1 <= pid <= 2**63 - 1:
         abort(404)
-    p = conexion().execute("SELECT * FROM pedidos WHERE id=?", (pid,)).fetchone()
+    p = conexion().execute("SELECT * FROM pedidos WHERE usuario_id=titular() AND id=?", (pid,)).fetchone()
     if not p:
         abort(404)
     return p
@@ -65,10 +75,13 @@ def consultar(pid):
 
 @bp.get("/pedidos/<int:pid>")
 def seguimiento(pid):
+    delivery.sincronizar()
     p = consultar(pid)
     filas = conexion().execute("SELECT * FROM lineas_pedido WHERE pedido_id=?", (pid,)).fetchall()
     return render_template("seguimiento.html", activo="mercado", titulo=f"Pedido #{pid}",
-                           p=p, filas=filas, etapas=ETAPAS)
+                           p=p, filas=filas, etapas=ETAPAS[:4], eventos=delivery.historial(pid),
+                           fin=(p["inicio_utc"] or 0)+(p["duracion"] or 0),
+                           hora=delivery.hora, ahora=delivery.reloj())
 
 
 @bp.post("/pedidos/<int:pid>")
@@ -76,14 +89,16 @@ def avanzar(pid):
     db = conexion()
     with db:
         db.execute("BEGIN IMMEDIATE")
+        delivery.actualizar(db)
         p = consultar(pid)
         etapa = request.form.get("etapa", type=int)
-        if p["etapa"] == 3 and etapa == 2:
+        if p["estado"] == "recibido" and etapa in (2,3):
             flash("El pedido ya fue recibido")
             return redirect(f"/pedidos/{pid}", 303)
-        if etapa != p["etapa"] or etapa not in (0, 1, 2) or p["estado"] != "en_camino":
+        manual = p["inicio_utc"] is None
+        if etapa != p["etapa"] or (not manual and etapa != 3) or p["estado"] != "en_camino":
             abort(409, "Actualiza el seguimiento")
-        if etapa == 2:
+        if etapa in (2, 3):
             lineas = db.execute("""SELECT l.*,f.contenido FROM lineas_pedido l
                 JOIN fichas f ON f.id=l.ficha_id WHERE pedido_id=?""", (pid,)).fetchall()
             if not lineas:
@@ -96,8 +111,9 @@ def avanzar(pid):
             except ValueError as error:
                 abort(409, str(error))
             db.execute("""UPDATE pedidos SET estado='recibido', recibido_en=?, etapa=3
-                          WHERE id=?""", (ahora(), pid))
+                          WHERE usuario_id=titular() AND id=?""", (ahora(), pid))
+            db.execute("INSERT INTO historial_pedido VALUES(?,4,?)", (pid,delivery.reloj()))
             flash("Pedido recibido. Tu despensa está actualizada")
         else:
-            db.execute("UPDATE pedidos SET etapa=etapa+1 WHERE id=?", (pid,))
+            db.execute("UPDATE pedidos SET etapa=etapa+1 WHERE usuario_id=titular() AND id=?", (pid,))
     return redirect(f"/pedidos/{pid}", 303)

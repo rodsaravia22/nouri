@@ -21,7 +21,7 @@
 <input aria-label="Cantidad de {{ p.nombre }}" type="number" name="cantidad" min="1" value="1" required>
 <button class="btn" name="accion" value="agregar" aria-label="Agregar {{ p.nombre }}">{{ icon('plus') }}<span>Agregar</span></button></form>{% endif %}
 </article>
-{% else %}<p>Sin resultados. Prueba con otra marca o presentación.</p>{% endfor %}
+{% else %}<div class="card vacio"><h2>Sin resultados</h2><p>Prueba con otra marca o presentación.</p><a class="btn" href="/mercado">Quitar filtros</a></div>{% endfor %}
 </div>
 <div class="par">{% if pagina>1 %}<a class="link" href="{{ enlace(pagina-1) }}">← Anterior</a>{% endif %}Página {{ pagina }}{% if mas %}<a class="btn" href="{{ enlace(pagina+1) }}">Siguiente →</a>{% endif %}</div>
 {% endblock %}

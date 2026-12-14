@@ -7,9 +7,11 @@
   <meta name="theme-color" content="#F8F7F2">
   <title>{{ titulo|default(activo|capitalize) }} · Nouri</title>
   <link rel="stylesheet" href="/static/nouri.css">
+  <link rel="stylesheet" href="/static/beta.css">
   {% if activo in ("recetas","planificador") %}<link rel="stylesheet" href="/static/cocina.css">{% endif %}
   <script src="/static/app.js" defer></script>
   {% if activo=='mercado' or titulo=='Lista de compras' %}<link rel="stylesheet" href="/static/mercado.css">{% endif %}
+{% include 'pwa.html' %}
 </head>
 <body>
 {{ simbolos() }}
@@ -21,6 +23,8 @@
     {% endfor %}
   </nav>
   <div class="extra">
+    <a href="/perfil"><span class="avatar">{{ g.usuario.nombre[0]|upper }}</span>Mi perfil</a>
+    {% if g.usuario.rol=='admin' %}<a href="/admin">{{ icon('box') }}Administración</a>{% endif %}
     <a href="/carrito">{{ icon('cart') }}Mi carrito <b>{{ carrito }}</b></a>
     <a href="/pedidos">{{ icon('box') }}Mis pedidos</a>
   </div>
@@ -31,7 +35,7 @@
     <a class="logo" href="/">nouri<span>.</span></a>
     <div class="fecha">{{ icon('calendar') }}{{ fecha }}</div>
     <a class="round" href="/carrito" aria-label="Carrito, {{ carrito }} productos">{{ icon('cart') }}{% if carrito %}<b>{{ carrito }}</b>{% endif %}</a>
-    <span class="avatar">{{ config.NOMBRE[0]|upper }}</span>
+    <a class="avatar" href="/perfil" aria-label="Mi perfil">{{ g.usuario.nombre[0]|upper }}</a>
   </header>
   {% for mensaje in get_flashed_messages() %}
     <div class="aviso" role="status">{{ icon('check') }}{{ mensaje }}</div>

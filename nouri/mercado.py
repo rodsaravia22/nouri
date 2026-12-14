@@ -48,7 +48,7 @@ def mercado():
 def resumen():
     filas = []
     for r in conexion().execute("""SELECT c.*,a.cantidad FROM carrito a
-            JOIN comerciales c ON c.id=a.ficha_id ORDER BY c.clave"""):
+            JOIN comerciales c ON c.id=a.ficha_id WHERE a.usuario_id=titular() ORDER BY c.clave"""):
         p = catalogo.presentar(r)
         p["subtotal"] = p["cantidad"] * p["precio_centavos"]
         filas.append(p)
@@ -61,13 +61,13 @@ def guardar(fid, cantidad):
     p = catalogo.ficha(fid)
     if not p or not p["disponible"] or p["alcohol"] or not 0 < cantidad * p["contenido"] <= MAXIMO:
         abort(400, "Presentación o cantidad no disponible")
-    conexion().execute("""INSERT INTO carrito VALUES(?,?) ON CONFLICT(ficha_id)
+    conexion().execute("""INSERT INTO carrito VALUES(titular(),?,?) ON CONFLICT(usuario_id,ficha_id)
                         DO UPDATE SET cantidad=excluded.cantidad""", (fid, cantidad))
 
 
 def transferir():
     actuales = dict(conexion().execute("""SELECT producto_id,sum(cantidad*contenido)
-        FROM carrito JOIN comerciales ON id=ficha_id WHERE apto AND disponible GROUP BY producto_id"""))
+        FROM carrito JOIN comerciales ON id=ficha_id WHERE usuario_id=titular() AND apto AND disponible GROUP BY producto_id"""))
     for p in lista.faltantes():
         pid = p["producto_id"]
         falta = p["falta"] - actuales.get(pid, 0)
@@ -84,7 +84,7 @@ def transferir():
 
 
 def cantidad_actual(fid):
-    fila = conexion().execute("SELECT cantidad FROM carrito WHERE ficha_id=?", (fid,)).fetchone()
+    fila = conexion().execute("SELECT cantidad FROM carrito WHERE usuario_id=titular() AND ficha_id=?", (fid,)).fetchone()
     return fila[0] if fila else 0
 
 
@@ -99,14 +99,14 @@ def carrito():
         if accion == "lista":
             transferir()
         elif accion == "vaciar" and request.form.get("confirmar") == "si":
-            db.execute("DELETE FROM carrito")
+            db.execute("DELETE FROM carrito WHERE usuario_id=titular()")
         else:
             fid = request.form.get("id", type=int)
             if not fid or not 0 < fid <= MAXIMO:
                 abort(400)
             n = cantidad_actual(fid)
             if accion == "quitar":
-                db.execute("DELETE FROM carrito WHERE ficha_id=?", (fid,))
+                db.execute("DELETE FROM carrito WHERE usuario_id=titular() AND ficha_id=?", (fid,))
             elif accion == "agregar":
                 delta = request.form.get("cantidad", 0, type=int)
                 if delta <= 0:

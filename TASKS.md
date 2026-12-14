@@ -1,5 +1,23 @@
 # Tareas de Nouri
 
+## Seguimiento de la beta local
+
+- [x] F401–406 · Copia, recuentos, propietario reservado, esquema v5, índices y validación de integridad.
+- [x] F407–413 · Registro, acceso, sesión, CSRF, cierre, consultas por titular y pruebas de aislamiento.
+- [x] F414–418 · Perfil, cambio de clave, direcciones, selección principal y checkout.
+- [x] F419–425 · Esquema v6, dos plazos, contador, historial, recepción y concurrencia.
+- [x] F426–432 · Rol, estadísticas, usuarios, catálogo, seguimiento, auditoría y pruebas.
+- [x] F433–438 · Navegación, foco, avisos, movimiento reducido, carga y revisión adaptable.
+- [x] F439–444 · Manifiesto, iconos, worker, desconexión, instalación local y política HTTPS en pruebas.
+- [x] F445–452 · Cierre con regresión, recuentos, revisión de privacidad, documentación, capturas, comprobación de instalabilidad local, prueba de acceso e informe.
+- [ ] Validación externa posterior con TLS real y teléfonos Android e iOS.
+
+---
+
+## Antecedentes de las fases 1 a 3
+
+Las secciones siguientes conservan el contexto histórico. Para la beta prevalecen las indicaciones anteriores.
+
 ## Ampliación de despensa · feature/pantry
 
 | ID | Descripción | Requisito | Componente | Responsable previsto | Depende de | Verificación | Estado |

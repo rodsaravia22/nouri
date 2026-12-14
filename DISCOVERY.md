@@ -1,5 +1,19 @@
 # Descubrimiento de Nouri
 
+## Fase 4 · Un hogar por cuenta
+
+El modelo local compartía inventario, carrito y plan. La beta debe permitir que dos personas usen el mismo navegador por turnos sin acceder a las compras, direcciones ni planes de la otra. La primera persona en registrarse tampoco puede apropiarse de los datos originales.
+
+El administrador necesita gestionar el catálogo y seguir ventas ficticias sin contraseñas ni acceso a las despensas. El comprador necesita ver la hora estimada y distinguir la entrega de la recepción. En una interrupción de red, la prioridad es mantener la privacidad y evitar compras duplicadas.
+
+El alcance incluye la experiencia web instalable. Quedan fuera las tiendas nativas, pagos reales, reparto físico, verificación de buzones y sustitución masiva de iconos.
+
+---
+
+## Antecedentes de las fases 1 a 3
+
+Las secciones siguientes conservan el contexto histórico. Para la beta prevalecen las indicaciones anteriores.
+
 ## Estado tras la primera fase
 
 El hogar de demostración ya distingue los alimentos del catálogo de los envases que tiene en casa. Puede registrar existencias sueltas y abiertas y conservarlas al reiniciar. La revisión visual de la despensa fue aprobada por el responsable del proyecto. Esta aprobación no mide el ahorro de tiempo ni valida las hipótesis sobre compras o desperdicio. Las recetas recomendadas, el plan y los pedidos siguen pendientes. Consultar [resultados y límites](VALIDATION.md).

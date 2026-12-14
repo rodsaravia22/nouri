@@ -1,5 +1,24 @@
 # Plan técnico de Nouri
 
+## Dependencias de la fase 4
+
+1. 4.1 Copiar v4 y validar el cambio de propietario por tabla. Detener la migración ante diferencias.
+2. 4.2 Introducir la identidad en Flask y SQLite antes de habilitar rutas privadas.
+3. 4.3 Asociar perfil y direcciones al titular para completar checkout.
+4. 4.4 Añadir reloj, historial y transacción de recepción sobre pedidos existentes.
+5. 4.5 Incorporar gestión y auditoría sobre los datos ya separados.
+6. 4.6 Verificar diseño y navegación con un hogar de prueba.
+7. 4.7 Instalar el worker limitado a estáticos y validar desconexión y cookies.
+8. 4.8 Comparar la copia migrada, ejecutar regresión, documentar evidencias y abrir la beta en local.
+
+La conservación de datos y los controles de acceso son condiciones de entrega. El despliegue externo, la distribución de la PWA y la ampliación fotográfica se evalúan por separado. [Migración](MIGRATIONS.md) · [Seguridad](SECURITY.md)
+
+---
+
+## Antecedentes de las fases 1 a 3
+
+Las secciones siguientes conservan el contexto histórico. Para la beta prevalecen las indicaciones anteriores.
+
 La [guía de integración](INTEGRACION.md) describe las firmas, vistas SQL, rutas y responsabilidades vigentes para la entrega de fase 1. La sección de versión 2 prevalece sobre el diseño inicial. La resolución visual en presentar usa foto_local o el archivo local static/catalogo/SKU.webp y conserva las fotos originales para los alimentos sueltos. El inventario existente no requiere reimportación.
 
 ## Ampliación implementada de despensa · versión 2

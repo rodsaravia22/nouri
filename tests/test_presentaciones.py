@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from nouri import create_app
+from tests import create_app
 from nouri.catalogo import buscar, para_recetas, recibir_linea, saldos
 from nouri.db import conexion
 from nouri.importar import importar

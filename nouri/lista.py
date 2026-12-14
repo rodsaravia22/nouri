@@ -14,7 +14,7 @@ def faltantes():
             sum(i.cantidad*d.tandas) cantidad
         FROM planes a JOIN dias_plan d ON a.id=d.plan_id
         JOIN ingredientes i ON i.receta_id=d.receta_id JOIN productos p ON p.id=i.producto_id
-        WHERE a.activo=1 GROUP BY i.producto_id ORDER BY p.categoria,p.nombre""")
+        WHERE a.usuario_id=titular() AND a.activo=1 GROUP BY i.producto_id ORDER BY p.categoria,p.nombre""")
     filas = [p for p in comparar(totales, para_recetas()) if p["falta"]]
     por_id = {p["producto_id"]: p for p in filas}
     for p in filas:
@@ -41,6 +41,6 @@ def para_carrito(actual):
 def lista():
     plan = activo()
     total = conexion().execute("""SELECT count(*) FROM dias_plan d JOIN planes p
-                                  ON p.id=d.plan_id WHERE p.activo=1""").fetchone()[0]
+                                  ON p.id=d.plan_id WHERE p.usuario_id=titular() AND p.activo=1""").fetchone()[0]
     return render_template("lista.html", activo="planificador", titulo="Lista de compras",
                            plan=plan, total=total, filas=faltantes())

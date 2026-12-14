@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% macro token() %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endmacro %}
 {% macro imagen(p) %}
-<div class="producto">{% if p.imagen %}<img src="/static/{{ p.imagen }}" alt="{{ p.nombre }}">{% else %}{{ icon('bag') }}<small>{{ p.subcategoria }}</small>{% endif %}</div>
+<div class="producto">{% if p.imagen %}<img loading="lazy" decoding="async" src="/static/{{ p.imagen }}" alt="{{ p.nombre }}">{% else %}{{ icon('bag') }}<small>{{ p.subcategoria }}</small>{% endif %}</div>
 {% endmacro %}
 {% macro detalle(filas,editar=false) %}
 {% for p in filas %}
