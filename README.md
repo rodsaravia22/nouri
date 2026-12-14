@@ -6,7 +6,9 @@ Proyecto final universitario de Programación I para Bolivia. Nouri propone cone
 
 ## Estado
 
-Fase 2 · La base de despensa está integrada en develop. En feature/recipes-planner se pueden consultar 60 recetas, ajustar cantidades, organizar un plan de 7 o 30 días y revisar su lista. Mercado, carrito y pedidos siguen pendientes. La inspiración de inicio mantiene las tres fotos originales y enlaza a sus detalles.
+Fase 3 · En feature/market-delivery ya se puede pasar del plan de 7 o 30 días a la lista, elegir presentaciones y realizar una compra simulada. El catálogo conserva 686 fichas y el recetario 60 recetas. Hay 650 fichas habilitadas y 36 restringidas para adultos.
+
+Para probar el flujo, añade una comida al plan, abre la lista, selecciona las presentaciones y pulsa **Añadir faltantes al carrito**. También puedes buscar por marca en Mercado y pulsar Buscar para aplicar filtros. Revisa el carrito y confirma con datos ficticios. En Mis pedidos, simula la preparación y la salida. Confirma la recepción para actualizar la despensa y vuelve a consultar las recetas. Cada pedido queda guardado en el equipo.
 
 [Validación y capturas](VALIDATION.md) · [Contratos de integración para Jorge y Diego](INTEGRACION.md)
 
@@ -45,7 +47,7 @@ Ejecutar las pruebas independientes desde la misma carpeta.
 - `db.py` abre una conexión SQLite por contexto y activa claves foráneas. `schema.sql` y `seed.sql` crean la base inicial con cinco recetas. `v2.sql` y `importar.py` amplían el catálogo y conservan los saldos. Solo una instalación nueva carga ocho saldos ilustrativos. La base local `instance/nouri.sqlite3` está excluida de Git.
 - `catalogo.py` comparte productos, saldos y la función `sumar(db, producto_id, cantidad)`. Quien llama confirma la transacción completa. Esto permitirá que un pedido revierta todas sus líneas si una falla.
 - `despensa.py` y `medidas.py` convierten medidas compatibles a enteros de hasta nueve cifras. Las altas suman cantidades positivas. La edición sustituye un lote y el borrado requiere confirmación. Las consultas usan parámetros.
-- `inicio.py` consulta SQLite y sirve también las pantallas pendientes. Jinja2 genera HTML en `templates/`. En `static/`, CSS adapta el diseño y JavaScript abre el formulario, actualiza las unidades y pide confirmación. Se necesita JavaScript para los diálogos.
+- `inicio.py` consulta SQLite para mostrar los contadores. `mercado.py` gestiona la compra y `pedidos.py` el checkout y la entrega. Jinja2 genera HTML en `templates/`. En `static/`, CSS adapta el diseño y JavaScript abre el formulario, actualiza las unidades y pide confirmación. Se necesita JavaScript para los diálogos.
 - Las imágenes de estilo fotográfico son originales generadas con IA. La despensa carga WebP locales bajo demanda o un icono de categoría. Manrope se distribuye con su [licencia SIL OFL](nouri/static/Manrope-LICENSE.txt). La aplicación funciona sin servicios externos después de instalar las dependencias.
 
 ## Origen y carga de fichas
@@ -95,4 +97,4 @@ Python, Flask, Jinja2, HTML5, CSS3, JavaScript vanilla cuando sea necesario, SQL
 
 ## Flujo de trabajo
 
-La versión estable vive en `main`. Los módulos se integran en `develop`. La primera rama de trabajo es `feature/pantry`. Las ramas de Jorge y Diego se crearán desde `develop` cuando la base esté integrada y cada uno comience su módulo. Se creará `release/v1.0.0` únicamente tras integrar y validar la aplicación. Consulta el [plan de integración](PLAN.md#integración).
+La versión estable vive en `main`. Los módulos se integran en `develop`. La primera rama de trabajo es `feature/pantry`. Diego trabaja sobre las dos primeras fases integradas en `develop`. Se creará `release/v1.0.0` únicamente tras integrar y validar la aplicación. Consulta el [plan de integración](PLAN.md#integración).

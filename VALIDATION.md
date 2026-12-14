@@ -55,3 +55,34 @@ En Edge con Playwright y base aislada de demostración se buscó arroz con huevo
 | Lista | [1280](docs/lista-1280.jpg) | [360](docs/lista-360.jpg) |
 
 La propuesta para el carrito se verificó en memoria. La transferencia efectiva depende de M02. Las recetas y sus tiempos son orientativos y no se han probado en cocina. La composición de imágenes representa ingredientes cuando no existe fotografía del plato.
+
+## Fase 3 · 14 de diciembre de 2026
+
+En feature/market-delivery, `.venv/Scripts/python.exe -m pytest -q --tb=short` terminó con **82 passed in 47.37s**. Se conservaron 74 casos y se añadieron ocho. Los casos anteriores de navegación y versión esperan ahora pantallas funcionales y versión 4.
+
+| Requisito | Evidencia en tests/test_mercado.py | Resultado |
+|---|---|---|
+| RF01–RF06 | test_plan_a_despensa | Dos transferencias conservan un envase por ficha. La receta 4 pasa de 0 a 100 % tras recibir. |
+| RF06 | test_leche_y_variantes | 1500 ml requieren dos paquetes de litro. Cambiar de marca al repetir no duplica. |
+| RF07 | test_catalogo, test_carrito, test_filtros_precio_y_persistencia | Búsqueda, filtros, orden, bloqueo de alcohol, cantidades, eliminación, confirmación y reapertura correctos. |
+| RF08, RF10 | test_checkout | Rechazo de campos vacíos y total manipulado ignorado. Cuatro paquetes a Bs 8 más Bs 10 conservan Bs 42 al cambiar el precio y reabrir. |
+| RF09 | test_recibir, test_reversion | Dos paquetes más cuatro quedan en seis litros. Repetir no suma. Un fallo en la segunda línea revierte todo. |
+
+SQLite local pasó de 3 a 4 con integrity_check ok y sin infracciones de claves externas. Comparación exacta con el respaldo de 683 productos, 686 fichas, 10 lotes, 60 recetas, 245 ingredientes y 60 detalles. Planes y días estaban vacíos.
+
+### Capturas de Edge en una base de ensayo independiente
+
+Se añadieron leche, tomate y espinaca y se simularon las entregas. No hubo desbordamiento horizontal en las doce mediciones. Las imágenes de mercado muestran la primera pantalla.
+
+| Pantalla | Escritorio | Móvil |
+|---|---|---|
+| Mercado | [1280 px](docs/mercado-1280.jpg) | [360 px](docs/mercado-360.jpg) |
+| Carrito | [1280 px](docs/carrito-1280.jpg) | [360 px](docs/carrito-360.jpg) |
+| Checkout | [1280 px](docs/checkout-1280.jpg) | [360 px](docs/checkout-360.jpg) |
+| Seguimiento | [1280 px](docs/seguimiento-1280.jpg) | [360 px](docs/seguimiento-360.jpg) |
+| Historial | [1280 px](docs/historial-1280.jpg) | [360 px](docs/historial-360.jpg) |
+| Despensa tras recibir | [1280 px](docs/recepcion-1280.jpg) | [360 px](docs/recepcion-360.jpg) |
+
+### Límites
+
+Prototipo local de un hogar. Los datos de entrega permanecen en SQLite, por lo que se deben usar datos ficticios. Los precios son ejemplos y muchas fichas comparten el precio de referencia del catálogo. Las fichas sin foto muestran un icono. No hay cobro, despacho, ubicación ni actualización de precios externos. Las capturas corresponden a Edge en dos anchos y no certifican otros navegadores o dispositivos físicos.

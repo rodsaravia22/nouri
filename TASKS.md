@@ -29,11 +29,11 @@ Implementación en `feature/pantry` con revisión visual aprobada y [validación
 | J02 | Asignar, cambiar y retirar recetas por fecha | RF05 | Plan | Jorge Saravia | J01 | Comprobar periodos de 7 y 30 días y límite de una receta | Verificada localmente |
 | J03 | Agregar necesidades y calcular faltantes | RF06 | Lista | Jorge Saravia | J02 | Dos veces 200 g menos 300 g producen 100 g | Verificada localmente |
 | J04 | Probar coincidencias, fechas y lista | RF03–RF06, RF10 | Pruebas de planificación | Jorge Saravia | J03 | Pytest con planes vacíos, repetidos y reabiertos | Verificada localmente |
-| M01 | Crear catálogo, carrito y cálculo de precios | RF07 | Mercado | Diego Toro | A03, A04 | Comprobar que 500 g a Bs 20/kg dan Bs 10 | Pendiente |
-| M02 | Importar faltantes al carrito | RF06, RF07 | Transferencia | Diego Toro | M01, J03 | Repetir transferencia y conservar cantidades mayores | Pendiente |
-| M03 | Registrar dirección, envío, detalle histórico y estado | RF08, RF10 | Pedidos | Diego Toro | M01 | Rechazar dirección vacía y verificar total tras cambiar precio | Pendiente |
-| M04 | Confirmar entrega en una transacción | RF09 | Recepción | Diego Toro | M03, A03 | Recibir 500 g dos veces sobre 100 g deja 600 g | Pendiente |
-| M05 | Probar carrito, pedidos y fallos parciales | RF07–RF10, RNF03 | Pruebas de mercado | Diego Toro | M02, M04 | Pytest con precio manipulado y reversión de varias líneas | Pendiente |
+| M01 | Crear catálogo, carrito y cálculo de precios | RF07 | Mercado | Diego Toro | A03, A04 | Comprobar que 500 g a Bs 20/kg dan Bs 10 | Verificada en feature/market-delivery |
+| M02 | Importar faltantes al carrito | RF06, RF07 | Transferencia | Diego Toro | M01, J03 | Repetir transferencia y conservar cantidades mayores | Verificada en feature/market-delivery |
+| M03 | Registrar dirección, envío, detalle histórico y estado | RF08, RF10 | Pedidos | Diego Toro | M01 | Rechazar dirección vacía y verificar total tras cambiar precio | Verificada en feature/market-delivery |
+| M04 | Confirmar entrega en una transacción | RF09 | Recepción | Diego Toro | M03, A03 | Recibir 500 g dos veces sobre 100 g deja 600 g | Verificada en feature/market-delivery |
+| M05 | Probar carrito, pedidos y fallos parciales | RF07–RF10, RNF03 | Pruebas de mercado | Diego Toro | M02, M04 | Pytest con precio manipulado y reversión de varias líneas | Verificada en feature/market-delivery |
 | I01 | Validar flujo integrado en develop | RF01–RF10, RNF01–RNF05 | Integración | Equipo | A07, J04, M05 | Ejecutar el recorrido de PLAN.md, documentar resultados y errores | Pendiente |
 | R01 | Preparar versión y revisar instrucciones | RF01–RF10 | release/v1.0.0 | Equipo | I01 | Repetir instalación y pruebas, solicitar aprobación de publicación | Pendiente |
 

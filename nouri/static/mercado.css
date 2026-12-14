@@ -1,16 +1,16 @@
 .tienda {color:var(--bosque);overflow-wrap:anywhere}
 .tienda .par,.buscador,.vitrina form,.linea {display:flex;align-items:center;gap:10px;justify-content:space-between}
 .tienda .par {margin:18px 0;flex-wrap:wrap}
-.tienda .nota {color:var(--gris);font-size:13px;margin:-10px 0 24px}
+.tienda .nota {text-align:left;color:var(--gris);font-size:13px;margin:-10px 0 24px}
 .buscador {flex-wrap:wrap}
 .buscador label {flex:1;min-width:0;padding:0 12px}
 .buscador label input {min-width:0;font-size:14px}
 .seleccion,.vitrina,.columnas {display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
 .seleccion select,.cocina select {min-width:0;width:100%;text-overflow:ellipsis}
 .seleccion select {background:white;font-size:13px;margin:0;padding:9px}
-.vitrina article {display:flex;flex-direction:column;padding:16px}
-.producto {height:142px;display:grid;place-content:center;justify-items:center;background:#f6f8f2;border-radius:14px;margin-bottom:14px;overflow:hidden}
-.producto img {width:100%;height:142px;object-fit:contain;mix-blend-mode:multiply}
+.vitrina article {align-items:stretch;display:flex;flex-direction:column;padding:16px}
+.producto {grid-template-columns:100%;height:142px;display:grid;place-content:center;justify-items:center;background:#f6f8f2;border-radius:14px;margin-bottom:14px;overflow:hidden}
+.producto img {width:100%;max-width:100%;height:142px;object-fit:contain;mix-blend-mode:multiply}
 .producto svg {width:44px;height:44px;color:var(--verde)}
 .vitrina strong {font-size:17px;margin:4px 0}
 .vitrina b {margin:auto 0 10px;padding-top:14px;font-size:19px}
@@ -20,6 +20,7 @@
 .panel {padding:24px;margin-bottom:16px}
 .panel .btn {width:100%;margin:10px 0}
 .linea {padding:16px 0;border-bottom:var(--borde)}
+.linea .producto small{display:none}
 .linea .producto {width:84px;height:84px;margin:0;flex:none}
 .linea img {height:84px}
 .linea>div:nth-child(2) {flex:1}

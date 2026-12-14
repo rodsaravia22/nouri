@@ -58,3 +58,7 @@ Los criterios siguientes describen resultados esperados. Su ejecución queda pen
 - Ordenar por porcentaje sin redondear y desempatar por nombre. Mostrar el porcentaje redondeado a un decimal. Rechazar recetas sin ingredientes.
 - Un plan activo con fecha inicial elegida, días opcionalmente vacíos y ventanas consecutivas de 7 o 30 días. Conservar planes anteriores al crear otro. Permitir retirar una asignación ya cocinada para excluirla del cálculo sin alterar la despensa.
 - Redondear cada subtotal al centavo más próximo, con medios hacia arriba, antes de sumar. Vaciar el carrito al registrar correctamente el pedido. Simular el trayecto con dos estados, en camino y recibido, sin temporizador.
+
+## Fase 3 · Precisiones de aceptación
+
+Para RF06 y RF07 se compran presentaciones completas. Si faltan 1500 ml y se eligen envases de 1000 ml, se proponen dos. El precio corresponde al envase del catálogo. No se fracciona una bolsa cerrada. Para RF08 y RF09 se amplía el seguimiento a cuatro etapas manuales. Confirmar, preparar y despachar dejan intacta la despensa. Solo la recepción acredita. Todos los pagos y entregas son simulados.

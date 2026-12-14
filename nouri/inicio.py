@@ -5,6 +5,8 @@ from flask import Blueprint, render_template
 from .db import conexion
 
 bp = Blueprint("inicio", __name__)
+
+
 @bp.app_context_processor
 def contexto():
     fecha = datetime.now(timezone(timedelta(hours=-4)))
