@@ -158,3 +158,56 @@ def test_filtros_precio_y_persistencia(app, cliente):
     cliente.agregar(7, 3)
     nuevo = create_app(dict(DATABASE=app.config["DATABASE"])).test_client()
     assert "Bs 34,00" in nuevo.get("/carrito").text
+
+
+@pytest.mark.parametrize("pid", [0, 999, 2**63])
+def test_pedido_inexistente(cliente, pid):
+    assert cliente.get(f"/pedidos/{pid}").status_code == 404
+    assert cliente.enviar(f"/pedidos/{pid}", etapa=2).status_code == 404
+
+
+def test_catalogo_completo(app):
+    from nouri.catalogo import buscar
+
+    with app.app_context():
+        ids = []
+        for pagina in range(1, 59):
+            filas, mas = buscar(dict(pagina=pagina), tienda=True)
+            ids.extend(p["id"] for p in filas)
+            assert mas == (pagina < 58)
+        assert len(ids) == len(set(ids)) == 686
+        assert set(ids) == {r[0] for r in conexion().execute("SELECT id FROM fichas")}
+
+
+def test_precio_y_recepcion_concurrente(app, cliente):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    with app.app_context():
+        db = conexion()
+        # Presentación de ensayo de 500 g a Bs 20/kg para M01 y M04.
+        db.execute("UPDATE fichas SET precio_centavos=1000 WHERE id=5 AND contenido=500")
+        guardar(db, 5, "Gramo", 1, 100, 0)
+        db.commit()
+    cliente.agregar(5, 1)
+    assert cliente.enviar("/checkout", **DATOS).status_code == 303
+    assert avanzar(cliente, 0) == avanzar(cliente, 1) == 303
+    with app.app_context():
+        assert saldos()[5] == 100
+        assert conexion().execute("SELECT total_centavos FROM pedidos").fetchone()[0] == 2000
+    salida = Barrier(2, timeout=10)
+
+    def recibir():
+        with app.test_client() as c:
+            c.get("/pedidos/1")
+            with c.session_transaction() as sesion:
+                token = sesion["csrf"]
+            salida.wait()
+            return c.post("/pedidos/1", data=dict(etapa=2, csrf=token)).status_code
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        respuestas = [pool.submit(recibir) for _ in range(2)]
+        assert [r.result() for r in respuestas] == [303, 303]
+    with app.app_context():
+        assert saldos()[5] == 600
+        assert conexion().execute("SELECT count(*) FROM recepciones").fetchone()[0] == 1
