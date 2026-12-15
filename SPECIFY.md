@@ -2,7 +2,7 @@
 
 ## Requisitos vigentes v10
 
-- RF33. Siete días automáticos por cuenta desde el registro. USD 4 mensuales simulados después y Bs 5 por envío nuevo. Conservar comprobantes y cancelar la renovación sin interrumpir el mes.
+- RF33. Siete días automáticos por cuenta desde el registro. USD 4 mensuales simulados después. Bs 15 por envío en prueba y Bs 5 en el período pagado, calculados por el servidor en checkout. Conservar comprobantes y cancelar la renovación sin interrumpir el mes.
 - RF38. Al alcanzar el segundo de vencimiento bloquear las funciones principales incluso por URL y POST. Mantener perfil, solicitudes de datos, avisos, seguimiento, recepción, administración por rol y pago simulado. El pago anticipado respeta los días de prueba.
 - RF39. Mostrar la marca al arranque, salida automática cercana a un segundo, movimiento reducido y navegación posterior sin repetir.
 - RF40. Web Push voluntario por dispositivo, preferencias por cuenta, cola persistente, claves privadas externas, baja al salir y procesamiento sin páginas abiertas cuando exista un programador. La campana no depende de proveedores.

@@ -1,5 +1,13 @@
 # Validación de Nouri
 
+## Tarifas y diagnóstico de Web Push · 15 de diciembre de 2026
+
+118 pruebas aprobadas, 0 fallidas en 331,90 s con Python 3.12 y SQLite 3.37.2. Suite anterior de 112 más seis casos de tarifa, cambio de período, reactivación, manipulación, aislamiento y diagnóstico de errores de transporte. Verificación SHA-256 de 686 fichas y 200 platos. Ensayo de los bloques Python de DEPLOY.md en procesos separados con base v10 temporal. Sin migración ni cambio de dependencias.
+
+En la versión de origen, una suscripción de prueba registrada 700 segundos después del alta dejó un dispositivo, un aviso previo y cero trabajos. El estado devolvía activo incluso al presentar claves distintas con el mismo endpoint. El JS público v4 también consultaba solo el endpoint. El POST público sin credenciales devolvió 403. No se verificaron el cron autenticado, los permisos del iPhone ni las respuestas reales del proveedor.
+
+El nuevo botón prueba el transporte directamente. Se ensayaron respuestas simuladas del proveedor, correlación de claves y eventos push y notificationclick en Node con dobles de navegador. La confirmación del dispositivo físico queda pendiente. Ver [diagnóstico](PWA.md) y [comandos](DEPLOY.md).
+
 ## Cierre v10 · pruebas locales
 
 **112 aprobadas y 0 fallidas en 262,96 s** con Python 3.12.0, pytest y SQLite 3.37.2 en Windows. Para reproducir con esa versión de SQLite ya cargada usar `python -m pytest -q --tb=short -o tmp_path_retention_policy=failed`. Se activó esa política tras agotar espacio temporal en un intento anterior. Se ajustaron las expectativas de tarifas, arranque y esquema. La repetición completa incluye los nueve casos de tests/test_cierre.py. El último ajuste de contraste del logo se comprobó también en Chrome.
