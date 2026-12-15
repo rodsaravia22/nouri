@@ -1,6 +1,14 @@
 # Guía de integración de la base de Nouri
 
-## Contrato vigente · SQLite v7
+## Contrato vigente · SQLite v10
+
+Las fases anteriores se conservan como registro técnico. V8 incorporó períodos, avisos y cancelación. V9 separó lotes por fecha de caducidad. V10 añadió prueba automática, asociación de dispositivos, preferencias y cola de envío. Ver [migraciones](MIGRATIONS.md).
+
+Flask autoriza por titular, rol y vigencia. La tarifa de mercado.tarifa se obtiene del período efectivo en el servidor, con 1500 centavos durante la prueba y 500 con Plus mensual. Los pedidos conservan su propio importe. La recepción de pedidos anteriores continúa disponible con la cuenta congelada.
+
+El perfil gestiona permisos y pruebas por POST /push con sesión y CSRF. El programador solo invoca POST /interno/avisos por HTTPS con autorización de servicio. Ver [contrato de Cloudflare](DEPLOY.md#cloudflare).
+
+## Antecedentes del esquema v7
 
 La fábrica usa instance/beta.sqlite3. Ver [procedimiento de copia](MIGRATIONS.md) antes del primer inicio sobre una instalación v4. No accedas directamente a las tablas de otro titular.
 

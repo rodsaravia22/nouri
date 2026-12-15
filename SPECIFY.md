@@ -1,11 +1,11 @@
-# Especificación de Nouri · v1.0.0 propuesta
+# Especificación de Nouri · v1.0.0
 
-## Requisitos vigentes v10
+## Requisitos vigentes · esquema v10
 
 - RF33. Siete días automáticos por cuenta desde el registro. USD 4 mensuales simulados después. Bs 15 por envío en prueba y Bs 5 en el período pagado, calculados por el servidor en checkout. Conservar comprobantes y cancelar la renovación sin interrumpir el mes.
 - RF38. Al alcanzar el segundo de vencimiento bloquear las funciones principales incluso por URL y POST. Mantener perfil, solicitudes de datos, avisos, seguimiento, recepción, administración por rol y pago simulado. El pago anticipado respeta los días de prueba.
 - RF39. Mostrar la marca al arranque, salida automática cercana a un segundo, movimiento reducido y navegación posterior sin repetir.
-- RF40. Web Push voluntario por dispositivo, preferencias por cuenta, cola persistente, claves privadas externas, baja al salir y procesamiento sin páginas abiertas cuando exista un programador. La campana no depende de proveedores.
+- RF40. Web Push voluntario por dispositivo, preferencias por cuenta, cola persistente, claves privadas externas, baja al salir y procesamiento sin páginas abiertas mediante una ejecución cada minuto de Cloudflare. Un HTTP 204 confirma el fin del ciclo. La recepción se valida por separado en el dispositivo. La campana no depende de proveedores.
 - RF34. Plus puede completar huecos del mes sin sustituir comidas elegidas, recibir una sugerencia según saldos y priorizar coste total de envases. Mantener el calendario manual anterior.
 - RF35. Solo el titular puede cancelar antes de la salida. Una cancelación conserva la fecha, detiene hitos y excluye recepción y ventas.
 - RF36. Bandeja por titular con lectura individual y conjunta. Eventos de pedido únicos por paso. Plus avisa de saldo bajo (hasta 100 g, 100 ml o una unidad), agotamiento, faltantes y fin de período. No inferir caducidad sin fechas.
@@ -13,7 +13,7 @@
 - RNF18. Migración transaccional desde v7 con respaldo, integridad y reintento seguro. Arranque por sesión de pestaña, movimiento reducido y caché pública sin datos personales.
 
 
-## Contrato de aceptación de la beta
+## Contrato de aceptación
 
 | Requisitos | Resultado exigible |
 |---|---|
@@ -51,7 +51,7 @@ Estas reglas amplían el catálogo inicial y sustituyen la restricción de entra
 
 El catálogo admite únicamente alimentos y bebidas para humanos revisados previamente. Se excluyen los demás rubros y las fuentes sin permiso de reutilización. Ninguna imagen generada representa una fotografía oficial de marca.
 
-Los criterios siguientes describen resultados esperados. Su ejecución queda pendiente de implementación.
+Los criterios siguientes se contrastan con [los resultados de validación](VALIDATION.md). Prevalecen las reglas de suscripción y tarifas de RF33.
 
 ## Requisitos funcionales y aceptación
 
@@ -64,7 +64,7 @@ Los criterios siguientes describen resultados esperados. Su ejecución queda pen
 | RF05 | Planificar una receta por día en 7 o 30 días | Con inicio el 1 de abril se incluyen hasta el 7 o el 30 de abril, respectivamente. Reemplazar la receta del día 2 deja una sola asignación. Se rechaza una fecha exterior. |
 | RF06 | Generar lista de compras desde el plan y transferirla al carrito | Dos días de 200 g de arroz y 300 g en casa generan 100 g faltantes. Con 400 g la fila desaparece. Transferir dos veces 100 g deja 100 g si el carrito estaba vacío y conserva 150 g si ya tenía 150 g. |
 | RF07 | Explorar catálogo y gestionar carrito en Bs | Con al menos 15 productos, añadir 500 g a Bs 20/kg da Bs 10 de subtotal. Cambiar a 250 g da Bs 5. Eliminar la línea deja el carrito vacío. |
-| RF08 | Registrar pedido con dirección y simular envío | Un carrito de Bs 10 más envío da Bs 20. Una dirección vacía o un carrito vacío impiden confirmar. Un pedido válido conserva dirección, detalle y total, queda en camino y aún no modifica la despensa. |
+| RF08 | Registrar pedido con dirección y simular envío | Con Bs 10 de subtotal, el total es Bs 25 en prueba y Bs 15 con suscripción mensual vigente. Una dirección vacía o un carrito vacío impiden confirmar. Un pedido válido conserva dirección, detalle y total, queda en camino y aún no modifica la despensa. |
 | RF09 | Confirmar recepción una sola vez | Con 100 g en casa, recibir 500 g deja 600 g y marca el pedido recibido. Repetir la confirmación mantiene 600 g. Si falla una línea, se revierte toda la recepción. |
 | RF10 | Persistir los datos del hogar en SQLite | Reiniciar conserva inventario, recetas, plan, carrito y pedidos. Cambiar un precio del catálogo no altera el detalle ni el total de un pedido previo. |
 
@@ -74,7 +74,7 @@ Los criterios siguientes describen resultados esperados. Su ejecución queda pen
 - **RN02.** Coincidencia = 100 × número de ingredientes distintos con existencia suficiente / número de ingredientes distintos requeridos. Sumar requisitos repetidos del mismo producto antes de comparar. Un producto ausente vale cero. No se pondera por peso ni se usa inteligencia artificial.
 - **RN03.** Para cada producto, sumar los requisitos de todas las fechas incluidas, incluso si se repite la receta. Restar el inventario una sola vez y mostrar solo diferencias positivas. El plan no reserva ni descuenta existencias. El consumo se registra manualmente.
 - **RN04.** Al transferir, cada cantidad queda en el máximo entre lo que ya hay en el carrito y lo que falta. Conservar los demás productos. El usuario puede editar el resultado.
-- **RN05.** Precios ilustrativos en bolivianos. Subtotal = precio de referencia × cantidad base / cantidad de referencia. Un kilogramo equivale a 1000 g y un litro a 1000 ml. Añadir Bs 10 una vez por pedido. Congelar precios, referencias, subtotales y envío al registrar.
+- **RN05.** Precios ilustrativos en bolivianos. Subtotal = precio de referencia × cantidad base / cantidad de referencia. Un kilogramo equivale a 1000 g y un litro a 1000 ml. Añadir una sola vez la tarifa vigente de RF33. Congelar precios, referencias, subtotales y envío al registrar.
 - **RN06.** Solo la primera recepción acreditará todas las líneas del pedido. El estado y las cantidades deben cambiar juntos.
 
 ## Requisitos no funcionales y restricciones
@@ -96,7 +96,7 @@ Los criterios siguientes describen resultados esperados. Su ejecución queda pen
 
 ## Fase 3 · Precisiones de aceptación
 
-Para RF06 y RF07 se compran presentaciones completas. Si faltan 1500 ml y se eligen envases de 1000 ml, se proponen dos. El precio corresponde al envase del catálogo. No se fracciona una bolsa cerrada. Para RF08 y RF09 se amplía el seguimiento a cuatro etapas manuales. Confirmar, preparar y despachar dejan intacta la despensa. Solo la recepción acredita. Todos los pagos y entregas son simulados.
+Para RF06 y RF07 se compran presentaciones completas. Si faltan 1500 ml y se eligen envases de 1000 ml, se proponen dos. El precio corresponde al envase del catálogo. No se fracciona una bolsa cerrada. Para RF08 y RF09 se calcula el progreso por tiempo y el titular confirma la recepción. Confirmar, preparar y despachar dejan intacta la despensa. Solo la recepción acredita. Todos los pagos y entregas son simulados.
 
 ## Criterios de cierre de RF07–RF10
 

@@ -1,4 +1,37 @@
-# Actualizar desde la producción v10 integrada en 5185285
+# Operación de Nouri · v1.0.0
+
+El cierre de la versión no requiere cambios en SQLite v10, claves, configuración WSGI ni código de producción. Las instrucciones de actualización solo se usan ante un despliegue autorizado. No repetir la migración ni volver a generar secretos.
+
+## Cloudflare
+
+El Worker **nouri-notificaciones** ejecuta un Cron Trigger `* * * * *` cada minuto UTC. Envía un POST vacío al endpoint HTTPS exacto de PythonAnywhere. Flask materializa los eventos y procesa la cola persistente. Las claves VAPID y las suscripciones permanecen en el servidor de Nouri.
+
+1. En Workers & Pages → nouri-notificaciones → Settings → Variables and Secrets comprobar que existe el **Secret** cifrado `NOURI_TAREA`. En PythonAnywhere, el proceso WSGI debe recibir el mismo valor desde la configuración privada. Mantener el secreto existente. No copiarlo a Git, al navegador, al código del Worker ni a los registros.
+2. En Settings → Triggers comprobar que existe un único [Cron Trigger](https://developers.cloudflare.com/workers/configuration/cron-triggers/) por minuto. Usar el controlador scheduled. No se necesita una ruta pública de activación.
+3. El ejemplo anterior usaba `redirect: "error"`, opción que puede fallar antes de enviar la petición en fechas de compatibilidad sin soporte para ella. La corrección de referencia usa `redirect: "manual"` y la URL canónica sin barra final. Tratar cualquier 3xx como error de configuración. No seguir Location con el secreto ni reenviar el encabezado a otro destino. Ver [modos de redirección de Workers](https://developers.cloudflare.com/workers/runtime-apis/request/) y [gestión de secretos](https://developers.cloudflare.com/workers/configuration/secrets/).
+
+Ejemplo de referencia para revisión o recuperación. No sustituir un Worker activo que ya funciona.
+
+~~~js
+export default {
+  async scheduled(event, env) {
+    if (!env.NOURI_TAREA) throw new Error("Falta la configuración de la tarea");
+    const response = await fetch("https://rodsaravia.pythonanywhere.com/interno/avisos", {
+      method: "POST",
+      redirect: "manual",
+      headers: { Authorization: "Bearer " + env.NOURI_TAREA }
+    });
+    console.log("Nouri, ciclo de avisos", response.status);
+    if (response.status !== 204) throw new Error("Ciclo sin confirmar, HTTP " + response.status);
+  }
+};
+~~~
+
+Un 204 confirma que el servidor terminó el ciclo, incluso si no había mensajes pendientes. Un 3xx requiere revisar el destino HTTPS. Un 403 requiere revisar el secreto y el esquema HTTPS en WSGI. Un 429 significa que se intentó iniciar otro ciclo antes de 50 segundos. Ante un 5xx consultar los registros privados del servidor. Comparar las horas de las invocaciones con el reloj del paso 2 y separar la aceptación del proveedor de la recepción en pantalla. El botón de prueba del perfil omite el cron.
+
+El usuario confirmó la ejecución cada minuto con HTTP 204 y la recepción automática en iPhone. No se inspeccionó el código privado activo ni se atribuye la incidencia anterior a una causa única.
+
+## Procedimiento de actualización desde v10
 
 Solo con revisión, merge y autorización de despliegue. No hay migración de esquema, cambio de dependencias ni rotación de VAPID. Conservar el Worker nouri-notificaciones, su secreto y su programación. Usar una misma consola Bash sin trazas de credenciales. Detenerse ante cualquier error.
 

@@ -1,6 +1,12 @@
 # Plan técnico de Nouri
 
-## Entrega v10
+## Cierre por GitFlow · v1.0.0
+
+La rama release/v1.0.0 parte de 5845a9b en develop, con los PR #1 a #8 integrados. El alcance del cierre es documental. Se repiten las pruebas y se verifica el historial antes de solicitar revisión hacia main. La aprobación del PR #8 corresponde únicamente a esa entrega.
+
+Tras la revisión humana del último commit de la rama de release, comprobar que la base siga siendo main y que no existan conflictos ni controles pendientes. Conservar el historial con merge commit, devolver a develop los ajustes de cierre y etiquetar el commit integrado en main. Comprobar ambos historiales antes de publicar las notas. Mantener las ramas y la base de producción intactas.
+
+## Arquitectura del esquema v10
 
 Migrar después del respaldo. Resolver vigencia antes de despachar la ruta. Tratar cada período como [inicio, fin) en segundos UTC con meses calendario de Bolivia. Mantener avisos como fuente de eventos y registrar entregas por dispositivo en la misma transacción. Enviar fuera del bloqueo de escritura. Verificar por separado navegación, cifrado y recepción real. No desplegar ni integrar sin revisión y autorización.
 
@@ -133,10 +139,10 @@ Publicar únicamente las ramas, etiquetas y cambios autorizados.
 - **Unitarias.** Pytest parametrizado para suficiencia exacta, parcial y nula, empates, suma de días, máximo del carrito, precios por kg, litro y unidad, y redondeo de medio centavo.
 - **Integración.** Usar cliente de pruebas Flask con SQLite temporal por caso. Verificar claves, fechas límite, entradas inválidas, persistencia al reabrir, precio histórico, doble confirmación y reversión tras un fallo en la segunda línea.
 - **Recorrido.** Registrar 300 g, planificar dos veces 200 g, transferir dos veces el faltante de 100 g, pedir, recibir dos veces y comprobar 400 g finales antes del consumo manual.
-- **Interfaz.** Revisar RNF01 en móvil y escritorio, textos de simulación, estados vacíos y navegación por teclado. Registrar resultados reales y pendientes en cada revisión. No hay pruebas de aplicación ejecutadas en esta fase.
+- **Interfaz.** Revisar RNF01 en móvil y escritorio, textos de simulación, estados vacíos y navegación por teclado. Registrar resultados reales y pendientes en cada revisión. El informe vigente está en [VALIDATION.md](VALIDATION.md).
 
 ## Fase 3 · Diseño implementado
 
 M01 y M02 reutilizan la vista comerciales y el índice FTS5. La consulta pagina de doce en doce. El carrito guarda envases por ficha. La lista agrupa las necesidades por ingrediente y resta el saldo del hogar una vez. Se resta también la cobertura del carrito y se redondea hacia arriba solo la diferencia positiva. El usuario puede omitir ingredientes.
 
-M03 conserva cantidades, nombres, formato, contenido, unidad, precio y subtotal al confirmar. Cada presentación tiene precio propio en centavos. El servidor multiplica enteros y añade 1000 centavos por pedido. M04 usa una transacción de escritura para comprobar la etapa, acreditar y cerrar el pedido. M05 se documenta en VALIDATION.md.
+M03 conserva cantidades, nombres, formato, contenido, unidad, precio y subtotal al confirmar. Cada presentación tiene precio propio en centavos. El servidor multiplica enteros y añade 1500 centavos en prueba o 500 durante el período mensual pagado. M04 usa una transacción de escritura para comprobar la etapa, acreditar y cerrar el pedido. M05 se documenta en VALIDATION.md.

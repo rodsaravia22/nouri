@@ -1,13 +1,18 @@
 # Tareas de Nouri
 
-## Cierre v10
+## Cierre v1.0.0 · esquema v10
 
 - [x] Migrar desde v9, activar prueba única, congelar, renovar y reactivar. Conservar entregas pendientes y tarifas históricas.
-- [x] Arranque interno, worker v4, permisos explícitos, VAPID, cola y ejecutor.
-- [ ] Revisar PR, autorizar despliegue, verificar cuota e instalar configuración privada.
-- [ ] Autorizar programador si hace falta, comprobar entrega externa con móvil bloqueado y validar cierre de sesión.
+- [x] Arranque interno, worker v5, permisos explícitos, VAPID, cola y ejecutor.
+- [x] Integrar el PR #8 en develop. Validar tarifas, aislamiento del dispositivo y verificación de Web Push.
+- [x] Registrar la recepción automática en iPhone y el ciclo de un minuto con HTTP 204 confirmados por el usuario.
+- [x] Preparar release/v1.0.0 desde 5845a9b y revisar los documentos de operación y validación.
+- [ ] Obtener revisión humana de la rama de release, integrar en main y devolver los ajustes a develop.
+- [ ] Verificar el commit integrado, crear el tag v1.0.0 y publicar el GitHub Release.
 
 ## Hitos anteriores
+
+Los estados siguientes son registros históricos de cada entrega. El estado de cierre figura arriba.
 
 - [x] Períodos, tarifas, renovación, planificación asistida y compra económica.
 - [x] Cancelación transaccional, historial y bandeja por cuenta.

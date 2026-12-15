@@ -1,5 +1,22 @@
 # Validación de Nouri
 
+## Cierre v1.0.0 · 15 de diciembre de 2026
+
+Base de la rama de entrega: [5845a9b](https://github.com/rodsaravia22/nouri/commit/5845a9bb588fbdc5ef0d41d20a3dbbef484d8097), integración del [PR #8](https://github.com/rodsaravia22/nouri/pull/8) en develop. El cierre solo modifica documentación. Las secciones posteriores conservan los resultados históricos.
+
+### Validación física comunicada por el usuario
+
+El usuario confirmó que las notificaciones push automáticas llegaron a su iPhone sin ejecutar comandos manuales. También informó que Cloudflare Cron se ejecuta cada minuto y obtiene HTTP 204. La recepción física y el resultado del ciclo son comprobaciones distintas. Esta constancia procede del usuario. No se adjuntaron registros privados ni se repitió la prueba en el dispositivo desde el entorno de desarrollo. No se atribuye este resultado a otros teléfonos, modos de pantalla o navegadores.
+
+### Verificación local del candidato
+
+- **118 pruebas aprobadas, 0 fallidas en 235,58 s**. Ejecución en Windows con SQLite 3.37.2 cargado antes de importar sqlite3 y `python -m pytest -q --tb=short -o tmp_path_retention_policy=failed`. Se usaron bases temporales. La entrega física pertenece al apartado anterior.
+- Las 886 huellas SHA-256 del [registro](docs/fotos.csv) coincidieron con los archivos locales, con 686 fichas y 200 recetas.
+- Se ejecutó en Node el [ejemplo del Worker](DEPLOY.md#cloudflare) con fetch simulado, sin conexiones externas. Pasaron nueve casos con secreto ausente y respuestas 204, 301, 302, 307, 308, 403, 429 y 500. Se verificó POST, destino HTTPS, autorización y redirección manual.
+- Antes del cierre se revisaron por patrones los 78 commits y 1.266 objetos de archivo alcanzables desde las referencias Git locales. Las coincidencias revisadas correspondían a valores de prueba y un ejemplo de generación aleatoria. No se identificaron credenciales reales ni archivos SQLite privados. El análisis no certifica ausencia absoluta de secretos.
+
+No se modificaron las claves, el Worker activo ni la base de producción. Las suscripciones, los pagos, los pedidos y las entregas permanecen como simulaciones académicas.
+
 ## Tarifas y diagnóstico de Web Push · 15 de diciembre de 2026
 
 118 pruebas aprobadas, 0 fallidas en 331,90 s con Python 3.12 y SQLite 3.37.2. Suite anterior de 112 más seis casos de tarifa, cambio de período, reactivación, manipulación, aislamiento y diagnóstico de errores de transporte. Verificación SHA-256 de 686 fichas y 200 platos. Ensayo de los bloques Python de DEPLOY.md en procesos separados con base v10 temporal. Sin migración ni cambio de dependencias.

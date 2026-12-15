@@ -1,25 +1,24 @@
 # Nouri
 
-## Actualización v10 · Nouri Plus y Web Push
+## Programación I · v1.0.0
+
+[Aplicación](https://rodsaravia.pythonanywhere.com/) · [Validación](VALIDATION.md) · [Instalación en el teléfono](PWA.md) · [Operación y Cloudflare](DEPLOY.md)
+
+Nouri es un proyecto universitario para Bolivia. Conecta la despensa de cada hogar con recetas, planificación y una lista de compras. **Los pagos, las renovaciones y las entregas son simulaciones académicas.** Usa datos ficticios. Las notificaciones Web Push son reales y requieren permiso.
+
+El servidor usa Python 3.12, Flask y SQLite con esquema v10. La PWA utiliza HTML, CSS, JavaScript y la caché pública nouri-publico-v5. El cron de Cloudflare solicita el procesamiento de los avisos cada minuto. La aplicación local funciona con la campana interna sin configurar claves de producción.
 
 Consulta [actualización segura en PythonAnywhere](DEPLOY.md) antes de iniciar sobre una instalación previa. Esta versión conserva las 686 fichas iniciales y amplía el recetario a 200. Prevalece sobre las cifras históricas de las fases anteriores.
 
 El registro activa siete días completos sin tarjeta. Después se requiere Nouri Plus por USD 4 mensuales simulados. El envío cuesta Bs 15 durante la prueba y Bs 5 desde el inicio efectivo de la suscripción mensual pagada. En /plus puedes programar la suscripción y gestionar su renovación. Al vencer se conserva todo y siguen disponibles perfil, avisos, historial, recepción y reactivación. Consulta [Web Push y compatibilidad](PWA.md) para habilitar la entrega fuera de la app. En Mis pedidos abre el seguimiento para cancelar antes de la salida. La campana reúne los avisos internos. En la despensa puedes indicar la caducidad por lote. Al abrir la aplicación se avisa desde tres días antes y al vencer. Las fechas distintas se conservan por separado.
 
-[Resultados y cobertura](VALIDATION.md) · [Configuración PWA](PWA.md)
-
-
-**Tu mercado, tu cocina, tu tiempo.**
-
-Proyecto final universitario de Programación I para Bolivia. Nouri propone conectar la despensa de un hogar con la elección de recetas, la planificación de comidas y la compra simulada de los ingredientes faltantes.
-
-## Beta local · Fase 4
+## Recorrido de demostración
 
 Registro e inicio de sesión, perfil y direcciones, despensa privada, recetas, planes, lista, carrito, pedidos simulados y administración por rol. Hay 686 fichas y 200 recetas con estimaciones energéticas orientativas. Hay 36 fichas restringidas para adultos. Las cuentas nuevas empiezan con la despensa vacía.
 
-Antes de iniciar por primera vez en otro equipo con datos, consulta [migración y alta de administrador](MIGRATIONS.md). La beta opera en instance/beta.sqlite3 y deja intacta la base v4. [Instalación PWA y configuración WSGI para HTTPS](PWA.md) · [Seguridad](SECURITY.md)
+Antes de iniciar por primera vez en otro equipo con datos, consulta [migración y alta de administrador](MIGRATIONS.md). El entorno local opera en instance/beta.sqlite3 y deja intacta la base v4. [Instalación PWA y configuración WSGI para HTTPS](PWA.md) · [Seguridad](SECURITY.md)
 
-Para revisar la beta, crea una cuenta o inicia sesión. Abre Mi perfil desde la inicial. Guarda una dirección ficticia, elige productos en Mercado y selecciona Demostración acelerada en la compra. Comprueba el contador tras recargar y confirma la recepción al minuto. El modo normal tarda unos 35 minutos. Solo los pedidos anteriores sin reloj conservan los controles manuales.
+Para revisar la aplicación, crea una cuenta o inicia sesión. Abre Mi perfil desde la inicial. Guarda una dirección ficticia, elige productos en Mercado y selecciona Demostración acelerada en la compra. Comprueba el contador tras recargar y confirma la recepción al minuto. El modo normal tarda unos 35 minutos. Solo los pedidos anteriores sin reloj conservan los controles manuales.
 
 [Validación y capturas](VALIDATION.md) · [Contratos de integración para Jorge y Diego](INTEGRACION.md)
 
@@ -48,7 +47,7 @@ Ejecutar las pruebas independientes desde la misma carpeta.
 
 ## Archivo histórico de las fases 1–3
 
-Las instrucciones anteriores prevalecen para la beta. Los datos y pasos que siguen describen las versiones anteriores.
+Las instrucciones anteriores prevalecen para v1.0.0. Los datos y pasos que siguen describen las versiones anteriores.
 
 ### Guía para la demostración
 

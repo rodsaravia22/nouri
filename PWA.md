@@ -2,6 +2,8 @@
 
 ## Verificación de iPhone
 
+El 15 de diciembre de 2026 el usuario confirmó recepción automática de Web Push en iPhone, sin ejecutar comandos manuales. El seguimiento técnico queda en [VALIDATION.md](VALIDATION.md). Las instrucciones siguientes permiten repetir la comprobación y separar el envío directo del [procesamiento periódico](DEPLOY.md#cloudflare).
+
 Abrir la PWA instalada desde Inicio con conexión. Comprobar Ajustes → Notificaciones → Nouri, permitir notificaciones y pantalla bloqueada. Revisar Concentración, resumen programado y dispositivos vinculados. En Perfil comprobar el permiso y la suscripción. Si el registro cambió, activar de nuevo. Esto no rota VAPID. El perfil compara las claves de la suscripción con el registro del titular y contrasta la clave pública derivada de la privada si el navegador expone applicationServerKey.
 
 Pulsar **Enviar notificación de prueba**. Flask realiza un envío Web Push cifrado al dispositivo actual con el mismo transporte VAPID que la cola. Es una acción explícita, independiente de las categorías, con límite de una por minuto por titular. Bloquear el teléfono inmediatamente. Debe llegar Nouri con «¡Tus notificaciones están funcionando correctamente!». La aceptación del proveedor no demuestra recepción física.
@@ -51,4 +53,4 @@ Para la demostración académica se puede evaluar [PythonAnywhere con Flask](htt
 
  Redirige HTTP en el frontal y configura el esquema HTTPS real en WSGI. Activa NOURI_HTTPS=1 con certificado vigente. La beta rechazará HTTP y enviará cookies Secure y HSTS. No confíes en cabeceras de clientes externos. Comprueba certificado, alcance /, tipo JavaScript de /sw.js, manifiesto, iconos y apertura independiente en dispositivos reales.
 
-El worker intenta primero la red. Solo precarga seis rutas públicas, sin credenciales. Al cambiar la lista o el contenido incrementa el nombre de versión en sw.js. Las navegaciones sin red muestran una pantalla genérica. No almacena sesiones, páginas personales ni respuestas de la API en Cache Storage. No encola compras. Si se corta la conexión revisa Mis pedidos al volver antes de repetir el envío.
+El worker intenta primero la red. Solo precarga las rutas públicas declaradas en sw.js, sin credenciales. Al cambiar la lista o el contenido incrementa el nombre de versión en sw.js. Las navegaciones sin red muestran una pantalla genérica. No almacena sesiones, páginas personales ni respuestas de la API en Cache Storage. No encola compras. Si se corta la conexión revisa Mis pedidos al volver antes de repetir el envío.
