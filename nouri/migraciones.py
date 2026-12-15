@@ -28,7 +28,7 @@ def respaldar(db, ruta):
     copia(db, ruta.with_name(f"{ruta.stem}-antes-v{version+1}-{fecha}.sqlite3"))
 
 
-def migrar(db, ruta, objetivo=7):
+def migrar(db, ruta, objetivo=9):
     version = db.execute("PRAGMA user_version").fetchone()[0]
     if version > objetivo:
         raise RuntimeError("Base más reciente que la aplicación")
@@ -40,7 +40,24 @@ def migrar(db, ruta, objetivo=7):
         db.execute("PRAGMA foreign_keys=OFF")
         try:
             with db:
-                db.executescript("BEGIN IMMEDIATE;\n" + sql)
+                db.execute("BEGIN IMMEDIATE")
+                actual = db.execute("PRAGMA user_version").fetchone()[0]
+                if actual >= numero:
+                    continue
+                if actual != numero-1:
+                    raise RuntimeError("La versión cambió durante la migración")
+                # executescript confirmaría la transacción abierta. Conservar los triggers completos.
+                sentencia = ""
+                for linea in sql.splitlines(keepends=True):
+                    sentencia += linea
+                    if sqlite3.complete_statement(sentencia):
+                        db.execute(sentencia)
+                        sentencia = ""
+                if sentencia.strip():
+                    raise RuntimeError("Migración incompleta")
+                if numero == 8:
+                    from .ampliacion import ampliar
+                    ampliar(db)
                 verificar(db)
                 db.execute(f"PRAGMA user_version={numero}")
         finally:

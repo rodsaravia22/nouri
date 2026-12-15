@@ -43,8 +43,8 @@ def test_inicializacion(app):
         assert not db.execute("PRAGMA foreign_key_check").fetchall()
         assert len(productos()) >= 500
         assert len({p["categoria"] for p in productos()}) == 11
-        assert db.execute("SELECT COUNT(DISTINCT receta_id) FROM ingredientes").fetchone()[0] == 60
-        assert db.execute("SELECT COUNT(*) FROM recetas").fetchone()[0] == 60
+        assert db.execute("SELECT COUNT(DISTINCT receta_id) FROM ingredientes").fetchone()[0] == 200
+        assert db.execute("SELECT COUNT(*) FROM recetas").fetchone()[0] == 200
 
 
 def test_agregar_y_sumar(cliente, app):

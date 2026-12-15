@@ -1,6 +1,7 @@
 {% extends 'tienda.html' %}
 {% block tienda %}
 <div class="card panel"><div class="par"><h2>Seguimiento</h2><small>{{ p.fecha }}</small></div>
+{% if p.cancelado %}<section class="reloj">Pedido cancelado · {{ hora(p.cancelado) }}</section>{% else %}
 {% if p.inicio_utc %}
 <section class="reloj">
 <small>{{ 'Demostración acelerada · 60 segundos' if p.duracion==60 else 'Entrega simulada · 35 minutos' }}</small>
@@ -16,9 +17,13 @@
 <button class="btn">{{ ['Simular preparación','Simular salida a reparto','Confirmar recepción simulada','Confirmar recepción'][p.etapa] }}</button></form>{% endif %}
 <small>La despensa se actualizará solo al confirmar la recepción.</small>
 {% else %}<strong>Entrega recibida · {{ p.recibido_en }}</strong><a class="link" href="/despensa">Ver despensa actualizada →</a>{% endif %}
+{% if p.etapa<2 %}<button class="link" aria-haspopup="dialog" id="cancelar">Cancelar pedido</button>
+<dialog id="confirmacion" aria-label="Cancelar pedido"><h2>¿Cancelar el pedido?</h2><p>Los productos no se añadirán a tu despensa.</p><form method="dialog"><button class="btn">Conservar pedido</button></form>
+<form method="post">{{ token() }}<button class="link" name="accion" value="cancelar">Sí, cancelar pedido</button></form></dialog>{% endif %}
+{% endif %}
 <details open><summary>Historial de entrega</summary>
 {% for evento,fecha in eventos %}<div class="par"><strong>{{ evento }}</strong><small>{{ fecha }}</small></div>{% endfor %}
-</details></div>
+{% if p.cancelado %}<p>Cancelado · {{ hora(p.cancelado) }}</p>{% endif %}</details></div>
 <div class="columnas"><div class="card panel"><h2>Productos</h2>
 {% for f in filas %}<div class="par"><div><strong>{{ f.nombre }}</strong><small>{{ f.cantidad }} × {{ medir(f.referencia,f.unidad) }} · {{ f.precio_centavos|bs }} cada uno</small></div><b>{{ f.subtotal_centavos|bs }}</b></div>{% endfor %}</div>
 <div class="card panel"><h2>{{ p.destinatario }}</h2><p>{{ p.direccion }} · {{ p.ciudad }}</p><small>{{ p.referencia }}</small><p>{{ p.pago }}</p>

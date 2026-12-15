@@ -1,5 +1,10 @@
 # Migración de una instalación local
 
+## Versión 8
+
+Antes de iniciar Flask sobre la versión 7 sigue [DEPLOY.md](DEPLOY.md). La fábrica conserva un respaldo local adicional. La migración agrega periodos, avisos, pedidos.cancelado y los datos de cocina.txt. Si el recetario previo difiere de las 60 filas previstas se interrumpe para revisión. Se conservan las cuentas y sus hashes. No importes una base de desarrollo sobre producción.
+
+
 En este equipo ya se preparó la beta. No repitas la importación. El archivo operativo es instance/beta.sqlite3. Las escrituras posteriores en la base antigua no se sincronizan.
 
 ## Reanudar tras el error de función de fecha en SQLite 3.37.2

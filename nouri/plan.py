@@ -1,3 +1,4 @@
+from . import plus
 from datetime import date, datetime, timedelta, timezone
 
 from flask import Blueprint, abort, flash, redirect, render_template, request
@@ -77,8 +78,20 @@ def planificador():
                         receta_id=excluded.receta_id,tandas=excluded.tandas""",
                                (pid, dia, rid, entero(datos.get("tandas"))))
                     mensaje = "Comida guardada en tu plan."
+            elif accion == "completar":
+                if dias != 30 or not plus.vigente():
+                    abort(403)
+                from .recetas import recomendaciones
+                opciones = recomendaciones()
+                for i,(dia,_) in enumerate(calendario(inicio,dias)):
+                    db.execute("INSERT OR IGNORE INTO dias_plan VALUES (?,?,?,1)",
+                               (pid,dia,opciones[i]["id"]))
+                mensaje = "Mes completado según tu despensa."
             elif accion != "activar":
                 abort(400, "Acción desconocida.")
+            if plus.vigente():
+                from .lista import faltantes
+                plus.recordar_lista(faltantes())
         flash(mensaje)
         return redirect("/planificador", 303)
 
@@ -95,7 +108,7 @@ def planificador():
     seleccion = request.args.get("fecha", next((d for d in fechas if d not in comidas), next(iter(fechas))))
     if seleccion not in fechas:
         abort(400, "Fecha fuera del plan.")
-    previa = comidas.get(seleccion, {})
+    previa = dict(comidas.get(seleccion, {}))
     recetas = db.execute("""SELECT r.id,r.nombre,m.porciones FROM recetas r
         JOIN detalles_receta m ON m.receta_id=r.id ORDER BY r.nombre""").fetchall()
     rid = entero(request.args.get("receta", previa.get("receta_id", 0)), 0, 999999999)

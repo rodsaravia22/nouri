@@ -74,8 +74,22 @@ def modificar(accion):
                 medidas = calcular(request.form, item)
                 if accion == "agregar" and not any(medidas[2:]):
                     raise ValueError("Agrega una cantidad mayor que cero.")
-                catalogo.guardar(db, codigo, *medidas, lote=lote)
+                from datetime import date
+                valor = request.form.get("caducidad")
+                if valor is None and lote:
+                    valor = db.execute("SELECT caducidad FROM lotes WHERE usuario_id=titular() AND id=?", (lote,)).fetchone()[0]
+                if valor:
+                    try:
+                        if date.fromisoformat(valor).isoformat() != valor:
+                            raise ValueError
+                    except ValueError:
+                        raise ValueError("Revisa la fecha de caducidad.") from None
+                catalogo.guardar(db, codigo, *medidas, lote=lote, caducidad=valor or None)
                 mensaje = "Cantidad agregada" if accion == "agregar" else "Cantidad actualizada"
+            from . import plus
+            plus.inventario(item["producto_id"])
+            if plus.vigente() and not catalogo.saldos().get(item["producto_id"]):
+                plus.avisar(f"agotado-{codigo}-{lote}",item["nombre"]+" · Agotado")
     except ValueError as error:
         if request.headers.get("Accept") == "application/json":
             return {"error": str(error)}, 400

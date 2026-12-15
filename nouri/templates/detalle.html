@@ -6,7 +6,7 @@
 <div class="card pareja">
 {{ portada(r) }}
 <div class="interior">
-<small>{{ r.categoria }} · {{ r.minutos }} min · {{ r.dificultad }}</small>
+<small>{{ r.categoria }} · {{ r.minutos }} min · {{ r.dificultad }}{% if energia %} · ≈ {{ energia }} kcal por persona (estimación orientativa){% endif %}</small>
 <h1>{{ r.nombre }}</h1><p>{{ r.descripcion }}</p>
 <form class="linea"><label>Porciones<select name="tandas">{% for n in range(1,7) %}<option value="{{ n }}" {% if n==tandas %}selected{% endif %}>{{ n*r.porciones }}</option>{% endfor %}</select></label><button class="link">Recalcular</button></form>
 <a class="btn" href="/planificador?receta={{ r.id }}&tandas={{ tandas }}#elegir">{{ icon('plus') }} Añadir al plan</a>

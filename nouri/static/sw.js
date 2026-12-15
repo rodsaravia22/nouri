@@ -1,4 +1,4 @@
-const nombre = 'nouri-publico-v2';
+const nombre = 'nouri-publico-v3';
 const recursos = ['/static/offline.html','/static/nouri.css','/static/beta.css',
                   '/static/nouri-192.png','/static/nouri-512.png','/static/nouri.svg'];
 self.addEventListener('install', event => event.waitUntil((async () => {

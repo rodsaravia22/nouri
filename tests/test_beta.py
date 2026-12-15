@@ -134,12 +134,12 @@ def test_admin(beta):
         db.commit()
     enviar(a,"/carrito",accion="agregar",id=7,cantidad=1)
     enviar(a,"/checkout",destinatario="A",ciudad="La Paz",direccion="Demo",pago="QR simulado")
-    assert "Bs 18,00" in b.get("/admin").text
+    assert "Bs 23,00" in b.get("/admin").text
     for ruta in ("usuarios","productos","pedidos"):
         pagina=b.get("/admin/"+ruta)
         assert pagina.status_code==200 and "scrypt:" not in pagina.text
     assert enviar(b,"/admin/productos/7",nombre="Leche",precio="10,50").status_code==303
-    assert "Bs 18,00" in a.get("/pedidos/1").text
+    assert "Bs 23,00" in a.get("/pedidos/1").text
     assert enviar(a,"/carrito",accion="agregar",id=7,cantidad=1).status_code==400
     assert enviar(b,"/admin/productos/7",accion="variante",nombre="Leche especial",
                   precio="12",formato="Bolsa",contenido=600,sku="TEST-600",disponible="on").status_code==303
@@ -204,4 +204,4 @@ def test_wsgi_persistencia(tmp_path, monkeypatch):
     with sqlite3.connect(reinicio.config["DATABASE"]) as db:
         assert db.execute("SELECT nombre FROM usuarios WHERE correo=?", (datos["correo"],)).fetchone() == ("Eva",)
         assert db.execute("SELECT count(*) FROM fichas").fetchone() == (686,)
-        assert db.execute("SELECT count(*) FROM recetas").fetchone() == (60,)
+        assert db.execute("SELECT count(*) FROM recetas").fetchone() == (200,)

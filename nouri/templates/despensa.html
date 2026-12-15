@@ -40,6 +40,7 @@
       <small>{{ mostrar(p.neto,p.unidad_base) }} por {{ p.envase|lower }}</small>
       {% if p.resto %}<small>Abierto · {{ mostrar(p.resto,p.unidad_base) }}</small>{% endif %}
       {% endif %}
+      {% if p.caducidad %}<small>Caducidad · <time datetime="{{ p.caducidad }}">{{ p.caducidad }}</time></small>{% endif %}
       <span class="saldo" title="{{ p.total }} {{ p.unidad_base }}">Total: {{ p.medida }}</span>
       {% if p.conjunto %}<small>{{ p.ingrediente }} en casa: {{ p.conjunto }}</small>{% endif %}
       <div class="acciones">
@@ -97,6 +98,7 @@
         <label>Resto de otro envase abierto<input name="resto" inputmode="decimal" placeholder="0"></label>
         <label>Unidad<select name="unidad_resto"></select></label>
       </div>
+      <label>Caducidad (opcional)<input type="date" name="caducidad"></label>
       <output class="saldo" aria-live="polite"></output>
     </fieldset>
     <p id="pregunta">¿Eliminar esta presentación? Las demás se conservarán.</p>

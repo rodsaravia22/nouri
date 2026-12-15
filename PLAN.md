@@ -1,5 +1,10 @@
 # Plan técnico de Nouri
 
+## Extensión final
+
+Migrar a v8 antes de habilitar Plus. Conservar pedidos y usuarios, generar períodos y avisos en SQLite y añadir 140 recetas en la misma transacción. Resolver cambios temporales al consultar el servidor. Priorizar notificaciones internas. Revisar en local, solicitar revisión humana y seguir [DEPLOY.md](DEPLOY.md) solo tras integrar.
+
+
 ## Dependencias de la fase 4
 
 1. 4.1 Copiar v4 y validar el cambio de propietario por tabla. Detener la migración ante diferencias.

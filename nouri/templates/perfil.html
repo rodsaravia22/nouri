@@ -3,7 +3,7 @@
 {% block contenido %}
 <div class="row titulo"><h1>Mi perfil</h1>
 <form method="post" action="/salir">{{ token() }}<button class="link">Cerrar sesión</button></form></div>
-<div class="opciones">
+<div class="opciones"><a href="/plus">Nouri Plus</a>
 <a href="/pedidos">{{ icon('box') }} Mis pedidos</a>
 <a href="#direcciones">{{ icon('home') }} Direcciones</a>
 {% if g.usuario.rol=='admin' %}<a href="/admin">{{ icon('pantry') }} Administración</a>{% endif %}

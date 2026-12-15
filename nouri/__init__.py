@@ -6,7 +6,7 @@ from pathlib import Path
 
 from flask import Flask, abort, request, session
 
-from . import pwa, admin, perfil, auth, migraciones, pedidos, mercado, db, inicio, despensa, recetas, plan, lista
+from . import plus, pwa, admin, perfil, auth, migraciones, pedidos, mercado, db, inicio, despensa, recetas, plan, lista
 
 
 def create_app(config=None):
@@ -60,6 +60,8 @@ def create_app(config=None):
 
     app.register_blueprint(pwa.bp)
     auth.instalar(app)
+    app.register_blueprint(plus.bp)
+    app.before_request(plus.revisar)
     app.register_blueprint(admin.bp)
     app.register_blueprint(perfil.bp)
     app.register_blueprint(inicio.bp)

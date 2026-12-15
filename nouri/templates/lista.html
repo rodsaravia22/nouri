@@ -7,7 +7,7 @@
 <p>Plan del {{ plan.inicio }} · {{ total }} comidas. Ya descontamos lo que tienes en casa.</p>
 {% if filas %}
 <form method="post" action="/carrito"><input type="hidden" name="csrf" value="{{ session.csrf }}">
-<p>Elige tus presentaciones. Solo añadiremos lo que aún falta en el carrito.</p>
+<p>{% if g.plus %}Plus · Primero la opción de menor coste total por ingrediente. {% endif %}Elige tus presentaciones. Solo añadiremos lo que aún falta en el carrito.</p>
 {% for categoria,grupo in filas|groupby('categoria') %}
 <h2>{{ categoria }}</h2>
 <div class="mosaico">{% for p in grupo %}

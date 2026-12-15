@@ -80,3 +80,12 @@ h1,.par,.row {overflow-wrap:anywhere}
 }
 .tienda .vitrina>.vacio {grid-column:1/-1}
 .cuenta .btn[aria-busy=true],#cambio[aria-busy=true] .btn {cursor:progress}
+.cocina .portada img.servido {position:absolute;inset:0;width:100%;height:100%;max-height:none;margin:0;object-fit:cover;border-radius:0;mix-blend-mode:normal}
+.emergente:not([hidden]) {display:block;position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(94px + env(safe-area-inset-bottom));background:var(--bosque);color:white;padding:14px 20px;border-radius:18px;width:min(90%,410px);box-shadow:var(--sombra)}
+header .round {flex:none}
+.arranque::before,.arranque::after {content:"";position:fixed;inset:0;z-index:50;background:#234d38 url(nouri.svg) center / 150px no-repeat;pointer-events:none;animation:salida .25s 3s forwards}
+.arranque::after {inset:calc(50% + 82px) auto auto calc(50% - 40px);width:80px;height:3px;background:#dce9d9;animation:pulso .8s infinite alternate,salida .25s 3s forwards}
+.arranque.listo::before,.arranque.listo::after {animation:salida .22s forwards}
+@keyframes pulso {from{transform:scaleX(.25)}}
+@keyframes salida {to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.arranque::before,.arranque::after{display:none}}

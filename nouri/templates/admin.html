@@ -24,7 +24,7 @@
 <summary>
 {% if seccion=='productos' %}{{ f.nombre }} {{ f.marca }} · {{ medir(f.contenido,f.unidad_base) }} · {{ f.precio_centavos|bs }} {{ '· Inactivo' if not f.disponible }}
 {% elif seccion=='usuarios' %}{{ f.nombre }} · {{ f.rol }} · {{ 'Activo' if f.activo else 'Suspendido' }}
-{% else %}#{{ f.id }} · {{ f.nombre }} · {{ etapas[4 if f.estado=='recibido' else f.etapa] }} · {{ f.total_centavos|bs }}{% endif %}
+{% else %}#{{ f.id }} · {{ f.nombre }} · {{ "Cancelado" if f.cancelado else etapas[4 if f.estado=='recibido' else f.etapa] }} · {{ f.total_centavos|bs }}{% endif %}
 </summary>
 {% if seccion=='usuarios' %}
 <p>{{ f.correo }} · Alta {{ f.creado }} UTC</p>

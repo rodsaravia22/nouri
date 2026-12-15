@@ -91,6 +91,15 @@ def avanzar(pid):
         db.execute("BEGIN IMMEDIATE")
         delivery.actualizar(db)
         p = consultar(pid)
+        if p["cancelado"] is not None:
+            abort(409,"El pedido ya está cancelado.")
+        if request.form.get("accion") == "cancelar":
+            if p["etapa"] >= 2 or p["estado"] == "recibido":
+                abort(409,"Este pedido ya no se puede cancelar.")
+            db.execute("UPDATE pedidos SET cancelado=? WHERE id=? AND usuario_id=titular()",
+                       (delivery.reloj(),pid))
+            flash("Pedido cancelado")
+            return redirect(f"/pedidos/{pid}",303)
         etapa = request.form.get("etapa", type=int)
         if p["estado"] == "recibido" and etapa in (2,3):
             flash("El pedido ya fue recibido")
@@ -113,6 +122,8 @@ def avanzar(pid):
             db.execute("""UPDATE pedidos SET estado='recibido', recibido_en=?, etapa=3
                           WHERE usuario_id=titular() AND id=?""", (ahora(), pid))
             db.execute("INSERT INTO historial_pedido VALUES(?,4,?)", (pid,delivery.reloj()))
+            from .plus import inventario
+            inventario()
             flash("Pedido recibido. Tu despensa está actualizada")
         else:
             db.execute("UPDATE pedidos SET etapa=etapa+1 WHERE usuario_id=titular() AND id=?", (pid,))

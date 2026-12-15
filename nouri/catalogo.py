@@ -9,6 +9,10 @@ FOTOS_SKU = {p.stem: "catalogo/" + p.name
              for p in (Path(__file__).parent / "static" / "catalogo").glob("NOU-*.webp")}
 
 
+FOTOS_ID = {int(p.stem[8:]): "fotos/"+p.name
+            for p in (Path(__file__).parent/"static"/"fotos").glob("producto*.webp")}
+
+
 def producto(identificador):
     return conexion().execute("SELECT * FROM productos WHERE id=?", (identificador,)).fetchone()
 
@@ -32,26 +36,26 @@ def para_recetas():
     """))
 
 
-def guardar(db, ficha_id, formato, contenido, cantidad, resto, lote=None):
+def guardar(db, ficha_id, formato, contenido, cantidad, resto, lote=None, caducidad=None):
     """Dentro de una transacción. Cada envase abierto conserva su propio remanente."""
     if cantidad * contenido + resto > MAXIMO:
         raise ValueError("El total supera nueve cifras.")
     if lote is not None:
-        cambio = db.execute("""UPDATE lotes SET formato=?,contenido=?,cantidad=?,resto=?
+        cambio = db.execute("""UPDATE lotes SET caducidad=?,formato=?,contenido=?,cantidad=?,resto=?
                             WHERE usuario_id=titular() AND id=? AND ficha_id=?""",
-                            (formato, contenido, cantidad, resto, lote, ficha_id))
+                            (caducidad, formato, contenido, cantidad, resto, lote, ficha_id))
         if not cambio.rowcount:
             raise ValueError("Ese registro ya no existe.")
     else:
         igual = db.execute("""SELECT id,cantidad FROM lotes
-            WHERE usuario_id=titular() AND ficha_id=? AND formato=? AND contenido=? AND resto=0 LIMIT 1""",
-                           (ficha_id, formato, contenido)).fetchone()
+            WHERE usuario_id=titular() AND ficha_id=? AND formato=? AND contenido=? AND resto=0 AND caducidad IS ? LIMIT 1""",
+                           (ficha_id, formato, contenido, caducidad)).fetchone()
         if igual and (igual["cantidad"] + cantidad) * contenido + resto <= MAXIMO:
             db.execute("UPDATE lotes SET cantidad=cantidad+?,resto=? WHERE usuario_id=titular() AND id=?",
                        (cantidad, resto, igual["id"]))
         else:
-            db.execute("""INSERT INTO lotes(usuario_id,ficha_id,formato,contenido,cantidad,resto)
-                          VALUES(titular(),?,?,?,?,?)""", (ficha_id, formato, contenido, cantidad, resto))
+            db.execute("""INSERT INTO lotes(usuario_id,ficha_id,formato,contenido,cantidad,resto,caducidad)
+                          VALUES(titular(),?,?,?,?,?,?)""", (ficha_id, formato, contenido, cantidad, resto, caducidad))
     total = db.execute("""SELECT cantidad FROM despensa WHERE usuario_id=titular() AND producto_id=(
         SELECT producto_id FROM fichas WHERE id=?)""", (ficha_id,)).fetchone()[0]
     if total > MAXIMO:
@@ -90,7 +94,7 @@ def buscar(filtros, inventario=False, limite=12, tienda=False, gestion=False):
     condiciones = ["l.usuario_id=titular()" if inventario else ("1" if gestion else "c.disponible=1")]
     parametros = []
     if inventario:
-        campos += ",l.id lote,l.formato envase,l.contenido neto,l.cantidad,l.resto,l.total"
+        campos += ",l.id lote,l.formato envase,l.contenido neto,l.cantidad,l.resto,l.total,l.caducidad"
         origen += " JOIN lotes l ON l.ficha_id=c.id"
     palabras = re.findall(r"\w+", clave(filtros.get("q", "")[:120]))
     if palabras:
@@ -127,7 +131,11 @@ def buscar(filtros, inventario=False, limite=12, tienda=False, gestion=False):
 def presentar(fila):
     p = dict(fila)
     p["opciones"] = opciones(p["unidad_base"], p["subcategoria"])
-    p["imagen"] = p["foto_local"] or FOTOS_SKU.get(p["sku"])
+    foto = p["foto_local"]
+    # Las dos fichas de marca heredaban la foto de su ingrediente genérico.
+    if (p["sku"], foto) in {("NOU-PIL-1L", "e0.webp"), ("NOU-COLA-2L", "e5.webp")}:
+        foto = FOTOS_ID.get(p["id"], foto)
+    p["imagen"] = foto or FOTOS_ID.get(p["id"]) or FOTOS_SKU.get(p["sku"])
     if p["foto"] >= 0 and (not p["imagen"] and p["id"] == p["producto_id"]
                           or p.get("envase") == BASE[p["unidad_base"]]):
         p["imagen"] = f"p{p['foto']}.webp"
