@@ -2,6 +2,10 @@
 
 Solo después de revisar e integrar el PR en develop. En la pestaña Web confirma que el servidor carga wsgi:application del proyecto y que el virtualenv es el indicado. Antes de migrar, pausa las escrituras y verifica que ningún proceso siga atendiendo peticiones. No ejecutes flask run, no subas instance ni cambies el archivo privado. En una consola Bash ejecuta los bloques en orden en la misma sesión.
 
+## Espacio de la versión 9
+
+El [plan gratuito](https://help.pythonanywhere.com/pages/FreeAccountsFeatures/) dispone de 512 MiB. Los estáticos locales suman 21 582 423 bytes (20,58 MiB), incluidos 11 500 174 bytes de [imágenes asignadas](docs/fotos.csv). El incremento frente a v8 es de 8 731 359 bytes. Esta cifra excluye historial Git, entorno virtual, base, respaldos y otros archivos de la cuenta. No copiar láminas originales, dependencias de Sharp ni el entorno local. Comprobar la cuota antes de descargar cambios y de nuevo antes de migrar.
+
 ## 1. Identificar la base y comprobar cuota
 
 ```bash
@@ -20,10 +24,12 @@ git fetch origin develop
 git diff --stat HEAD origin/develop
 du -sh /home/rodsaravia/nouri /home/rodsaravia/nouri-private
 du -h "$NOURI_DATABASE"
+du -sh /home/rodsaravia
+git ls-tree -r -l origin/develop nouri/static | awk '{n+=$4} END {print n, "bytes estáticos en destino"}'
 python -c 'import sqlite3,sys; print(sys.version, sqlite3.sqlite_version); assert sqlite3.sqlite_version_info >= (3,37,0)'
 ```
 
-Comprueba la cuota real en Files antes de continuar. Reserva espacio para el cambio, dos copias completas, el diario SQLite y las pruebas. Si la configuración no apunta a la base existente o la cuota no alcanza, detente. Ninguna cifra local certifica el espacio remoto.
+Comprueba la cuota real en Files antes de continuar. Reserva espacio para el cambio, una copia manual y una por migración pendiente (v8 y v9), el diario SQLite y las pruebas. Si la configuración no apunta a la base existente o la cuota no alcanza, detente. Ninguna cifra local certifica el espacio remoto.
 
 ## 2. Copia consistente privada, antes de importar Flask
 
@@ -37,11 +43,12 @@ assert ruta.is_absolute() and ruta.is_file()
 copia=pathlib.Path(os.environ["COPIA"])
 copia.touch(mode=0o600,exist_ok=False)
 with sqlite3.connect(ruta.as_uri()+"?mode=ro",uri=True) as src, sqlite3.connect(copia) as dst:
-    assert src.execute("pragma user_version").fetchone()==(7,)
+    version=src.execute("pragma user_version").fetchone()[0]
+    assert version in (7,8,9)
     src.backup(dst)
     assert dst.execute("pragma integrity_check").fetchone()==("ok",)
     assert not dst.execute("pragma foreign_key_check").fetchall()
-    assert dst.execute("select count(*) from recetas").fetchone()==(60,)
+    assert dst.execute("select count(*) from recetas").fetchone()==((60 if version==7 else 200),)
 PY
 ```
 
@@ -50,14 +57,14 @@ PY
 ```bash
 git switch develop
 git pull --ff-only origin develop
-test -f nouri/v8.sql
+test -f nouri/v9.sql
 python - <<'PY'
 from wsgi import application
 from nouri.db import conexion
 import os
 with application.app_context():
     db=conexion()
-    assert db.execute("pragma user_version").fetchone()[0]==8
+    assert db.execute("pragma user_version").fetchone()[0]==9
     assert db.execute("pragma integrity_check").fetchone()[0]=="ok"
     assert not db.execute("pragma foreign_key_check").fetchall()
     db.execute("ATTACH DATABASE ? AS previa",(os.environ["COPIA"],))
@@ -69,4 +76,4 @@ with application.app_context():
 PY
 ```
 
-En Web pulsa Reload. Verifica HTTPS, inicio de sesión anterior, inventario, pedidos, /plus y /avisos. Reanuda escrituras tras validar. Si falla, mantén el servicio detenido y conserva todos los archivos. Revisa user_version antes de reintentar. Si ya es 8, repite solo la validación del paso 3. Ante discrepancias restaura en otra ruta privada desde la copia verificada con la revisión anotada y reconcilia cualquier escritura posterior antes de volver a servir. No sobrescribas la base ni rebajes user_version.
+En Web pulsa Reload. Verifica HTTPS, inicio de sesión anterior, inventario, pedidos, /plus y /avisos. Abre un alimento en la despensa, comprueba que su caducidad puede quedar vacía y verifica un vencimiento próximo con una cuenta de prueba. La versión 9 conserva los lotes antiguos con fecha nula. Reanuda escrituras tras validar. Si falla, mantén el servicio detenido y conserva todos los archivos. Revisa user_version antes de reintentar. Si ya es 9, repite solo la validación del paso 3. Ante discrepancias restaura en otra ruta privada desde la copia verificada con la revisión anotada y reconcilia cualquier escritura posterior antes de volver a servir. No sobrescribas la base ni rebajes user_version.

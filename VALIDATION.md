@@ -1,6 +1,16 @@
 # Validación de Nouri
 
-## Actualización v8 · 14 de diciembre de 2026
+## Actualización v9 · 14 de diciembre de 2026
+
+**103 pruebas aprobadas, 0 fallidas en 259,98 segundos.** Suite completa en Windows con SQLite 3.37.2 cargado antes de importar sqlite3 y ejecutar `pytest -q --tb=short`. Se reforzó la auditoría de v8 y se añadieron dos casos para fechas por lote y energía.
+
+- [Registro de imágenes](docs/fotos.csv) generado con `python -m tools.auditar --registro`. Las 686 fichas y las 200 recetas tienen rutas WebP locales, 886 hashes SHA-256 distintos y 886 decodificaciones completas con Sharp. Se añadieron 150 imágenes de recetas, 515 de productos pendientes y tres representaciones específicas para locoto, leche PIL y Coca-Cola. Los originales siguen disponibles. [Fuentes y alcance visual](docs/FOTOS.md).
+- Recursos asignados de 11 500 174 bytes sobre 21 582 423 bytes estáticos. La [guía de despliegue](DEPLOY.md) incluye la comprobación de cuota. Sin conexión a producción ni comprobación de espacio remoto.
+- Las 200 recetas devuelven una estimación positiva por persona. Para las 12 pendientes se completaron diez factores de ingredientes, con aproximaciones por familia como papa imilla y hierbas frescas. Los cálculos no contemplan mermas ni absorción de aceite y carecen de validación nutricional independiente.
+- La fecha opcional se guarda por lote. Se probaron fechas inválidas, separación y agrupación, aislamiento por titular y avisos sin duplicados desde tres días antes y tras el vencimiento, según la fecha de Bolivia. Se calculan al acceder a la aplicación, sin notificaciones en segundo plano.
+- Ensayo adicional en una copia temporal v8 de ocho lotes. Se denegó la creación del índice lotes_caducidad mediante set_authorizer. Se confirmó la reversión de la columna y de la versión, se reintentó dos veces y se compararon los ocho registros originales con la fecha nueva en NULL. Sin cambios en la base privada.
+
+## Histórico · Actualización v8 · 14 de diciembre de 2026
 
 101 pruebas aprobadas, 0 fallidas en 86,31 segundos en Windows. Se cargó SQLite 3.37.2 en el proceso antes de importar sqlite3 y ejecutar pytest -q --tb=short. Se conservaron los 96 casos anteriores con expectativas actualizadas de versión, tarifa y recuento. Cinco casos nuevos verifican períodos y precios, cancelación y aislamiento de avisos, mes automático y saldos, auditoría de archivos y reversión y reintento de v8. Se corrigió un fallo al seleccionar un día ya ocupado y se dejó el avance previo a la recepción en la misma transacción.
 

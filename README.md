@@ -1,10 +1,10 @@
 # Nouri
 
-## Actualización v8 · Nouri Plus
+## Actualización v9 · Nouri Plus y caducidad
 
 Consulta [actualización segura en PythonAnywhere](DEPLOY.md) antes de iniciar sobre una instalación previa. Esta versión conserva las 686 fichas iniciales y amplía el recetario a 200. Prevalece sobre las cifras históricas de las fases anteriores.
 
-Desde Inicio o Mi perfil abre Nouri Plus para activar la prueba única de siete días o simular una suscripción de USD 4 por mes. Envío Normal Bs 15 y Plus Bs 5. Sin tarjetas ni pagos reales. En Mis pedidos abre el seguimiento para cancelar antes de la salida. La campana reúne los avisos internos.
+Desde Inicio o Mi perfil abre Nouri Plus para activar la prueba única de siete días o simular una suscripción de USD 4 por mes. Envío Normal Bs 15 y Plus Bs 5. Sin tarjetas ni pagos reales. En Mis pedidos abre el seguimiento para cancelar antes de la salida. La campana reúne los avisos internos. En la despensa puedes indicar la caducidad por lote. Al abrir la aplicación se avisa desde tres días antes y al vencer. Las fechas distintas se conservan por separado.
 
 [Resultados y cobertura](VALIDATION.md) · [Configuración PWA](PWA.md)
 
@@ -15,7 +15,7 @@ Proyecto final universitario de Programación I para Bolivia. Nouri propone cone
 
 ## Beta local · Fase 4
 
-Registro e inicio de sesión, perfil y direcciones, despensa privada, recetas, planes, lista, carrito, pedidos simulados y administración por rol. Se mantienen 686 fichas y 60 recetas. Hay 36 fichas restringidas para adultos. Las cuentas nuevas empiezan con la despensa vacía.
+Registro e inicio de sesión, perfil y direcciones, despensa privada, recetas, planes, lista, carrito, pedidos simulados y administración por rol. Hay 686 fichas y 200 recetas con estimaciones energéticas orientativas. Hay 36 fichas restringidas para adultos. Las cuentas nuevas empiezan con la despensa vacía.
 
 Antes de iniciar por primera vez en otro equipo con datos, consulta [migración y alta de administrador](MIGRATIONS.md). La beta opera en instance/beta.sqlite3 y deja intacta la base v4. [Instalación PWA y configuración WSGI para HTTPS](PWA.md) · [Seguridad](SECURITY.md)
 
@@ -69,7 +69,7 @@ Las instrucciones anteriores prevalecen para la beta. Los datos y pasos que sigu
 
 Catálogo educativo independiente de Hipermaxi. La revisión de sus [condiciones](https://informacion.hipermaxi.com/terminos-y-condiciones-generales/) y de la tienda pública de La Paz no identificó una exportación o API pública con permiso de reutilización masiva. No se copiaron sus fichas ni imágenes. El listado propio en `nouri/alimentos.txt` aporta 683 alimentos genéricos, con otra presentación de leche y dos ejemplos comerciales. Las referencias para el nombre y tamaño son [PIL](https://farmacorp.com/collections/leches/products/7771259753599) y [Coca-Cola Bolivia](https://www.coca-cola.com/bo/es/brands/coca-cola). Los SKU NOU son internos. Todos los precios iniciales son ilustrativos, incluso cuando aparece una marca. Las categorías de origen nacional o importado son ejemplos, sin certificación de origen ni disponibilidad por tienda.
 
-La carga inicial tiene 686 fichas, 11 categorías y 113 combinaciones categoría/subcategoría. Vegetales congelados se repite en dos categorías. Hay 146 fichas con imagen representativa y 540 con iconos. La búsqueda de la página consulta únicamente las existencias. Agregar abre el catálogo, con selección de marca por filtro o ficha.
+La carga inicial tiene 686 fichas, 11 categorías y 113 combinaciones categoría/subcategoría. Vegetales congelados se repite en dos categorías. Cada ficha y receta inicial dispone de su propia [imagen WebP ilustrativa](docs/FOTOS.md). La búsqueda de la página consulta únicamente las existencias. Agregar abre el catálogo, con selección de marca por filtro o ficha.
 
 Usar SQLite con FTS5 y tablas STRICT. Antes de cambiar de versión detener el servidor y respaldar la base. La versión 2 conserva la tabla antigua como `respaldo_v1` y verifica la igualdad de saldos antes de confirmar. No usar la aplicación antigua para escribir en la base nueva.
 
