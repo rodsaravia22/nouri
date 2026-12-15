@@ -1,5 +1,5 @@
 if ('serviceWorker' in navigator && window.isSecureContext) {
-  navigator.serviceWorker.register('/sw.js').catch(() => {
+  navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(() => {
     console.warn('Nouri necesita conexión para activar el modo sin red.');
   });
 }

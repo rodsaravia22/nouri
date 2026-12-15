@@ -19,12 +19,16 @@ def faltantes():
     por_id = {p["producto_id"]: p for p in filas}
     for p in filas:
         p["opciones"] = []
-    for f in db.execute("""SELECT id,producto_id,nombre,marca,formato,contenido FROM comerciales
+    for f in db.execute("""SELECT id,producto_id,nombre,marca,formato,contenido,precio_centavos FROM comerciales
             WHERE disponible AND apto AND NOT alcohol ORDER BY contenido,id"""):
         p = por_id.get(f["producto_id"])
         if p:
             envases = (p["falta"] + f["contenido"] - 1) // f["contenido"]
             p["opciones"].append(dict(f, envases=envases))
+    from .plus import vigente
+    if vigente():
+        for p in filas:
+            p["opciones"].sort(key=lambda f: f["precio_centavos"]*f["envases"])
     return filas
 
 

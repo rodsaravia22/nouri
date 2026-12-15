@@ -12,7 +12,7 @@
   <form method="post" class="cuenta">
     <div class="logo">nouri<span>.</span></div>
     <h2>{{ 'Crea tu cuenta' if registro else 'Te damos la bienvenida' }}</h2>
-    <p>{{ 'Organiza tu cocina en un solo lugar.' if registro else 'Inicia sesión para entrar a tu cocina.' }}</p>
+    <p>{{ 'Activa tus 7 días gratis de Nouri Plus desde tu perfil.' if registro else 'Inicia sesión para entrar a tu cocina.' }}</p>
     {% for mensaje in get_flashed_messages() %}<p role="alert">{{ mensaje }}</p>{% endfor %}
     <input type="hidden" name="csrf" value="{{ session.csrf }}">
     {% if registro %}<label>Nombre<input name="nombre" autocomplete="name" maxlength="60" required value="{{ request.form.nombre }}"></label>{% endif %}

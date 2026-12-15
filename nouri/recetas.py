@@ -59,6 +59,9 @@ def comparar(filas, saldos, tandas=1):
     return resultado
 
 
+FOTOS = {int(p.stem[5:]):p.name for p in (Path(__file__).parent/"static"/"fotos").glob("plato*.webp")}
+
+
 def recomendaciones(rid=None, tandas=1):
     db = conexion()
     saldos = catalogo.para_recetas()
@@ -86,7 +89,7 @@ def recomendaciones(rid=None, tandas=1):
             pasos = [re.sub(r"(\d+) ml", lambda m: f"{int(m[1]) * tandas} ml", paso) for paso in pasos]
         principales = sorted(items, key=lambda p: p["nombre"] in ("Aceite", "Ajo", "Cebolla morada"))
         imagenes = [fotos[p["producto_id"]] for p in principales if p["producto_id"] in fotos][:3]
-        platos.append(dict(r, imagenes=imagenes, items_receta=items, faltan=faltan, porcentaje=porcentaje,
+        platos.append(dict(r, plato=FOTOS.get(r["id"]), imagenes=imagenes, items_receta=items, faltan=faltan, porcentaje=porcentaje,
                            porcentaje_texto=f"{porcentaje:.1f}".replace(".", ","),
                            pasos=list(filter(None, pasos)), personas=r["porciones"] * tandas))
     return sorted(platos, key=lambda r: (-r["porcentaje"], clave(r["nombre"])))
@@ -112,5 +115,6 @@ def detalle(rid):
     platos = recomendaciones(entero(rid, 1, 999999999), tandas)
     if not platos:
         abort(404)
-    return render_template("detalle.html", activo="recetas", titulo=platos[0]["nombre"],
+    from .energia import por_persona
+    return render_template("detalle.html", energia=por_persona(platos[0]), activo="recetas", titulo=platos[0]["nombre"],
                            r=platos[0], tandas=tandas)

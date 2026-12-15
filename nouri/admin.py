@@ -19,11 +19,11 @@ def registrar(accion, destino):
 def estadisticas(db):
     ventas = db.execute("""SELECT count(*) pedidos,coalesce(sum(total_centavos),0) importe,
         coalesce(round(avg(total_centavos)),0) promedio,sum(etapa<3) abiertos,
-        sum(etapa=3) entregados,sum(estado='recibido') recibidos FROM pedidos""").fetchone()
+        sum(etapa=3) entregados,sum(estado='recibido') recibidos FROM pedidos WHERE cancelado IS NULL""").fetchone()
     usuarios = db.execute("""SELECT count(*) total, sum(activo) activos FROM usuarios
                            WHERE correo IS NOT NULL""").fetchone()
     productos = db.execute("SELECT count(*) total,sum(disponible AND NOT alcohol) activos FROM comerciales").fetchone()
-    top = db.execute("""SELECT nombre,sum(cantidad) n FROM lineas_pedido
+    top = db.execute("""SELECT nombre,sum(cantidad) n FROM lineas_pedido WHERE pedido_id IN (SELECT id FROM pedidos WHERE cancelado IS NULL)
                       GROUP BY nombre ORDER BY n DESC,nombre LIMIT 5""").fetchall()
     cambios = db.execute("""SELECT a.*,u.nombre FROM auditoria a JOIN usuarios u ON u.id=a.autor
                           ORDER BY a.id DESC LIMIT 8""").fetchall()

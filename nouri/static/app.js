@@ -1,7 +1,16 @@
 const aviso = document.querySelector('.aviso');
 if (aviso) setTimeout(() => aviso.remove(), 3500);
 const dialogo = document.querySelector('dialog');
-if (dialogo) iniciarDespensa();
+if (document.querySelector('#inventario')) iniciarDespensa();
+document.querySelector('#cancelar')?.addEventListener('click',()=>document.querySelector('#confirmacion').showModal());
+const nota = document.querySelector('[data-aviso]');
+try {
+if (nota && sessionStorage.getItem('aviso') !== nota.dataset.aviso) {
+  sessionStorage.setItem('aviso',nota.dataset.aviso);
+  nota.hidden = false;
+  setTimeout(()=>nota.remove(),4000);
+}
+} catch { /* El centro sigue accesible sin almacenamiento. */ }
 
 function iniciarDespensa() {
   const inventario = document.querySelector('#inventario');

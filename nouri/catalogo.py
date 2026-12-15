@@ -9,6 +9,10 @@ FOTOS_SKU = {p.stem: "catalogo/" + p.name
              for p in (Path(__file__).parent / "static" / "catalogo").glob("NOU-*.webp")}
 
 
+FOTOS_ID = {int(p.stem[8:]): "fotos/"+p.name
+            for p in (Path(__file__).parent/"static"/"fotos").glob("producto*.webp")}
+
+
 def producto(identificador):
     return conexion().execute("SELECT * FROM productos WHERE id=?", (identificador,)).fetchone()
 
@@ -127,7 +131,7 @@ def buscar(filtros, inventario=False, limite=12, tienda=False, gestion=False):
 def presentar(fila):
     p = dict(fila)
     p["opciones"] = opciones(p["unidad_base"], p["subcategoria"])
-    p["imagen"] = p["foto_local"] or FOTOS_SKU.get(p["sku"])
+    p["imagen"] = p["foto_local"] or FOTOS_SKU.get(p["sku"]) or FOTOS_ID.get(p["id"])
     if p["foto"] >= 0 and (not p["imagen"] and p["id"] == p["producto_id"]
                           or p.get("envase") == BASE[p["unidad_base"]]):
         p["imagen"] = f"p{p['foto']}.webp"

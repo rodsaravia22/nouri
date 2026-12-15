@@ -25,7 +25,7 @@ def actualizar(db, admin=False):
     """Materializar únicamente los hitos vencidos, conservando la hora programada."""
     alcance = "" if admin else " AND usuario_id=titular()"
     pendientes = db.execute("""SELECT id,etapa,inicio_utc,duracion FROM pedidos
-        WHERE etapa<3 AND inicio_utc IS NOT NULL""" + alcance).fetchall()
+        WHERE cancelado IS NULL AND etapa<3 AND inicio_utc IS NOT NULL""" + alcance).fetchall()
     ahora = reloj()
     for p in pendientes:
         tiempos = (0,10,35,60) if p["duracion"] == 60 else (0,300,1200,2100)

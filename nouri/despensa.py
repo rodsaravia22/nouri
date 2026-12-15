@@ -76,6 +76,10 @@ def modificar(accion):
                     raise ValueError("Agrega una cantidad mayor que cero.")
                 catalogo.guardar(db, codigo, *medidas, lote=lote)
                 mensaje = "Cantidad agregada" if accion == "agregar" else "Cantidad actualizada"
+            from . import plus
+            plus.inventario(item["producto_id"])
+            if plus.vigente() and not catalogo.saldos().get(item["producto_id"]):
+                plus.avisar(f"agotado-{codigo}-{lote}",item["nombre"]+" · Agotado")
     except ValueError as error:
         if request.headers.get("Accept") == "application/json":
             return {"error": str(error)}, 400

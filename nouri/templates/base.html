@@ -34,9 +34,11 @@
   <header>
     <a class="logo" href="/">nouri<span>.</span></a>
     <div class="fecha">{{ icon('calendar') }}{{ fecha }}</div>
+    <a class="round" href="/avisos" aria-label="Notificaciones, {{ pendientes }} sin leer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 10a7 7 0 0 1 14 0q0 5 2 7H3q2-2 2-7M9 20q3 3 6 0"/></svg>{% if pendientes %}<b>{{ pendientes }}</b>{% endif %}</a>
     <a class="round" href="/carrito" aria-label="Carrito, {{ carrito }} productos">{{ icon('cart') }}{% if carrito %}<b>{{ carrito }}</b>{% endif %}</a>
     <a class="avatar" href="/perfil" aria-label="Mi perfil">{{ g.usuario.nombre[0]|upper }}</a>
   </header>
+  {% if ultimo and request.path!='/avisos' %}<a hidden class="emergente" href="/avisos" data-aviso="{{ ultimo.id }}" role="status">{{ ultimo.mensaje }}</a>{% endif %}
   {% for mensaje in get_flashed_messages() %}
     <div class="aviso" role="status">{{ icon('check') }}{{ mensaje }}</div>
   {% endfor %}

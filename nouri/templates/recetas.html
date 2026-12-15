@@ -1,9 +1,10 @@
 {% extends 'base.html' %}
 {% macro portada(r) %}
 <div class="portada" aria-hidden="true">
-{% if r.foto is not none %}<div class="plato" style="--pos:{{ r.foto }}"></div>
+{% if r.plato %}<img loading="lazy" class="servido" width="250" height="250" alt="" src="/static/fotos/{{ r.plato }}">
+{% elif r.foto is not none %}<div class="plato" style="--pos:{{ r.foto }}"></div>
 {% elif r.imagenes %}{% for imagen in r.imagenes %}<img loading="lazy" src="/static/{{ imagen }}" alt="">{% endfor %}
-{% else %}<span>{{ r.icono }}</span>{% endif %}
+{% else %}<strong>{{ r.categoria }}</strong>{% endif %}
 <b>{{ r.porcentaje_texto }} % disponible</b>
 </div>
 {% endmacro %}

@@ -19,6 +19,7 @@
 <div class="linea"><h2>{{ 'Plan semanal' if dias==7 else 'Plan mensual' }} <small>{{ comidas|length }} de {{ dias }}</small></h2>
 {% if plan and plan.activo %}<strong>Plan activo</strong>{% else %}<form method="post">{{ campos() }}<button class="link" name="accion" value="activar">Activar este plan</button></form>{% endif %}</div>
 {% if not comidas %}<p>Aún no hay comidas. Elige una fecha y guarda tu primera receta.</p>{% endif %}
+{% if dias==30 and g.plus %}<form method="post">{{ campos() }}<button class="btn" name="accion" value="completar">Plus · Completar días libres según mi despensa</button></form>{% endif %}
 <form id="elegir" class="card herramientas" method="post">
 {{ campos() }}
 <label>Fecha<select name="fecha">{% for dia,texto in fechas.items() %}<option value="{{ dia }}" {% if dia==seleccion %}selected{% endif %}>{{ texto }}{{ ' · ' ~ comidas[dia].nombre if dia in comidas }}</option>{% endfor %}</select></label>
