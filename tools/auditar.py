@@ -21,7 +21,21 @@ def auditar(db):
 
 
 if __name__ == "__main__":
-    import csv,sys
+    import csv,sys,hashlib
+    sys.stdout.reconfigure(encoding="utf-8")
     with TemporaryDirectory() as carpeta:
         with create_app({"DATABASE":Path(carpeta)/"audit.db"}).app_context():
-            csv.writer(sys.stdout).writerows(auditar(conexion()))
+            filas=list(auditar(conexion()))
+            salida=csv.writer(sys.stdout,lineterminator="\n")
+            if "--registro" in sys.argv:
+                salida.writerow(["tipo","id","nombre","ruta","fuente","licencia","bytes","sha256"])
+                for tipo,codigo,nombre,ruta in filas:
+                    if not ruta:
+                        salida.writerow([tipo,codigo,nombre,"","pendiente","","",""])
+                        continue
+                    datos=(Path("nouri/static")/ruta).read_bytes()
+                    origen="OpenAI ImageGen" if ruta.startswith("fotos/") else "IA heredada según README"
+                    salida.writerow([tipo,codigo,nombre,ruta,origen,"Ilustración del proyecto, ver FOTOS.md",
+                                     len(datos),hashlib.sha256(datos).hexdigest()])
+            else:
+                salida.writerows(filas)

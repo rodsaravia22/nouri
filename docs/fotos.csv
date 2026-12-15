@@ -1,0 +1,887 @@
+tipo,id,nombre,ruta,fuente,licencia,bytes,sha256
+producto,1,Tomate,e8.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",12958,dc46a8dd901eee0135dbfd9e68e33de133d08d87e20f15f4dc67a54c6cc8674d
+producto,2,Palta,p1.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",12806,c131d732a86ba5e5fb4c46d95459f6fda419f06396f9be88c71bd11b1396bf45
+producto,3,Plátano,p2.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",6622,4cb87baf7534e06f6c1487ed3ef04750d289639f11179196645e255eefc9fb17
+producto,4,Espinaca,p3.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",14000,bbfc8e399a6ec1468cb853f1dd865a2f5d8e5f61f8cbf89d3e761b25ef81b3ef
+producto,5,Pechuga de pollo,e7.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11338,315f00d38530a71c0ea17606fa8bc6aab31f0823d2b944e60497987bbaefdb69
+producto,6,Carne de res,p5.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",16160,af2d1bb647be13b7f68ede56360143a696e45b3a22b60e4fc8a7459927434626
+producto,7,Leche,e0.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",4822,0d519ebf4532befe54b3a13366a29e9067ea015f40859344f614123988efa6a4
+producto,8,Queso fresco,p7.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",5668,9e5e194cafe5aa4a2602654b2f3f9ef2b6668c3c1a6995c118a5ac24efd67791
+producto,9,Arroz,e2.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",9708,6a47dd70fc8f2e7a334c330a896794907971103b41bb21370daed799996c56e9
+producto,10,Quinua,p9.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",20402,366c7ebab06418571123c2c5810be0222cb6e265638f3b0d044fec660c5dab48
+producto,11,Avena,p10.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",18068,ec730658bcfb960167645bb975555a2288efd8d9c9a7289a8b1dd8bc0690a8cc
+producto,12,Huevos,e3.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11894,4ae8a1625884e451882489d0c0081f61b41ae0380cd3ae16e11272c78b29f7ff
+producto,13,Papa,p12.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",9914,3c9cc0b2d24e479acbc69c76d6f612e9db3fa99893f20235a0db60df0f3fa063
+producto,14,Aceite,e1.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",7680,85d0f560cdd0bf22127001762b97337c671557aa2e46ca2f7588736f8e05bf78
+producto,15,Cebolla morada,p14.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",9628,94688207c704f5fea1f833fa112a19bce8cefc12ae8d78c68992b45c8ede6c2d
+producto,16,Zanahoria,p15.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11030,46531269397ccbb6dffa8e20dd885e38438470583ebdfc355f6abebf5032d764
+producto,17,Mandarina,catalogo/NOU-MANDARINA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",10462,d4a8a237e02b3c656ef1f1674a6c2d592270012bcfcdc96dd43e7d66cc426084
+producto,18,Naranja,catalogo/NOU-NARANJA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",12304,46b53929018f2ee47c74dbca0314f934689d164b5653eeb75a4a261aced530e2
+producto,19,Lima,catalogo/NOU-LIMA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",9178,b340b28aaa52748fd72ad54b5ee439c966feeab2bc7c2a5c32ad7ea0991c3328
+producto,20,Limón,catalogo/NOU-LIMON.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",9554,e18a95745f635063405a59e5146ce2fd5d560127556f403a35f8155efc2834b4
+producto,21,Durazno,catalogo/NOU-DURAZNO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",10092,6d856575e2e871c7cc26ea98b273b90bfcce66f998ec5624a37234c2c039bfad
+producto,22,Papaya,catalogo/NOU-PAPAYA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11956,dd2c57026bb3d9a333f7e5421428ce1f7222afd65f71918e85514868568be6d0
+producto,23,Mango,catalogo/NOU-MANGO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",8532,1252ec5cb8c7ba7dac97db56770c77005066d08a1bfed23ec7fc386755ba77d0
+producto,24,Chirimoya,catalogo/NOU-CHIRIMOYA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",10638,0d7d8d5ad6515d81e029323b73adac998ba4bbbaa6697b72aa9d8739421d2fd8
+producto,25,Granadilla,catalogo/NOU-GRANADILLA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",10904,ccdc5f690ee269c685a4b3577d6a3690bab60cf083f18320be7371b96f409151
+producto,26,Achachairú,catalogo/NOU-ACHACHAIRU.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",8982,0071d1ccb68dfef54a417c6a1a01ae2a224c3244937cf29f4bfad8a9ce1db092
+producto,27,Tumbo,catalogo/NOU-TUMBO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",9132,5a3556d5d9132383e715e6df16594864b1f04de7d4fcb28e9339a6749b351f3c
+producto,28,Maracuyá,catalogo/NOU-MARACUYA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",8980,b79cb5aa7760bbbeca69a30058a9f63a6f7126bcd2b6d4d470e901596af07b02
+producto,29,Piña,catalogo/NOU-PINA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",12430,2a2c823346dd9e68fd0a4424132cae35e09be07f560aa26e8fc6736be06e62f7
+producto,30,Sandía,catalogo/NOU-SANDIA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",12964,3dcbff2ad6b501deb74dcf595ae755123b34db80a6f5c16d2d7c8a58be09cbc2
+producto,31,Melón,catalogo/NOU-MELON.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",13938,eb4684ec13f83d4a12c847bb307bdf69f06ab8d4883aca874b317671c0f56cac
+producto,32,Guayaba,catalogo/NOU-GUAYABA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11466,34271d2c3c71ba1bbaef8596d6af2590a745cf3fdafb774e6192ecb3620677ff
+producto,33,Pacay,catalogo/NOU-PACAY.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",8020,06f2ee0ce6574ba0bed152bba19badb91291589bd174dea58b7569e5b3929239
+producto,34,Coco,catalogo/NOU-COCO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",12946,6cbd9722249a2c4b9e4cc1b35e0d9d1274bd8553f3598b428ddeb14e8bd50df5
+producto,35,Higo,catalogo/NOU-HIGO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11366,ba1a2cabf47973535effec0780c84f2c03936af650d369db96c78f969f5cff43
+producto,36,Carambola,catalogo/NOU-CARAMBOLA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",8308,eea200020509413cf442177ba42f6f55286b1e65e7af8b82a45576e1d647f5da
+producto,37,Kiwi,catalogo/NOU-KIWI.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11958,385a6e459ef5f63188a882958306d0b24238d7a7acf90c8e2e49c728959db5f1
+producto,38,Manzana Fuji,catalogo/NOU-MANZANA-FUJI.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11490,49c9d4888017c3920d7a616cb0556ce1e907340649c1c5438e5f0c60f6e08a86
+producto,39,Pera Williams,catalogo/NOU-PERA-WILLIAMS.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",10866,ec531cf1079c01d6555daff697bb07e1cbc87b003e631ba7054e372edecdc4a5
+producto,40,Manzana Granny Smith,catalogo/NOU-MANZANA-GRANNY-SMITH.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",9752,dde521456b287f454c220f79df7753fb307ae8aa1ad7a247ed0a775201dfa653
+producto,41,Ciruela,catalogo/NOU-CIRUELA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11998,c565a809b80224ec60a306ccbfacccfa369490a473c1418121f3962fc165ae65
+producto,42,Manzana Gala,catalogo/NOU-MANZANA-GALA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11338,13a099e22b03c9a8fa2eb29051e97b378d16d1f536cfbba76b844a48311b6bc4
+producto,43,Nectarina,catalogo/NOU-NECTARINA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11582,21dd33ff36ea28af0cd7440d2f0263b1d9140fe474d1438d3c6ca18681a30d68
+producto,44,Pomelo,catalogo/NOU-POMELO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",14184,b4a4c56ba1ce85abb39f48b35c258aab4c638c2ce0719e2fc2981087c001dad7
+producto,45,Acelga,catalogo/NOU-ACELGA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",16106,33eb79212fddaf4a2dd004b781c5bf64ec38a39c5b5329be68c908845cf14352
+producto,46,Lechuga romana,catalogo/NOU-LECHUGA-ROMANA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",13610,05e44d3452b7a4b41b1e76a1995fc32d2cfeaed6d5caf3711de858b396ef50a1
+producto,47,Lechuga morada,catalogo/NOU-LECHUGA-MORADA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",16444,1478e779f82d482cb09959436a49d52702241a8ddf3b0d1d3a3e02421b49f2f6
+producto,48,Brócoli,catalogo/NOU-BROCOLI.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",15566,1b3e14f9f7864d1aaa4d0355971c9abe9ac314b665640100d5ae151cb1b7acf9
+producto,49,Coliflor,catalogo/NOU-COLIFLOR.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",13614,3ef472339dd722188512c01603f3c97ab6ddba30c3c9467d5c54a60eb17a6178
+producto,50,Repollo,catalogo/NOU-REPOLLO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",10844,5603254900ecaf7298fc78dd583d290d18144582a1ecf43b1d134dd0356b0e00
+producto,51,Rúcula,catalogo/NOU-RUCULA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11862,0045acf07d11ac07b57865b92d51870f9f0ee023ff1cb37128d1943595dbb841
+producto,52,Berro,catalogo/NOU-BERRO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",13360,be37be460d66736726fce34ac34617b79d7d220507384db09bc485806770bb81
+producto,53,Apio,catalogo/NOU-APIO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11486,d72ebc7f8301fee606c7b6c144cf50165f9eaa70d7d50f0ac23f71f2fe53988a
+producto,54,Repollo morado,catalogo/NOU-REPOLLO-MORADO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",15856,af8c3a23df043d8361493dfdb4b388b1ae736bc0cd16819ef46f4ce40d24692c
+producto,55,Kale,catalogo/NOU-KALE.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",18652,7e46e29e9fdde7eed476f233fe063df75476b253344fa4b1c97c96394421b4fd
+producto,56,Zapallo,catalogo/NOU-ZAPALLO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",12486,773f7068cc8dbe68e98343728a3c29c49e26b0562743c67825581af482c7b680
+producto,57,Zapallito,catalogo/NOU-ZAPALLITO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11744,4219fb716beecbad40cd8eba8777e0face6ca5277b0eabae2961008333204d93
+producto,58,Pepino,catalogo/NOU-PEPINO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",9156,9a4d955f05fec459442dc271fc65ed1d3689d46b1046a4e99054b58f0b1d7bb9
+producto,59,Berenjena,catalogo/NOU-BERENJENA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",9690,e400bbb6124a3c4cdee78772fa547e7b2efecd8c7ebd111153725bcde24d4838
+producto,60,Locoto,fotos/producto60.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",35068,a9702d91a011c8768da5e3f64163b432926238483c34f3b272c0ee7a790653c7
+producto,61,Pimentón rojo,catalogo/NOU-PIMENTON-ROJO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",8766,aca423d3e8a5db7adbd2a6d893bcf5f20ee6ffdeb96388821547627e5a1ee84f
+producto,62,Pimentón verde,catalogo/NOU-PIMENTON-VERDE.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",7926,6891f068f250c5041f56761501ea674a04c81146daf2b9aecc985b9787e674cf
+producto,63,Cebolla blanca,catalogo/NOU-CEBOLLA-BLANCA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",5158,e8fa6f614c0fb375cc68d6288c0357712b5747c89cbb2eb19c219a751eaa68a3
+producto,64,Ají amarillo,catalogo/NOU-AJI-AMARILLO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",7140,489d59e5d9b9431f98f5de6a3e824f6de05c184e4dcac8ac8c852e1c4818a1b5
+producto,65,Ají rojo,catalogo/NOU-AJI-ROJO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",7972,47d2c7049da4b69274cfc971d0d4c83fca7faa8f1c779865a57976f2cb8947bc
+producto,66,Rábano,catalogo/NOU-RABANO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11968,8b783518345fd59cc24acfc9439a230aa3f053f9526663de8b41c74d7f0e437e
+producto,67,Remolacha,catalogo/NOU-REMOLACHA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",12772,7c7e2cf8822c9859d84f9a3f7c8820c97d7889d5a5c5d1ff6715e3b0c688a133
+producto,68,Ajo,catalogo/NOU-AJO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",7522,9c440559d03c0189dca0fabb84f3d8792ab543994f9fa00f2dd6561db1b1d7a8
+producto,69,Puerro,catalogo/NOU-PUERRO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",8028,b39aeed726f9494f66b6a8286443c272042d6229367eaf40183cd420e08c2571
+producto,70,Nabo,catalogo/NOU-NABO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",7270,ad55c52b366837dcb343d90612f174197d110eeaa3704c6186f5b32d8a353fd8
+producto,71,Choclo,catalogo/NOU-CHOCLO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",10040,a16b82584855099bf7eefd9c1d7f002ea68ca9e23161ba732defc017200af826
+producto,72,Habas frescas,catalogo/NOU-HABAS-FRESCAS.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",9470,1bad7f6c06b2577026d727c853992b3b12e6e9dc1a733bd839c4e58cd6dbbde1
+producto,73,Arvejas frescas,catalogo/NOU-ARVEJAS-FRESCAS.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",8074,c607850b08beb7b075fb7755de07b46e86a1ad00a6ff22deb2b377a397c2c39f
+producto,74,Vainitas,catalogo/NOU-VAINITAS.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",9522,ccc3542f4880debb81162568be450046d62e6ce2d2624daacd378528424c5a36
+producto,75,Tomate cherry,catalogo/NOU-TOMATE-CHERRY.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",8628,2fe209ce496cbb52af9f747f8bc26fde22af7713cc7fc69b1f243ff45b557699
+producto,76,Champiñón,catalogo/NOU-CHAMPINON.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",7528,9d4431f3a00a7dc3fa34ff96d1123cdbdd2e39b9f5ed36b174f8989427f5fa53
+producto,77,Papa imilla,catalogo/NOU-PAPA-IMILLA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",8884,0eda18f1380db213ba371999aa2d0f75cc3f0662027f8aa63d47fdace78b6d45
+producto,78,Papa holandesa,catalogo/NOU-PAPA-HOLANDESA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",8580,eda3d64c1f475110e9a5b8e5372e596271aa062bf344549bbf2f738f8d57d293
+producto,79,Yuca,catalogo/NOU-YUCA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",12352,473e3afcc83ec8e54d3d1661d2f5111ee1c9968a7fcd088c4b2d7c28d79b1740
+producto,80,Oca,catalogo/NOU-OCA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11844,419511174d9f65444d5bc6058f37860df7c4c41dcbd9de322c0ae0808f977d59
+producto,81,Papalisa,catalogo/NOU-PAPALISA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",12708,556f49e43b082d872e9e2e9d808641898a7cd2239a91e02c3b8762b3fdb6b21f
+producto,82,Camote,catalogo/NOU-CAMOTE.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",10764,9c719fe27a94e98dd1d3608de2ba6bd283e6073bab16f6154769a3757de848bd
+producto,83,Racacha,catalogo/NOU-RACACHA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",8540,e57784c066f76ebaa15d6a29a3eddf586d54430573da033e8b191ff8b9a45c5f
+producto,84,Isaño,catalogo/NOU-ISANO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",12120,ea06f8d1ad01f9bf77f28f2c9a1f1c4a026141c6b83d98d1aa3eee3d61ee0c5e
+producto,85,Papa pinta boca,catalogo/NOU-PAPA-PINTA-BOCA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",10832,670daf1a1dfbd856d44fca4f2fa1150584df5a4f7b01caa0fe7db4eedc604acd
+producto,86,Cilantro,catalogo/NOU-CILANTRO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",14368,40adb9cd1b0bede289534d8b6c63f05ba567af1bd082a1d7497d5503cd473fe0
+producto,87,Perejil,catalogo/NOU-PEREJIL.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",13706,5b51a2b371ebdd0ced031b19e7cc8273c66156684ade2bdd2ec156487e14b1e6
+producto,88,Albahaca,catalogo/NOU-ALBAHACA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",7800,1863a3cd9890e305371db8c565cfa11bcb41d52f26b3ca538d020c2e548b0631
+producto,89,Huacataya,catalogo/NOU-HUACATAYA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",14162,b2273ba1da3b611a20915d71fd31842d0bac5e4f53e8849f8602fc6aa63cbb15
+producto,90,Quirquiña,catalogo/NOU-QUIRQUINA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11202,a07c086ee2a36094968b7d808da8e17a196f1746ff0ce0cd56c5473270346cca
+producto,91,Hierbabuena,catalogo/NOU-HIERBABUENA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",13602,b20f3d70d2e27f0ee59ecc8554f7cd24604de10378e6077b77817a83314c7fd2
+producto,92,Romero,catalogo/NOU-ROMERO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",13114,54d5debc5454239b176a75cdb68b5742d5dff9d3a534697175a8ee9c9226ce5e
+producto,93,Tomillo,catalogo/NOU-TOMILLO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",14008,8593e0158e61c3464d3593dcef401317bee73b888d9763d0d98ea2fdc68976f8
+producto,94,Orégano fresco,catalogo/NOU-OREGANO-FRESCO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11660,bb1cb2db9fd8b6ac12d89ff19da458c8020edf2c7f645357eeb6bb536feda875
+producto,95,Menta,catalogo/NOU-MENTA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11734,921d05091d3755341d988a1fdf7ae94e3ee4be3bf4c95edc4da02765dc109279
+producto,96,Arvejas congeladas,catalogo/NOU-ARVEJAS-CONGELADAS.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",12406,a5c7306bf08c5d958565b52a940d6383ccb3dae95c379845732643c8a94fdf3b
+producto,97,Brócoli congelado,catalogo/NOU-BROCOLI-CONGELADO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",14702,193978dbfced19b17edb830f57a5c36efcf5e6547fbc85196187be79790ddb94
+producto,98,Espinaca congelada,catalogo/NOU-ESPINACA-CONGELADA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",13490,d700c0119be7fff4264114f8a4bceb01d5c610e0737bd97b3cd1c639a164e420
+producto,99,Choclo congelado,catalogo/NOU-CHOCLO-CONGELADO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11580,79c810c90851f7c2c282d792bf09c6400a4e93a06d1c899c167d3ad2155e2b1e
+producto,100,Habas congeladas,catalogo/NOU-HABAS-CONGELADAS.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",10156,c793d96e92f2a8a3d17995dcf1b54de052837f5deefab5ac3eaff835233c65f9
+producto,101,Lomo de res,catalogo/NOU-LOMO-DE-RES.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",13308,2418e0ebdd709218fa4a70b4dd8f54018781b1070ce1aabb85739d9ad85b687d
+producto,102,Carne molida,catalogo/NOU-CARNE-MOLIDA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",15856,6508b6a99b3822376137d60f0775bab98c12e191aa66a03dd0451df9ac96d551
+producto,103,Costilla de res,catalogo/NOU-COSTILLA-DE-RES.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",13354,ded6ac2edfcc3878579e72f5fe2c2edd6c949d1c2b31a20082a0c1c778ef02ad
+producto,104,Vacío,catalogo/NOU-VACIO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",13906,b76dcbb47b9762294b596a0c9deb7397855acf11d9282ee10a789e4338a7c9df
+producto,105,Peceto,catalogo/NOU-PECETO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11954,8ddd6d79f282f5bf9f7af9264b60cae1a1282221a59373fd95766f7990634cec
+producto,106,Osobuco,catalogo/NOU-OSOBUCO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",14344,54aa2bbf9a2d1aacd1ad00ed64ded0d1bcde12241ddd8832b44f0f6548af929d
+producto,107,Falda de res,catalogo/NOU-FALDA-DE-RES.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",13560,9e521c88dbd2332e98a6847e4ae36ca540402b5c1e535a2862cd96429389e694
+producto,108,Hígado de res,catalogo/NOU-HIGADO-DE-RES.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",10168,91b64b0ffa6b03f5d139e2e85cc93def51c6fd1c002e1be1001a578b0d7c64f2
+producto,109,Lengua de res,catalogo/NOU-LENGUA-DE-RES.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",9764,96047b52a55421fa66174ffb2cc485e2cc755119668ea3717dd7836a3fa3472b
+producto,110,Punta de S,catalogo/NOU-PUNTA-DE-S.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",12276,f70ae6817e71324a74048dfb7e34e1620e9bb115bfd2791b58fcfe6a08a101c8
+producto,111,Bife de chorizo,catalogo/NOU-BIFE-DE-CHORIZO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",12188,e0f2129a4b027c478fda02025dbdff6cb7d35ebc6b017735ff20ac8ec4b15697
+producto,112,Lomo de cerdo,catalogo/NOU-LOMO-DE-CERDO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",8684,b829f85d0a6578e656faab6db879ae974666ad85b8f0d52ef68a7f6a5d27ba28
+producto,113,Costilla de cerdo,catalogo/NOU-COSTILLA-DE-CERDO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11962,4e3a92c8d1b05432804be3eaa119598cdcf8fdb0bbf2e614bb3f9f043812b4e0
+producto,114,Chuleta de cerdo,catalogo/NOU-CHULETA-DE-CERDO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",10974,db27f4dac28a7a841eb1e170fa56c62d098b5ff2a5233048a4a508bbd032c208
+producto,115,Pierna de cerdo,catalogo/NOU-PIERNA-DE-CERDO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",12560,f14540c5eae6c46b4a0faa062cf05afd623e5004f896fb0f21f7564664fc276b
+producto,116,Panceta,catalogo/NOU-PANCETA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",10824,7bfd427c94f73a52bd5c65760c8ffa3614cab4ea8dd420c505151066efce62a9
+producto,117,Carne molida de cerdo,catalogo/NOU-CARNE-MOLIDA-DE-CERDO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11508,590f1226b259b3a431ee7c8a6f835a36a91fb9dbe13730ae34c255b14518fda2
+producto,118,Solomillo de cerdo,catalogo/NOU-SOLOMILLO-DE-CERDO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",8018,6637307c8a492d0389ac4b083abb0d04e87041b088b4b572c8309ea2a6ff760f
+producto,119,Pollo entero,catalogo/NOU-POLLO-ENTERO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",9146,34f7b8681bd11d287aab8aaa9374c4c04bc6d2bc363db41e02931747e44d6f0f
+producto,120,Muslo de pollo,catalogo/NOU-MUSLO-DE-POLLO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",7154,1ad49ccf04f673099bf8a027507e6ac09cc811f581f9f7137828befdd1dea9fe
+producto,121,Alas de pollo,catalogo/NOU-ALAS-DE-POLLO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",8138,6d45d18e81f08d772d76c07abc530a7d3b28e0d0379479d6d39afc88f1bd7fb4
+producto,122,Pierna de pollo,catalogo/NOU-PIERNA-DE-POLLO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",7786,ca71042d94256bba29dec02fa463779c74e47ca4b9c3bdf423c3ee128a636123
+producto,123,Hígado de pollo,catalogo/NOU-HIGADO-DE-POLLO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",8442,b46c027142dd30baadea35c6310d216aa9eaeb1513733c8816a9c04f4892d288
+producto,124,Filete de pollo,catalogo/NOU-FILETE-DE-POLLO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",7006,0ec6eef224189f176d1310eda30413d7f505914d09f2d1ff8f459c25b63d03d7
+producto,125,Mollejas de pollo,catalogo/NOU-MOLLEJAS-DE-POLLO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",11064,cf0dc6b53f98857a2cfd0b17b897fb52d8639f9e77298ac6cf4bc62b5e9948c3
+producto,126,Pechuga de pavo,catalogo/NOU-PECHUGA-DE-PAVO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",6462,162895434338ad985953b744850b4fa8ee05a0bb9c302d7aa02e5d5aa8ee8a1f
+producto,127,Pavo entero,catalogo/NOU-PAVO-ENTERO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",9762,cb3b19a39d623c859a805accfe5feeef859f798235aa2c8497044536099de304
+producto,128,Pato,catalogo/NOU-PATO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",8936,15299eb75fe0f738e6d3520c651e0d45073e1c0560c7ef4373b683d24e031c8d
+producto,129,Codorniz,catalogo/NOU-CODORNIZ.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",10074,9bcd3c79ba98316bfd75f104cdb4bed88e2d8b6ac7fcdc6a99d7852fb2dbcb34
+producto,130,Gallina criolla,catalogo/NOU-GALLINA-CRIOLLA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",10028,52e5525141271e8947b936fcee6f3bdeaca1ebc5dcceddb95eb5f746df936fd9
+producto,131,Trucha,catalogo/NOU-TRUCHA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",8252,132e5d074ed486c5750aec495ad6e2f79be5c881b2111cb9255c3f1fce246c4b
+producto,132,Pejerrey,catalogo/NOU-PEJERREY.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",8172,ff18c992991fe6a22f6dce08431c2b95d65a6aac842f5a44df12e41534a9a3c9
+producto,133,Sábalo,catalogo/NOU-SABALO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",8170,46aee410899c8dc0af9c9c9e07ece8b18e81d6fc830fb363579013359a6cc713
+producto,134,Pacú,catalogo/NOU-PACU.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",9462,a193f3d1f0606eb5f2ef5f3143d9213cbe6a58277404d7c96cd7f5f5ebb8f1df
+producto,135,Surubí,catalogo/NOU-SURUBI.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",7004,8c1c5cb7a95142ab5694474cdac4a84f2e00b433a254950101c59d7cb2464af6
+producto,136,Salmón,catalogo/NOU-SALMON.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",9986,f1ceb04a070ab957ce1110e3dd8bd4ad67c36c30de33b28d41142cfc75273a10
+producto,137,Merluza,catalogo/NOU-MERLUZA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",8798,feaf82a29d40b942de82b87edc97387010ded0dd83ba6d6a56241022c4e3f9fa
+producto,138,Tilapia,catalogo/NOU-TILAPIA.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",10920,094a86527d43de8f89adc8280102323b0f6e71f76396a1f5243a616608df8317
+producto,139,Dorado,catalogo/NOU-DORADO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",8268,8b3e352dec2140636a34d3e78d6f583a4225227d732c829e3c81803045f3c281
+producto,140,Atún fresco,catalogo/NOU-ATUN-FRESCO.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",9264,fa23f2a17b26445fe7bb7a06e461bb7fa1732315e8e73ea548ad8d4fc98838c7
+producto,141,Camarón,catalogo/NOU-CAMARON.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",10702,cf3ecd6ae35296b491d08b74699bd790464fe50072f0b2a19db3788a6f28cc32
+producto,142,Langostino,fotos/producto142.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12570,d25810e5c644a9cfb8734875d749f98988d4bef3582b04904ea9464f7f1ef047
+producto,143,Pulpo,fotos/producto143.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14788,4a0c4b8aced1a91964545a6a29d203e0a175a022b06bdca667a609e1084cdce2
+producto,144,Mejillones,fotos/producto144.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10710,c3e98ee3365ac0745678c18be56320e316b7330e3fc4f8a70bb3031903c64adf
+producto,145,Calamar,fotos/producto145.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10732,53cff185c47707a8e9484ae1e5d4b15dd85f78ca048dfe75efaa47b39c7e4031
+producto,146,Almejas,fotos/producto146.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12318,1d9554a86d0152167ddcbad2b0dc6ff9a65a68335c0c3dae3fc95c51b3eeb44f
+producto,147,Chorizo criollo,fotos/producto147.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11628,b57ad6cec07a0abb3c2eeb94bb07591c865a91e39faa84cedeecd136c7d92905
+producto,148,Chorizo parrillero,fotos/producto148.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13542,cd9aafcf600fb8eae3efb15d5c98992bd9529a9d664ff59863a5970d36f27080
+producto,149,Salchicha de pollo,fotos/producto149.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",5690,18d1fc13a70f7f16951964c1f4709f753df25e6dae0111ae95ddca6b7925e448
+producto,150,Salchicha de res,fotos/producto150.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7806,c7e3ff3a756c257e8a14959c3fe49c6c46f2548d1d1ceec0cbf25c03b06b7cdb
+producto,151,Salame,fotos/producto151.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14764,3705dd9ee074cf0fde9d064c160ef6613d5ad35ff8d7e37e7abc3c2281b1b6aa
+producto,152,Morcilla,fotos/producto152.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9758,1fc3c9d75d70ad6ee49c07563a922226d3ac75eef3d854b7cc25d13e974d98af
+producto,153,Longaniza,fotos/producto153.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13280,c30bfbfbfd78e64f75ea25b4489f371a93e045a1c504d3c0336f8f12bef56063
+producto,154,Jamón cocido,fotos/producto154.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7854,6bb68f80dcac3a7928f3dd06270a331bf0de0f011303db2339e4c2db4d2095ea
+producto,155,Mortadela,fotos/producto155.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7898,d236ac9d196dff6f3b8a9630b401a695048ec120a292e8748f6ac1d9d6193bb9
+producto,156,Jamón de pavo,fotos/producto156.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7060,f9fe77ec8e0cdaea4acdcdb478b9a4e4325642216bdd5a5690dcd266f27023e1
+producto,157,Jamón serrano,fotos/producto157.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12306,e4d1f8771789f33554ed1b89d540c6d14a2946fbc65ccac24fff00bc5a539d85
+producto,158,Pastrami,fotos/producto158.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13448,e93b4fc74176d9399c7c8d8759cd3e5e94c3ab8bd9339f9bbbff8201c30ec11d
+producto,159,Tocino,fotos/producto159.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10520,8955f685b35149d2f60b62a52e72bb5574be22f16315c7c6ec87ec5734addd8d
+producto,160,Hamburguesa de res,fotos/producto160.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13032,c4bc1436e9f0e9a7346ddaf39cbab3e7fac664e1a0892fbbb5b77b214778f15a
+producto,161,Hamburguesa de pollo,fotos/producto161.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9082,96c71c8e1d3fefed696fad9c72628bd046283ec8ed390d7144a78bbf24388cca
+producto,162,Hamburguesa de cerdo,fotos/producto162.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12502,0ad02efd74f6dc1d0480e88d39d9595521352158f8db45f2577c9445e9a1e422
+producto,163,Hamburguesa mixta,fotos/producto163.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13328,603002b1ff21089a1331c78075feb12af23d8d3c79cf71af68d083c7bd887265
+producto,164,Charque de llama,fotos/producto164.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16490,5788d3cd310b671cb92ea4f6d65ba915277b06ba3324bd12abc951c3cabd2bfa
+producto,165,Charque de res,fotos/producto165.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16486,43c9995fa76677e7dd9d601299e51159080652bae5c033aae1fc2f4045fe5261
+producto,166,Cecina,fotos/producto166.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13384,618c558d62b8d24ae6bb92c510766097db0041e388675f55a27a7767e11349c3
+producto,167,Costilla ahumada,fotos/producto167.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18466,231547d8f78883d22f9f3cd08c5c718f184a6f130f261d5b291cf982eb237202
+producto,168,Carne deshidratada,fotos/producto168.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17638,15f0e1f51513d7e91bd30b31f3306e41afa868c5bddc7d4614fe40177a3a235a
+producto,169,Leche descremada,fotos/producto169.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10550,977882839c809a24bbc59123bccfe9abab370e38a041c936d600c578299dbbcc
+producto,170,Leche semidescremada,fotos/producto170.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10868,2dfc09bd8c2864a335450ca8d3e4f5b98aeffa9f082bcdc2b65d66932aed1581
+producto,171,Leche enriquecida,fotos/producto171.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9734,fe52bf77c28a5fc36ba83ce5a4aea63ce0a3bd3f8b03db7786345a27806ac375
+producto,172,Leche chocolatada,fotos/producto172.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10166,038b1b6f16a0a6505d20a2b84e3aae16a3a2c3178e8c09684d376d575e64b20e
+producto,173,Leche sabor frutilla,fotos/producto173.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10854,0a9f0fa9c8f4144b027ca6463ba7a98274f5253daae20c76fec3e54bb0fd3b61
+producto,174,Leche deslactosada,fotos/producto174.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9338,d2efdacc5d4ed55c9540956741b759cdc20f14df56db8b728c2517fe8f65589c
+producto,175,Leche sin lactosa light,fotos/producto175.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10260,8bce24ccb0fb1ebcfb6983f45435fce25e2f3cdf62cacfe794ad353a76b917c6
+producto,176,Leche deslactosada descremada,fotos/producto176.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10604,4eded77b6e8f633f852cb5f29145ae81bfbce575d33216e59a372c7a15016c4d
+producto,177,Leche de almendra,fotos/producto177.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9592,5de05087a4ddc953c24811a525c9b9aa6e540991a74c91bc45ee57c854dcc6f2
+producto,178,Leche de coco,fotos/producto178.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9578,4ec4490f3a2b3941002237ac27abbedb26229db12de26c45a4e6f6163177fc5d
+producto,179,Leche de soya,fotos/producto179.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9702,97a0018c483fa01a5ab13c1c041ea4a695b33c6597ebbf0db90a072de98bce45
+producto,180,Leche de avena,fotos/producto180.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9956,ca1b35075015584de7d803680b8438778e04df2554bd796a0c88c514190921a9
+producto,181,Leche de arroz,fotos/producto181.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9434,63b308ba4986e1c5ebb50b848c9b7861b3dd7966d2243bb6508b7e4711f7e4d7
+producto,182,Yogur natural,fotos/producto182.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",5930,fa7f6a9ec2489612f19d2a729320d2f0cbd5f3aba81c561ae1cfd691bd4dea15
+producto,183,Yogur de durazno,fotos/producto183.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7082,dec253c598df7023b030dc5138ae7c170eb98681dd3f43d6fdb318c3dc392c71
+producto,184,Yogur de frutilla,fotos/producto184.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7354,717e3966ac0cfb238e5b2d66100ad32956b9d33cb10642e6f88ee7bd9b3248fc
+producto,185,Yogur de mora,fotos/producto185.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7004,eff58f1cd584f178c9cda785b04f08079fcf393e1bd0cce2c105f31776595088
+producto,186,Yogur de vainilla,fotos/producto186.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6410,ecabcc9b67c18ea655f896924270f11eb6c47dbc3d9757791f4d1afabe707830
+producto,187,Yogur bebible,fotos/producto187.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",5806,740615c6055302326123a66a5ecc4ab952f67cce4fbf83f74e85d3774e1ef963
+producto,188,Yogur de coco,fotos/producto188.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6302,b325ee5b20638818fbc8e969f27c9406a26c936456542bda86f30b2a0d6f109c
+producto,189,Yogur de mango,fotos/producto189.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6724,18e1d3d9a29cc1235c2b3a221f20f3b0853063633b254f594191fc1620b92942
+producto,190,Queso criollo,fotos/producto190.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10994,cd9aece11baf6806e26a2d60d231aac9ce609035fd66e4bbba8d738babd1a5ff
+producto,191,Queso mozzarella,fotos/producto191.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11266,056afb7879ec913d87d0ae60c2de73b92935a99d07d76d5a754a2c0f1a706942
+producto,192,Queso parmesano,fotos/producto192.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12006,068ff4f2001a8cf5771a555633cd22ca30884aab31bbea002dea985639894edc
+producto,193,Queso chaqueño,fotos/producto193.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11830,5b3e8fe9d543df6b587dab9d4e07f187110ff9e3ffd1b70e59d0b7ba3a3e56e4
+producto,194,Queso crema,fotos/producto194.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8416,14ea11dde31405e0b837916439b4004e5bb9893706399303a233a71e4bfe3cb7
+producto,195,Queso gouda,fotos/producto195.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9676,e5cf0df90acc18e03d9f6298003f6e87a024406f2750760a8b261916db3e963b
+producto,196,Queso cheddar,fotos/producto196.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9908,6673836c164735e3b7985239c9087e82ba70c207cf5c70a9756f9bb40b1d7a0f
+producto,197,Quesillo,fotos/producto197.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9438,115cb5610b5a9707c1b57e8b6bfcfa84b86dbf06df5e4c2c238e3b5456e9d422
+producto,198,Ricota,fotos/producto198.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9654,88046448858ff7eae8927ebf9f56efe26f97136e33d0c588345457100bebb3f3
+producto,199,Queso menonita,fotos/producto199.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10160,809cbfa634546cff13ad46351d3ad17fb6aa92e13126b1963ad6bcdb37ac418c
+producto,200,Queso azul,fotos/producto200.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11292,e326be5cb2df7395cb3e88fdca0b7672c3cefd60cf199cd3cc559cc6d4bbde81
+producto,201,Mantequilla con sal,fotos/producto201.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8408,706861fe9814b031d42ec66ce2521868f8a889267f94047f6f693fca3dc4840a
+producto,202,Mantequilla sin sal,fotos/producto202.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9344,2b80515b2d498f93c176c169015869adb781f4bd3929eafb6f2039e4e44174ab
+producto,203,Mantequilla clarificada,fotos/producto203.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9804,64d7956474108afe10421a1ab656eb0b653c79c3d1a191b29fbfbb501299ec2a
+producto,204,Crema de leche,fotos/producto204.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7268,61e8d395697cf422d7ea0f3e5760a1a48c6c251a87dfed41c5098e085aa38c8b
+producto,205,Crema para batir,fotos/producto205.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7636,643382995aaa68b3ddff3ac1c9609f6306fb520fb7d24e42bcfa4b90421e6481
+producto,206,Crema ligera,fotos/producto206.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7056,3715635aa6a28f7dacebad6406e3041d522eef6751ee8e8ad0970b3453d132a7
+producto,207,Crema para cocinar,fotos/producto207.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13284,61c395ca89b0f23407f4cb37bb24eb206349ffecb37beb02e9ccdb016faab3b8
+producto,208,Leche condensada,fotos/producto208.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10058,2921e062ae0c84f439db76529f3d479b86c1db3cdd1445cae780c912834479e3
+producto,209,Leche condensada sin lactosa,fotos/producto209.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11118,b1a2ba28b21496b9418e14d7034184f4638204f2cd166dac434331e291cfbe7f
+producto,210,Leche condensada descremada,fotos/producto210.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10712,ddaf383eb26b8de0a00e337885a77ff1195fde876b841d5f78041549d6075964
+producto,211,Huevos de codorniz,fotos/producto211.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16444,3b611fa27a8e70c41dd6e75791fd53ff2ad5edca214abaeac0b12d9477a86090
+producto,212,Huevos criollos,fotos/producto212.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12342,44169139ec0fa1165fcee4eaaaee33423ac517a8a0ca0023ed8cb5024a167acc
+producto,213,Huevos de campo,fotos/producto213.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12104,70f2a1e06f9aa5de45a85ae723e850d8a3c010286d1831e6cb5e00069e90432e
+producto,214,Leche en polvo,fotos/producto214.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10032,40ca442b38abb4bd7f716097dcf490bf230fecbd255d1dcf3f5efe2e08d0054c
+producto,215,Suero de leche en polvo,fotos/producto215.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11424,49aa841eb6cc262df0e8cf6fd646120fa3eb8bc68f7c9ac6fce6f170d4af32ad
+producto,216,Yogur griego,fotos/producto216.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11598,fb3cc3edc3c3d1b72a0ad6ecfa1ecbb872ed32c1714b5016d955d4c10a81be51
+producto,217,Dulce de leche,fotos/producto217.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13718,07d895ed8eadbb908da6fcfe60dd6bf44c88f168cce5d3ab76ab2eed7077226c
+producto,218,Cuajada,fotos/producto218.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11584,bb1408a3d8d50189f713729d43d326f43ad7771c05065718cb1db1c3d21d689c
+producto,219,Arroz integral,fotos/producto219.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13658,68a2d37cf433d2c267a385228dafe861075a231d88d5401576a2c45e86a2b83d
+producto,220,Arroz largo,fotos/producto220.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12926,f5322a5ae6a4ac283afb4601b53283e9fe77a0c89fb20729f7bb8434a1fa9633
+producto,221,Arroz popular,fotos/producto221.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13346,a5f2a8ca8c0057abfe8ad6302917bbc4d49caf9b3f05ca903c5af0a84c2a8a2f
+producto,222,Arroz parbolizado,fotos/producto222.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12936,e02eb116a9e8d6eaf3659ceb2f4df84ccdf594ab2f1a43bec889b3e860ea8912
+producto,223,Arroz basmati,fotos/producto223.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12518,46041f64f0da6261ee31ead678e1b9e1d4c693d86165cebb34fc476ffd1618cd
+producto,224,Arroz jazmín,fotos/producto224.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11046,bb1eb3e6fabf8747006138512ed4159acd3052fbcb5fcaf008e88f5e810d148a
+producto,225,Arroz para sushi,fotos/producto225.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12260,af74aa4a790959275c76469d9d2a642fc26ba9c55c5acd2b13a3abd5fc0f18bd
+producto,226,Arroz arbóreo,fotos/producto226.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12412,f5eb6cf74198aab0e3e4893b2d45551d7d2744944f3a3a0df01921a193883d0e
+producto,227,Quinua roja,fotos/producto227.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16176,1ab8fbe00e82d8a2dcc816814ef74f67b3fb05cd4a8608a678f7efadab9849e9
+producto,228,Quinua negra,fotos/producto228.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15234,9078cf95c6edbdc47e080895993262907021ad50825151837fff9872029c569f
+producto,229,Quinua tricolor,fotos/producto229.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15888,3a6c1b9266f7b99c6e4267f5549a9387fe0c27c2f41926aec3d13f26c995a987
+producto,230,Quinua perlada,fotos/producto230.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14398,a59ae29d960e219261e1a173b7688cc6d468f341a99983b28fb706eb5b32ab82
+producto,231,Hojuelas de quinua,fotos/producto231.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14860,cc16e5adbee54482e739bd7ee370cc6a6db188bf76a5843d26f74a5254f3b2bf
+producto,232,Avena instantánea,fotos/producto232.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14068,bb8613c31ad7b4b5242773967007922a9ac47f4c6746a53565eed336723f51e1
+producto,233,Avena integral,fotos/producto233.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12960,35a841719575f24d306b3875fa0b4fb4478c9249ee4e7d9664d9666279b1246c
+producto,234,Salvado de avena,fotos/producto234.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13994,78e0431dcb8108693fcd01ee1e2fa05add0a74c542eb92276fb1c5226c4f39d5
+producto,235,Avena en grano,fotos/producto235.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13656,38c7dac61104e75ac930b30b1ca7fd0823d01455a3ca4bc22fb8b74a273ef0d6
+producto,236,Fideo cabello de ángel,fotos/producto236.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15464,76b9b55a8741c42bcb84acceb683c1871e804459cebdfa97b0cb00d2febd6ded
+producto,237,Fideo corbatita,fotos/producto237.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14486,3f359008548e796af711012800c4eb3673e622404c579f34e64d80f9a39e1197
+producto,238,Fideo caracol,fotos/producto238.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13860,2c7d1b18ae8ed1ff4bb1662ce68649ec2158a3e2a922132a920c1e999505f8ea
+producto,239,Fideo tallarín,fotos/producto239.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10682,cb7921dc8f41ea47c3bd915d8587d024e3d2369fb7fec33e00e48f5ebf42fedb
+producto,240,Fideo de arroz,fotos/producto240.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11252,f289d9ff217820543e90aae7e5ef2b5a02cfa034636379dbdf7ceff5f804e15b
+producto,241,Fideo de huevo,fotos/producto241.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13124,621b20efb3df767bb4d88bc53f9a89687efa9c724d1d08e86c7e9d3626fb94f9
+producto,242,Fideo munición,fotos/producto242.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15142,458bceb3980d20cb16c433f672bf9737e6bc5d5d0118ba5ecdece11fa0aab0f6
+producto,243,Espagueti,fotos/producto243.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10758,f3c658df8a3b01538c331c4426f6cf4c9e5db26fc28bcd201492900b3c19ba14
+producto,244,Penne,fotos/producto244.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10964,3d961cc2b173bb6c50d3f41baec5305565bbd035485b80352ee8632faf582247
+producto,245,Fusilli,fotos/producto245.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11718,bbc964b9c4794530694e35226f0483a41c7f9c38a4e398c69f1ca62c547d2016
+producto,246,Lasaña,fotos/producto246.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12246,4dbd5514201efc062717b8fe8b7c66efbd8569f9b1a9eb843091929afcc64d70
+producto,247,Ravioles,fotos/producto247.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10844,fb8b99aec19f4268c44ecbb0cecf216d5027366060fe895d111118a76f1e6a57
+producto,248,Ñoquis,fotos/producto248.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10500,dc3c9fe6777e7462513fa81d9fc05207e97591b9966247a1059fc53372588795
+producto,249,Macarrones,fotos/producto249.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11754,d579a9c90e3f7eedb864a7e485a620d74f39f741cd877e4631bf1f07cb7e6c58
+producto,250,Canelones,fotos/producto250.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10944,e631474186417dde9cb5047fa1bc9b341b756b3de0c2fc8cb3978bb9099ee5f1
+producto,251,Fettuccine,fotos/producto251.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13308,2e5dc7687881049926fbcc181aebac8ebde9d89ae5292059db275a2b20b118ab
+producto,252,Harina de trigo,fotos/producto252.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12932,38a6251698e3d3ae812d18e802d0a1637b67a7ff639060d33027ea80cb2c25d3
+producto,253,Harina integral,fotos/producto253.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15430,81001342e505483d2b3137ce1a7f8328dee30f91914eb61c745a93d0fcecbbc4
+producto,254,Harina de maíz,fotos/producto254.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13608,00e4e2bf2fa74418b8fd394267bac4090ef59bda464c8bd008b50a603b77e95f
+producto,255,Harina de quinua,fotos/producto255.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14234,d0153ae679acb31c611c2cd4e725aac5618999768f1bf2ecdbc1368f4c68999a
+producto,256,Harina de arroz,fotos/producto256.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12070,a9c3d510f6dad6730ca9b97760fc2fa9d9d864d6352edc25ded8f1a9010519d4
+producto,257,Harina de avena,fotos/producto257.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12222,2bd9d8288df6b1ff55ee21312bc8d859919db22fe012ab2ebae79fc83fea79ee
+producto,258,Harina de almendra,fotos/producto258.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12358,d0458de93694ab85aee6283a66a0ea67fb3c2b9f48f495cde6509c2d269f4b52
+producto,259,Harina de yuca,fotos/producto259.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10660,d9888e6d24e99b1fdf22ae9ad86aa46285bc50ff2ff5b1184d5449002f4ba955
+producto,260,Almidón de maíz,fotos/producto260.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12478,1ccc2062e030882da92e0d44357038ef6b1709bf1aa005e742608b5825132c50
+producto,261,Almidón de yuca,fotos/producto261.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11416,48260fc5cf89798c89a0e57958ea0c15a859f5578b79cef2798e86c2bdabea7c
+producto,262,Harina de garbanzo,fotos/producto262.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12918,e49dc6dd8d82f302394682012e99d59bbfdea0e49bc61a3c353d93fd1ff561e8
+producto,263,Lenteja verde,fotos/producto263.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12760,a785171d5df01ab7b6ea7364a3d74a311e20b722acac73722c1eba76672dd77d
+producto,264,Lenteja roja,fotos/producto264.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13056,ec903f6aaeea25170f95f2a59b5d39df4136a188d64b2bfced2fb557598d21eb
+producto,265,Lenteja marrón,fotos/producto265.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14112,2f9e946b238e255287b927216906166468db6a2aa71bebc5b06993680bd22b8b
+producto,266,Lenteja negra,fotos/producto266.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12854,fb19ae92a59ba04a8bc58777cb6c9a69a5fa0b6511873f5e3e5e3f72094efa60
+producto,267,Frejol negro,fotos/producto267.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12068,77f825734803fa1a47a1108bfda2026fc35e0831b21f7e7b62b421c67f3e4e01
+producto,268,Frejol rojo,fotos/producto268.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12288,6527c23a366002bd9ae3f0dfae08be62fa436c021c8b1557efe6fe92a9b27f1c
+producto,269,Frejol blanco,fotos/producto269.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11268,10eb2d970c8fc04d8b55b879e5fffa46019e3b8dc2840b70c0d52203ba90a5b2
+producto,270,Frejol carioca,fotos/producto270.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15000,7afe2b2fee475b5df32d1930287981c7657d2c6c62badd298bc87744ec4a6e26
+producto,271,Frejol canario,fotos/producto271.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12272,adbc9a6e8fd2cd57055106e897e7d741c8b583b03a8a7d90ac116dc217c51669
+producto,272,Garbanzo,fotos/producto272.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12120,d5ade0c426ae59d577be02755c1747424623d936cd688f3e97d19a302b05883a
+producto,273,Garbanzo pelado,fotos/producto273.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12834,da2d4b2fa7f0a51d419788a317ff598dd108cd8131e8d8b2b819bbc4f20d38d5
+producto,274,Garbanzo partido,fotos/producto274.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14300,8330b9ca7ebd7ac73a40a2d8c37aaa2d259bcfc478d368f8915466499bf75378
+producto,275,Hojuelas de maíz,fotos/producto275.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13762,f7abca12d0c68cf3ab1f6667e775173b1eff27064cc1b637000846268d964bcd
+producto,276,Granola,fotos/producto276.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14376,540e47c071f62aa850a6c8196ab7afe7603af811bde0e528032fdd305d9db4b5
+producto,277,Muesli,fotos/producto277.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13740,320e60432d7b1635cb29688b3eaef5b3a3393f3ad41a3bea26ecab3a99ab0d66
+producto,278,Arroz inflado,fotos/producto278.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11842,92856336216ed0ce5a47f7d96ecccd9ba8bb3b30e709d1bc173682cb941af8c7
+producto,279,Trigo inflado,fotos/producto279.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14158,5d1e2e944fd65d3ed1a9e69f29f801c54da4a0d40ea24b556bafb9d7b2fe26bb
+producto,280,Cereal de chocolate,fotos/producto280.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13806,742d6735cec2fc3fc1dbd8ab4877bb39188e219b8077452516cffd54c4f9d51b
+producto,281,Quinua inflada,fotos/producto281.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15104,5d68979977a562fd0553658b94f2f8e15b506d1f147dd82f666d9326672a9a78
+producto,282,Amaranto,fotos/producto282.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14132,04d6bc2df4d1434228b09738dc5f510d32128a7cb81eb0018730e045eb38f253
+producto,283,Cañahua,fotos/producto283.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15210,66fb07629f9b11315af4c7bde42000c5ca5b158f99953f851fac531b03f66da7
+producto,284,Trigo,fotos/producto284.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12932,580c0d88de1a5a2add3cc84c815c8f759eb8ebd38e59d384ec5bdbdc068a11f4
+producto,285,Cebada,fotos/producto285.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12572,ca7ba157e2833cd1de3c757457176edc5b1e3402b9d8e89f8790f00df0f6161e
+producto,286,Maíz blanco,fotos/producto286.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11384,fee75b1a72a7dc7a314eacad2c302fb0a1e7058f12f36c7682050c881069202b
+producto,287,Maíz amarillo,fotos/producto287.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12062,d070225f7f8a86513861e53f0e0e65792e2733dae5f4a5d1c8a1a493c8298ab1
+producto,288,Maíz morado,fotos/producto288.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12652,e567ed2ced224aec1083a5debe2a24cdd2985c31f728e6f704ce2c8318e7ccad
+producto,289,Maíz para pipocas,fotos/producto289.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12078,f69dfe6f8b09d1dab542d7cedd3949eacfe9b236b8a6351f02d9c64e436c0536
+producto,290,Mote,fotos/producto290.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9086,17ce0bcb65a2174fe1ff189e56f1aa9e64643350aafe40528350b9e65b2fd86b
+producto,291,Chía,fotos/producto291.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13140,c4afd6742b75944a7bfb0beefc5febd1958e90058386c85606013f71c60ee5d8
+producto,292,Linaza,fotos/producto292.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12848,94f3b32bdffcf4da537ae3d565fd69ee009736559873a1a965bb087b48e6ba32
+producto,293,Sésamo,fotos/producto293.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13550,17f2b18ef97658bdc4d0839af9bd75a8b98ac1068b55a64f0234321c2d5a321c
+producto,294,Cuscús,fotos/producto294.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12234,3aee4251be05574290bda626e563c51896a2dba95b3cf92221568b438b003a27
+producto,295,Bulgur,fotos/producto295.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12670,9ad80ec969110103437a4a03defe498aa5e375374060cf82737dd4cb58342852
+producto,296,Tarwi,fotos/producto296.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10574,9fa05f58b4321176677bd5971064520d5c747f53f86bdea05386ba20ce0d98c3
+producto,297,Soya,fotos/producto297.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11654,86573caac6d43a0f9cd07b86fb82866ae7ae2ca15b2f035f3140912fd0d85c59
+producto,298,Arveja seca,fotos/producto298.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12808,1f861d475f9150f1047f6aea5f3bc3758c620b23bb5c5d6ed6bc0afd57290167
+producto,299,Chuño,fotos/producto299.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9674,d3d5eb39b132a7f0eabaf075cdd1fded3ac8b34c6ecf14dbdd77f0f72f3aa05a
+producto,300,Tunta,fotos/producto300.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8300,a4a1c9941452514a10b84a43a5300b2d8bbf1e708eab711f38776c587a57ce7e
+producto,301,Aceite de girasol,fotos/producto301.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8732,5f31b420c370736cff6e4ec6eccf234b518a51f26f7fdcf24a03bd69b5bbd626
+producto,302,Aceite de soya,fotos/producto302.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8318,89fb11f2e4cc29f7b898035f0cdff485117a3db5a949ee0b6ac5f469cececc72
+producto,303,Aceite de oliva,fotos/producto303.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7602,8b0cee88b755221cc54112496c302d4324074d8fab8813f3ed86e7641e4dadc0
+producto,304,Aceite de maíz,fotos/producto304.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8424,791a24b2b76ee609c4df3e07a297ce063f5d0d6313c440012c695ee6ad06adbf
+producto,305,Aceite de canola,fotos/producto305.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8226,cbf66605455001fc6fa91b4b67012f03a871f4eba5c07ff33fa1de5621b09403
+producto,306,Aceite de sésamo,fotos/producto306.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9186,98c632f9b6eb895e82d418b6811a478b14f5c73293217eb646ae7ef82df96c51
+producto,307,Manteca vegetal,fotos/producto307.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8498,f2bef219fe7ca9d69b2f168939c160c1578f769f8ff81b594255436abfcdfe17
+producto,308,Manteca de cerdo,fotos/producto308.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9494,16ef8fd8575b12db19ae08ffce337b545b66812dfc303e04754eebd3f1b39b58
+producto,309,Margarina,fotos/producto309.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9384,b0d35ea58dfb5eb24a26ceb0fedefdd77ad0ae76dda46289de7d246585a23101
+producto,310,Grasa de res,fotos/producto310.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8970,8fe12bc753b5f26034b553465b08b2c45ae45c086af08d7258878f6aa18bda4f
+producto,311,Azúcar blanca,fotos/producto311.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11530,22afd5459872bcb8bc08a43109587b7cb6eae3c1757d4232c70dc0773e800876
+producto,312,Azúcar morena,fotos/producto312.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14380,beecc8939d27f403333952f11683606c6b90b239307a972040a072ce734292fd
+producto,313,Azúcar impalpable,fotos/producto313.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11772,93e132a0ad4610053f0e1a1203ae04f62d3310e541199267a452815d109a5b0e
+producto,314,Azúcar rubia,fotos/producto314.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13716,765bf2c66d1213abb6c6608a3d382f47b18b15c0c1969b816fd8e2ce3dee5460
+producto,315,Panela,fotos/producto315.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14684,c1b5d1e64265bad2b376cf76bda5bc27e7774f54a06894031e76e7bd359e222f
+producto,316,Chancaca,fotos/producto316.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13816,3808cb28b673ce9e785d9281ab19fa3592caad49044cd8b9370c4b7e8eb3986b
+producto,317,Sal yodada,fotos/producto317.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9994,e54da79e039acd82a81afa731045b650c82f4e040be33e0edca65ea49eedab75
+producto,318,Sal gruesa,fotos/producto318.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10296,8d9f093ac4f0a19c19f13d37515bd9a003e7e463e4df3d109a267969a7ff7570
+producto,319,Sal marina,fotos/producto319.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10714,98df44f9e012557727308ada56d0bd1b8175d7c839279a53face4dab302132dd
+producto,320,Sal rosada,fotos/producto320.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11908,d175672ce51ec78dcbb2acfa9bcd8ce30d9c66bfc389fb97dec383a765b4a166
+producto,321,Sal fina,fotos/producto321.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9394,4e56522dad8233b219322d8388ff770e3dd3b8bf09dc2cad16dfc6e23779092c
+producto,322,Aceitunas verdes,fotos/producto322.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10790,ad3953d9bf7caa16c2181c9378ab02dd03a40b1f04e0fa19384b12e5f40e3dcc
+producto,323,Aceitunas negras,fotos/producto323.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10708,42c2ce92d70f8772e0c043e1356ea038f105378a7221de90861f4297e8921f70
+producto,324,Pepinillos,fotos/producto324.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11176,ca8402c26fc453eefa5906b8ee04ccde169ae43f11cfbd575704f761d88bd0e4
+producto,325,Palmitos,fotos/producto325.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8766,c5e48eabd01dd197c31ece25d600e7949db60de5694e5c909437445416f6815a
+producto,326,Alcaparras,fotos/producto326.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11398,cfad204918d71c3b3503221b9b698ef842c7fe7a5582bf3fd23efa3447523bb8
+producto,327,Cebollitas en vinagre,fotos/producto327.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10232,8ff25c24ec67a35af222c7aec9341165855a841061607aa9e8b4bb06466bec69
+producto,328,Duraznos en almíbar,fotos/producto328.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11300,37cde9a627f01d8edbfe89b70fef0b18edf15b06ed73e67f1f2c61203b567c86
+producto,329,Choclo en lata,fotos/producto329.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11774,2c21ebad40aa06f2bab381d68947f4d93958b06aea4a5616989b28404113abc7
+producto,330,Arvejas en lata,fotos/producto330.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12086,52498b7b429949ecb4406fae07f36cd9af3e7ae3de91938eba618060f983ffbe
+producto,331,Frejol en lata,fotos/producto331.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11826,fc43eae5f9c5ff651371e6ab19be3aeb52c4a2496ab8b3ae41ea0013729363b6
+producto,332,Champiñones en lata,fotos/producto332.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11316,c50c44b76e1c81b9be55fd136e1d07a277e931db3801500fcd2c4fc66d50b967
+producto,333,Garbanzo en lata,fotos/producto333.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10890,7d4a9bf6a37535fe203610f44cfa3aeaa80839f87b3d0d0d7b6e9873625e9000
+producto,334,Piña en almíbar,fotos/producto334.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11112,744091f232e02a344b5c6e08064c05b8bbf46ff770bd89e4f28a49bb5edd1531
+producto,335,Atún,e4.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",9872,26ee623b09eec0ea0a743b8335ea0a989f74e2f8abbde207cd32efc4dd9f4f0f
+producto,336,Atún al agua,fotos/producto336.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12940,bc27948c27fe60b2c4082f92cafaa705bab3dd4e871c36d813fcacaa179e5d3d
+producto,337,Atún en aceite,fotos/producto337.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11908,6a359cac791435ba1dd98b9cab2b7e4d83b59a2f89d2b43a3cb16a302da7523c
+producto,338,Atún ahumado,fotos/producto338.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12038,9baba09b0adcae2e0c6889d3aa18981319c0a3b22a8ee6e7aafa48acacdd1805
+producto,339,Lomitos de atún,fotos/producto339.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11712,a4f8f8118779b563d4ca088abb0c6fbe295b6acd4333c9675b14cc16145a4145
+producto,340,Sardina en aceite,fotos/producto340.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13036,114a46731790af97f92638a576146d909e11dce73f340787ae96cb2672a29b13
+producto,341,Sardina en tomate,fotos/producto341.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13172,4d37caab1f704747a243801f613483ab4ffcaad2d96b90af4f51bb59939d99c7
+producto,342,Sardina picante,fotos/producto342.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13832,a35442bd52e0807f3106f165c501a219bef9669af94a927591986d8c8d2d4a30
+producto,343,Extracto de tomate,fotos/producto343.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12894,32eae5635704d56444b9867892c5eaee6f16c7a2c9668e5302c3529d425e062c
+producto,344,Puré de tomate,fotos/producto344.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12252,1f90e3db1762fb3f0b65b1ec5a961e7f678c1877ec05a47e24ddd4d6ed2832b6
+producto,345,Tomate triturado,fotos/producto345.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13646,b846907042134b008baaae1d5ee74bdf85b43f45eb27125f909f0b5cb66f178f
+producto,346,Pasta de tomate,fotos/producto346.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12432,55f04e80c22f9c627ee04f5a25960617552c8ef1cf8ec3222ef96e6bfb8e4826
+producto,347,Salsa de tomate,fotos/producto347.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11538,861fc46dbd74de2e60d877e7fa105058673432752c031768396645cc21fcf377
+producto,348,Salsa barbacoa,fotos/producto348.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11718,e3ced80c55c263d44ee0a7cc690902e5bda66cf6bce15ace78ec7e290c2535cb
+producto,349,Llajua,fotos/producto349.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12160,2ebcb7d28f335f02ffcb43ede625b6a4d28c52d35d3b0f90916fdf6069b2ab31
+producto,350,Salsa picante,fotos/producto350.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11296,cb186d079147384ec0b5d9d9e629dd0b7f2c0f7d81133437bb319bc213d6bed6
+producto,351,Salsa pesto,fotos/producto351.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14280,068088d41134ead1e3e87fa7d67cb73f73bb39a97d32ab73ec3069911f4a2d53
+producto,352,Salsa de ajo,fotos/producto352.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9726,c6a9b251d8b5cc386da40df76c17ddfb481babb7ba8dbafd9f11db6eee5070bd
+producto,353,Salsa tártara,fotos/producto353.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10870,0961d1ca43e4e303cccc4b6494c82eb47e5aa068112c662040bc5311fbcab524
+producto,354,Mayonesa,fotos/producto354.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9974,5956fd32c453d5ebd7e77c4d217b68de693c31bffda14b9025cd1e05e730a88c
+producto,355,Mostaza,fotos/producto355.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10234,f8bbaf3ff8c488c379e74ffc82f8159dd08c797eb5c78fc62ebe6e671a67cbbe
+producto,356,Kétchup,fotos/producto356.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11752,79dc059d0524dfa0a59315f51cf9794ab6c3200845eb2d7f6e6818083784c2e9
+producto,357,Aderezo César,fotos/producto357.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11300,dfff7a1e529d4cf5e4135d4693c03702685780e7dbc4af0580ff795307885152
+producto,358,Chimichurri,fotos/producto358.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13612,cbe4f749521453b909cc8b0ddf85b1218d1620964a4d0713d8aedfce9855ccc8
+producto,359,Aderezo ranch,fotos/producto359.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11962,b602413357ef198f2570b5eb193a4035fbb2a4c8077a8b37e9cecd4ba28570c5
+producto,360,Vinagre de manzana,fotos/producto360.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8466,4e175f256ba2d58a9fe042f5bef881fee6570e9278cd3384ed8a9aa984eda8aa
+producto,361,Vinagre de vino,fotos/producto361.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8064,ff10656d7588960765f20407b6dcaf5a94598bc423057036d94736f6a0285db6
+producto,362,Vinagre blanco,fotos/producto362.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7132,7ca3bd003d1890a4749b8241d5b89769b4f5e5a4827ea2fae3972d8072e15de9
+producto,363,Vinagre balsámico,fotos/producto363.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8246,4d7637176b32e8407c3a6d83d00f72e23f62b8d35677cb5f2eec6e3b51c307d1
+producto,364,Vinagre de arroz,fotos/producto364.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8522,9dd7eaa90dfc207bf02e2a0d37e25aab7b05968c97796167cf0f452e2fab439e
+producto,365,Pimienta negra,fotos/producto365.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12484,bb0dc19c995aa480f27c944b5459f6d9e8c43aec396d134020c56ee3cad8b5d8
+producto,366,Pimienta blanca,fotos/producto366.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14092,d6c48ab81c1cb1e7aa81f3b39c707799161b6eb34f38c70978e64e184dcac1f9
+producto,367,Comino,fotos/producto367.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13342,8408d37f268e02c97d79c10f29259d4e21483581a37ccb02dfbb9851345e1a30
+producto,368,Cúrcuma,fotos/producto368.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12564,f2cc5f3c64614038ef8b83c8f8c8980198bfaefbe00bec4608f8e7013079b473
+producto,369,Canela,fotos/producto369.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11808,790a437850bdaa57e6cec895296f2a24e50720f389e4138f2edb4140e98e622b
+producto,370,Clavo de olor,fotos/producto370.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12826,3ecb88a6adcb0e09ecc12816635153e65540a583ec779f678f224b0220b92cc6
+producto,371,Nuez moscada,fotos/producto371.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13818,a34d799b23f9b77b209df99800e3041b7fed028ceca3fabf6daf6b1b2fd5d191
+producto,372,Pimentón dulce,fotos/producto372.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13344,547f860747b3a47b873cf877d7c82ec33194038b92900b365790b495d7c92aa8
+producto,373,Anís,fotos/producto373.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14002,99944ea0665f33ce1db004f0538993a0156e20d19ce481729d1586f9437849ed
+producto,374,Cardamomo,fotos/producto374.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12238,6b67cd91b2f3dfd6630ef866a28faf26efb2ad10e75c634d661ecac2d9c6f2ed
+producto,375,Laurel,fotos/producto375.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10444,5413e847f16f9dd7f231d9c2f5434c513a2477d686472bd1424328492a097ae6
+producto,376,Orégano seco,fotos/producto376.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15442,315846496e6e7819797014107ecbe9d04d36606472e648e9b7f1c17949824259
+producto,377,Ají molido,fotos/producto377.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13122,060c33018d9908822693d41bf9b97354f4c55601a966f745b8b09e20fcfad23b
+producto,378,Ajo en polvo,fotos/producto378.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10992,5447cb7546274f459084c9186ed3dfb6d4f9445dab613d0a31e33a296904f243
+producto,379,Cebolla en polvo,fotos/producto379.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12200,7ec5f5b36263b10d88c518cbe32b3d59d9c5fec055cc269ccea6416f3826bc37
+producto,380,Curry,fotos/producto380.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12498,7ec5110d437e459f0a15953c47a56d050f02f6865b37230ae6a71a0c51ea0c52
+producto,381,Sal de ajo,fotos/producto381.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11766,0d3bb487e2aced087b30ff7d0b5c360b09ef57ba58c067c758ecc040ef022fae
+producto,382,Sazonador de pollo,fotos/producto382.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18844,f26c79d151c89c9df4455e9d452025f8328f3686e3b2d526f6dc8479d31c93b9
+producto,383,Sazonador de carne,fotos/producto383.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",21844,3f429f926be10e4ca5e56a4bf2289b0882d31d53915a608a72baff98ec6ae762
+producto,384,Ají colorado molido,fotos/producto384.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18538,8c46345bc276911cbfdbf78447b5f1287dc7aa56985923a988a691de1a3828bc
+producto,385,Caldo de pollo en cubos,fotos/producto385.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11730,6d844f8d2bd6f51ef8e86462623d3bd4265bd38cc27e5a3f801c6365640d6930
+producto,386,Caldo de res en cubos,fotos/producto386.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12744,8cd93cb312e3c5eff0cbcca731b75e57507535d7f95b7aa3a7c5fbab59323d54
+producto,387,Caldo de verduras en cubos,fotos/producto387.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13044,43dbcb06ca3135af23c911e256896038ed8639d16f0c87df1ae6b8fb7f2645a9
+producto,388,Caldo de costilla en cubos,fotos/producto388.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14184,5b55192832fe1458539ab90b7f7034a0543a710789b39967e9fb9f092ea571bd
+producto,389,Sopa de pollo instantánea,fotos/producto389.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17444,55214c5d30b68a7557980ab846ded9f04bc108386d854d8f183d81fbcd8675b8
+producto,390,Sopa de carne instantánea,fotos/producto390.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",20186,391b8016b4c84cf1c215370c6ccdf7ba5ce637056e1652e86203ee76b46f5fab
+producto,391,Sopa de verduras instantánea,fotos/producto391.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19820,7f5b21871068fdf88601e28421edb2bbcd2e27069ea55fa1c3171c548ed4f937
+producto,392,Crema de choclo instantánea,fotos/producto392.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18954,fa6c86713a1a4ace884b8e164f8d1a2b50922f05e57572e33a22f63bbba62909
+producto,393,Ramen,fotos/producto393.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",20168,7256a2ba5dd4be01f1697dc6e023c356e59c244847c55683aceb81366fc417ed
+producto,394,Pan francés,fotos/producto394.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10446,e3f9ea391f52256ac3179f0562a56b0e9e1b4c23d77a041753a99cdbd78198d9
+producto,395,Pan de batalla,fotos/producto395.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14954,b5dc83907a0ce8009ee1d0a32b83589a3edd6663db0aeb81c2de40b0be95cf82
+producto,396,Pan de arroz,fotos/producto396.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9332,135e12ef48bcf0fa30f06050957002e48a39e56c93c434c5f673b74004edd23f
+producto,397,Pan de queso,fotos/producto397.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11270,8a6e64d0c5c05de99213f4952cd5be2537b1f3f2b4d969404d2a2b6fc4f2d805
+producto,398,Pan de maíz,fotos/producto398.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12238,2343318b332341d2219d18c36dafbf3a77982d70326c686a17ee798654ea8c4c
+producto,399,Pan de hamburguesa,fotos/producto399.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14584,747eb9a917339a602980f83fc1f66fbe16c9fbd6699568dfefc54bf4db0c69cf
+producto,400,Pan de hot dog,fotos/producto400.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6974,9ae857cd4311a9f211cde372dba2aa790bab62fd396a0219ad480071119e404f
+producto,401,Pan de yema,fotos/producto401.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11348,6d9ce0c5484585b4e634777844e5631a08cccceb9482f4317b758ae87bbf3593
+producto,402,Pan pita,fotos/producto402.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11986,4777b09fa9245ee20e5d0f34436be96fd2b8027811b44be29a85eefdf63c2955
+producto,403,Cuñapé,fotos/producto403.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9466,8eb6b149af5b2079dc99172819388f64a17ab7fb461a574b44ad8eda297f2ab7
+producto,404,Marraqueta,fotos/producto404.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12350,9f83e03e4ea9fce4b1495cbbf21eebbec799174af7a9b8e26d715703e8481681
+producto,405,Marraqueta integral,fotos/producto405.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15010,2a6b666c402606894c4dc1af895ffb1d47c6f5a5794147afede3c7d28169b32f
+producto,406,Marraqueta pequeña,fotos/producto406.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13408,ab84f885ba28963de77819f6527234799925ba4b8aa9eb26227cd3c6d56571e0
+producto,407,Pan de molde blanco,fotos/producto407.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13628,998c7d99b31fad0c3cbf91afb6cad19e9cff8c7eed3530e082e3a92f1e220023
+producto,408,Pan de molde con leche,fotos/producto408.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11806,eb553fb9b59db3e1df2d6de10a2468c2d347435b2dfc8e5bed7f66584fdd147a
+producto,409,Pan de molde sin corteza,fotos/producto409.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10592,e4d2c5ddfa457c8d90e83bc9af951595b0de2768cc7a7c106c764b959521efbc
+producto,410,Pan de molde multigrano,fotos/producto410.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14066,be2693f901c922fd7ac7b6b9e7f4144cc2956c4e8c0cf8ab3c5d8772142c809c
+producto,411,Pan integral,fotos/producto411.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13924,3f10f6d0171c56ebf5b5eed86f752edb2f1288134cffb654116e1fadf6a35abc
+producto,412,Pan de centeno,fotos/producto412.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14042,02655bb5c1600ce77b266c897e78ba18edba26ca7267583dd65b01e80c22650c
+producto,413,Pan con salvado,fotos/producto413.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14408,3b5bc8df6c1de1fd20f3e695702b615bb34eda6e879bd6b575a504c01b4d94a5
+producto,414,Pan de avena,fotos/producto414.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13924,02862fa545740dc7f499a17bdb73130b3a190c5740799aa81d6e6b1b73847538
+producto,415,Pan de semillas,fotos/producto415.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14876,09e3fd9bf1e34bbf4a1dd2e9a1533ec0a91e8a485c1b70ba069f61df03cdc93c
+producto,416,Tortilla de trigo,fotos/producto416.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15060,460348abab853d9f066016cd421e00e4e26d1668025ffd180f58e61c3f2de3a1
+producto,417,Tortilla de maíz,fotos/producto417.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12940,2768646c63fdb3183868bd5dc4e5dfd23531bd5566ffb1ddf953df12fde0c671
+producto,418,Tortilla integral,fotos/producto418.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14902,227d36b6ce004235c82e710cbb25d4bebc5af1d5570fa1f3f7d6dc46c6e6f3c1
+producto,419,Tortilla de espinaca,fotos/producto419.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14666,579543a59a6ed128c0a95ff761a198563bb74a253e170898fa29915b92d9ea00
+producto,420,Masa de hojaldre,fotos/producto420.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11514,b9d1ff33ebe10bed12739ec8297ab320b80ecb79db04f4d49be56f99b236d18e
+producto,421,Masa para pizza,fotos/producto421.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13030,c14c24cce02cb7a146d0c538542b7fa0d2be3d14e9f4045d140c9db0237c7c22
+producto,422,Masa para empanadas,fotos/producto422.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12192,6a21ba21c9a1693e3b90a9d2a6e35e6194b5f3d5152b8926b9f0e74fb3fe253a
+producto,423,Masa filo,fotos/producto423.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11508,f4e60a80ebe9636fe24f5a4dfdf083922c4a3dac3e576b8345a0396a9f280c6c
+producto,424,Masa de tarta,fotos/producto424.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12596,c8a32a43ab71eba65413c8f02ffbefce95410b30f21834081ba46265728ab819
+producto,425,Galletas,e6.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",13314,9e0b190702ec132c4e5d884e842538df1bc65897ecce3b42ed5e8227423c7cae
+producto,426,Galletas de avena,fotos/producto426.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15892,bbca044f35084b1e72386439c53f9d188907e80e105ee72c068c71cf2e6b775c
+producto,427,Galletas de quinua,fotos/producto427.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15708,d7b7ea1ff37f66951bbe7ebedaff7a6921d682843dd95ebf9e276e5e83cd1676
+producto,428,Galletas de mantequilla,fotos/producto428.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13494,8e0846913f85b633abcb54b281f36968751347cc8e2b37dc9d331d298755233e
+producto,429,Galletas de maíz,fotos/producto429.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13062,eb10df7f95dae75bcf59ece2b7508cde4e34205c85a74cfabb3673888825dab6
+producto,430,Torta de chocolate,fotos/producto430.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13874,5abc11d419e80c2f62428c171f285664c35de0d79d7ccc0908d5a8363b75b13c
+producto,431,Torta de vainilla,fotos/producto431.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11982,e0315658613fc411253e2fb221dac9e4ec43527c529c0bc2772dbcf73f68971c
+producto,432,Torta de zanahoria,fotos/producto432.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17792,6e3ebce258a87f380c10323807ff6eabb3fbe491ece859c2df7c6c83795f4c6e
+producto,433,Torta tres leches,fotos/producto433.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14832,320a2d314faa48c58deb90488f80bef20fafbd14ca78eb1f22444025836e57db
+producto,434,Torta de frutas,fotos/producto434.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16288,ed79177e066822ca63cf83f7ee70241d12aa97d153ba37eca719a6bcea78c47c
+producto,435,Queque marmolado,fotos/producto435.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16210,c93fb78850a829dc648c2a223d7840420a364ebd4f82f7352c38e1797928c094
+producto,436,Queque de naranja,fotos/producto436.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14680,361fc0d1b4e062982e8384fbfd0a78ec43ee5110054f72910e6491309f8b9f50
+producto,437,Queque de plátano,fotos/producto437.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15780,675310a32683f0b78963d46695db8dfa0d5498c7b140747b42004befe59e813d
+producto,438,Queque de limón,fotos/producto438.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14080,eaa79c6402c38585ceaea33808346bd600ce9171a14e5444755555c441debad7
+producto,439,Queque de chocolate,fotos/producto439.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16364,48fe6b9cb692de6e44de1bf8dc18a3dd60e195495dcce88b076933efed497303
+producto,440,Levadura seca,fotos/producto440.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11672,be32102cca871ea35901eea66d1c023f42536f251fefc1366d161bb2705da5ad
+producto,441,Polvo de hornear,fotos/producto441.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11556,b1a4d0bac4d39b7fd7d6287c02f0d5d2387d52047af70d9b75bf60cfe4141694
+producto,442,Cacao en polvo,fotos/producto442.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16240,8f9034860ff026b137348958f734e98a875f4adfc6e54459b6800b67d9d7323b
+producto,443,Coco rallado,fotos/producto443.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13042,37a2d047194968891c9cd7afa00a0dc086f3d3a76296da62f96718ccf30d5019
+producto,444,Chispas de chocolate,fotos/producto444.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14604,f049296c832c546e289a0085308fc81dbd1759d8cfbc6493ade497b4894b4fbc
+producto,445,Gelatina sin sabor,fotos/producto445.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14324,7ea8a79dcfc403e4f07c1814763a2e2b53a06a87890a05796fddb6bc52d34d50
+producto,446,Bicarbonato alimentario,fotos/producto446.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13810,67c32300332f3f9ca567ba8f931b4854851660d8054f2ddb51f699043e93f6f7
+producto,447,Chocolate amargo,fotos/producto447.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12818,f0718393318aea8ae88d75267f099c258fcd89843636694c9ba9328c1b0ed855
+producto,448,Chocolate con leche,fotos/producto448.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12628,a71ced0f1f871077adf189ee18050a4f538abeea3f34c202440d2b5b8db12e51
+producto,449,Chocolate blanco,fotos/producto449.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9814,5b664605a220c55f26930fe3c40704e19403f9b7218cbac94ff3bccf31df4615
+producto,450,Chocolate con maní,fotos/producto450.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11876,c057e994017f0caa4bb073cb6bca2955f3c74fb9a9e3847d6fb3b7acfdb9cc18
+producto,451,Chocolate con almendras,fotos/producto451.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14314,5ef35c28ec02342da2481831d11e9ab3e2cb56e0f63906869c4a867f214a86bb
+producto,452,Bombones,fotos/producto452.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15012,9bbdcdb6203887be384e1a817a3116b287be75971a340f128193cecb5fdbbfd1
+producto,453,Caramelos de miel,fotos/producto453.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16334,04d5df7fb4dda9e9dcf014affe43b32aa2aa63e18f06fa9a9572769638436ae8
+producto,454,Caramelos de menta,fotos/producto454.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17004,e9786ad253163261980b4caab9582b2c535962672e02489dc23c0d4233938c76
+producto,455,Caramelos de fruta,fotos/producto455.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17126,f0725cec1739ec83471922db33bd188ef790c97a90a57ea22d1da3d7fbe6c62f
+producto,456,Caramelos de leche,fotos/producto456.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15438,f88f832547ffc3dcabc691db7d837bfd82ee76dd135f49443d5b73a203b2816d
+producto,457,Toffee,fotos/producto457.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14312,c6f83ca69a02ea46b1f44cf58dbe601d51220c3c6d2b13d170ae29e125719a2a
+producto,458,Gomitas de fruta,fotos/producto458.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15964,701caea360f4c20a66096fae85cd199d6970d08ad9438af84cb591865864a803
+producto,459,Gomitas ácidas,fotos/producto459.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16026,1891593f33568156cf4b6dc29b6d8c8fac3eaf158d4cdb5aeced50cb7bc3c048
+producto,460,Gomitas de cola,fotos/producto460.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15232,ce4d1b3287ccecc682820bf56f856c41f4d9bd49ab53e0a8ea220b1f97a5c06c
+producto,461,Gomitas de ositos,fotos/producto461.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15652,9ce3d503e339fa953f9da0107c799d9e9a53a66676b54b753a154a0268795733
+producto,462,Papas fritas clásicas,fotos/producto462.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14462,2ce67ea3fba7e7ccb36f8df28a830397798b75726c281f0dd73318b4baa4fe07
+producto,463,Papas fritas picantes,fotos/producto463.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15420,2af0a663bc09b2c4301266bc9ac9010555bec593a69ee80d33fe517fe726f42a
+producto,464,Papas onduladas,fotos/producto464.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15790,0caad7a0486c3c9a5eda07ae52a4ce3b8cb752d4f1fa604ab5fc6db0dd27d64c
+producto,465,Papas sabor queso,fotos/producto465.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14990,a28614b3f7ebebb31108d1b25ecbdcd562197e7ad2870f8011a34b03d2c632a0
+producto,466,Papas con limón,fotos/producto466.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14138,6a600a88a915e590be159e808f2f3e404b329acc5e8e6dec39555f7595ff7ead
+producto,467,Almendras,fotos/producto467.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12082,97b7347e296e145fd05b8aeb57f7e0e20c55b62e3b87c50b88db428a34c2a0f1
+producto,468,Nueces,fotos/producto468.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13996,d50fcaa5976accd3f8c024aa3bc2ce63a689dddecb5ed9d7dc97d7015abe7e66
+producto,469,Castañas del Beni,fotos/producto469.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12514,bb8b6cffbacd2b8fbd7bb72aaf3d16f77bca11420ccf8eec88d343e50c015288
+producto,470,Maní tostado,fotos/producto470.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12874,e9fe975a18dbcf9b8fc9451bc0f21726ef2d5c4a55a5dc424e50b754f55e0b99
+producto,471,Pistachos,fotos/producto471.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12954,65ca4d4dbe99bf870360a9c888ee43b2a7773fffa9386b484f70c3f871ef0088
+producto,472,Avellanas,fotos/producto472.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12496,6e3e4e1e19da9ef9ab41e8a9399b3ea09a4943b4b2aca4077ebd058ec9add459
+producto,473,Pasas,fotos/producto473.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13148,d085fe0127af9b4f0ed9c8459f99a89594c106116b70c8b6f8b68ed174882127
+producto,474,Dátiles,fotos/producto474.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13218,a0c9c196e186b366e670713c3dc29fde9614c32be24e4ca0450a1692af5e7552
+producto,475,Ciruelas secas,fotos/producto475.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14220,da3e08d79ae6bb4a20f7b8c133f6dbd5239c8d6eb88465bc3205e519586e024c
+producto,476,Cajú,fotos/producto476.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12014,ba2f31662f7529b4b65d779fb6047c3b016ce4977e402eb60b6a66f8ed54aec8
+producto,477,Mix de frutos secos,fotos/producto477.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15028,731c8764c6c9ee33f3aa936ff474c9d4d14e62332a9ff43f71db5af6e141844f
+producto,478,Barra de granola,fotos/producto478.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15758,fa12e634d807de1d84817ceda6f1e6f02bf9f57b57a4fe2b7b4b1ec0e45b898e
+producto,479,Barra de avena,fotos/producto479.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15370,c31821e64081f77eb8b586145384b29530f23fe9eb22d84c333cfaa03f5bfdb7
+producto,480,Barra de quinua,fotos/producto480.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15710,eec4795e03e533c08fe6a295c478981ac536e72a93d33bc5bb776cc294c68695
+producto,481,Barra de amaranto,fotos/producto481.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16038,56587227b60ae0f7eaaa62f323f9b88f04167418f400dea8d5bb57dfa01e9bda
+producto,482,Barra de frutos rojos,fotos/producto482.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15386,aa74bf4d8781a5dcc64d41a2820cf6768a454cb4dc7073c02c170b94845292e7
+producto,483,Galletas de chocolate,fotos/producto483.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18020,d08adfb26960abc2b8084f9c0dc4120f355427d5f57f5bdcf369310f184cfe5e
+producto,484,Galletas rellenas,fotos/producto484.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17010,dfaf50344c865b5a8f5cd3834d5b35d95d363d8304aceab41af0bba99ce49b64
+producto,485,Obleas,fotos/producto485.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15436,e5f20fc98097c271d0a69d4055629df7180b3138db3ce1ff64a9c5cdf418b280
+producto,486,Galletas de coco,fotos/producto486.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17372,0d85ad9bab0cbd8f3b936a41262236ecfcb7accab63e6181075e1269a5aa57c1
+producto,487,Galletas de vainilla,fotos/producto487.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16100,ca9f3f88f65a8c766441a7ad23977a768ecf1466e8bcc54fb78c9729815856b1
+producto,488,Galletas de agua,fotos/producto488.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17712,4dd21f9cc22e8b2aaba4b87b58186d52cbea66b0c4773b723d9660914b75520b
+producto,489,Galletas de soda,fotos/producto489.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17590,96f0f85b0e6e4ff6115ef768075e59e588432791f0137851d75c3eb48e2af5d0
+producto,490,Galletas de queso,fotos/producto490.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16654,0d58428610b2fa6b4069f249efa86a9d41eb9e20791969ac586fafde90453858
+producto,491,Galletas saladas integrales,fotos/producto491.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19446,4f93a5f426f61e3b663eaed06e2426015740ce76786ac833ebce665b7d08d257
+producto,492,Pipocas,fotos/producto492.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16268,6ff441ae51406b64b7833fb38f73a519c442e592599083cded87c0b5580fd991
+producto,493,Nachos,fotos/producto493.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14766,73ff27e83f394473de763b6f9bcf5d835347d1dc6cd8a69e3442594a28538953
+producto,494,Chips de plátano,fotos/producto494.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15832,9a11752170455a1aa4d7b36e09c92d7e6269017cc4065953ffa1ad8c75bbddef
+producto,495,Chips de yuca,fotos/producto495.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15902,ee18a030ad1b9bf459eab164823bafc12f6ef03ffd543379d8fa489ac78ab30e
+producto,496,Palitos salados,fotos/producto496.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18116,a5088ed40620139c70a40af3d814af3f2843cb9c13328dc512359367bb2f2e80
+producto,497,Habas tostadas,fotos/producto497.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18236,90b68af7021672a7126fec5a8ffac2c6c6277f0d7ba9ba85e7cf6e29462e333c
+producto,498,Maíz tostado,fotos/producto498.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17364,793a94010af1b5860b48e4bb1342b5a6347010a1a54627bdfb58ca5982571c20
+producto,499,Chicharrón de cerdo,fotos/producto499.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18936,946f6b70b87854cb7d5544e812b272b663ef47d66d76a6f526ec49f2cf3c58e5
+producto,500,Pizza margarita congelada,fotos/producto500.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18270,027f48d8d0d666650d0d3c686cd052fb770d7935cb3d6fe0e11c8cd024887962
+producto,501,Pizza de jamón congelada,fotos/producto501.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18656,b4f98c7805c0c2ccd5f47b3e9d0c55232c56e202ed41d5ff3925ba9fb45081b6
+producto,502,Pizza hawaiana congelada,fotos/producto502.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18166,f527f132c54c9aaec9a9070d4888cf713aea78d7b2dee28598b5c9236ea63d9c
+producto,503,Pizza vegetariana congelada,fotos/producto503.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19052,d988822864fb827f9a1a1a13267b89bfd66a7440f6cdedfc9aa523dd03b1bbf7
+producto,504,Hamburguesa congelada de res,fotos/producto504.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18020,62d262e22d252045d449d3d8e7e081bcedf51b638d39f96187e704cb83b5b2c2
+producto,505,Hamburguesa congelada de pollo,fotos/producto505.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17988,5099480cbcdcbe66b5dda1d0f1092abe2e1a6ceef032f30d407fdeec5951d5f6
+producto,506,Hamburguesa congelada vegetal,fotos/producto506.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18644,01a0de07aaeec91131f73469d74ebc589e3b581a878ac013f24ed9ae09c1e97c
+producto,507,Mix de vegetales congelados,fotos/producto507.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16714,514cdbc14a03277bbf4638ba67d2bd204175af7b44ef44473e670182d57e28b7
+producto,508,Zanahoria congelada,fotos/producto508.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16340,a04ec8e4ec3b71d6955759a93e0e10a927fcb2f0d20126e6a941455d42102e7b
+producto,509,Vainitas congeladas,fotos/producto509.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14872,6fa790f8eb9d4355ea9fe7f9b15d3594b00f9bd2be551aced13ca5aaa47707f7
+producto,510,Coliflor congelada,fotos/producto510.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14170,00368f803cf6158436b0de192694e053d61568dfbd18f5816cc435d55d5e1041
+producto,511,Papas bastón congeladas,fotos/producto511.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14482,ffe5fa5bc5e73ce859650bb7981581d96d913cf4ee71246ff2f8aba5a17f0865
+producto,512,Papas rústicas congeladas,fotos/producto512.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16116,58401f613d2b4c0b33f3889f6764528b3225ca589dee00b08758def00268602b
+producto,513,Papas noisette,fotos/producto513.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13390,7d5ee4239220fd9a55f3036b11ac0e63e68792fa798c1e520b924a1a1b5d423b
+producto,514,Croquetas de papa,fotos/producto514.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15094,66d75c7462db8709d7e5b7651668f8591a789926e69ad9dcaa7363bd4454cdb1
+producto,515,Nuggets de pollo,fotos/producto515.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13806,c0bc130492f7afba70f9e7f3a9359f0d47d46a34d5c45f424f16490c3959302d
+producto,516,Nuggets de pescado,fotos/producto516.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14292,119f939271b7cf66dd8f9045c1d5e4ebd3e241eb183a607ef64042f053c902f5
+producto,517,Nuggets de queso,fotos/producto517.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13254,6f2bcda73edeb960186ffa85f5986296feb2e5101ea1c23072117f255264c3b2
+producto,518,Nuggets vegetales,fotos/producto518.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13668,6334fd1438e3f7927a69d2dc9cb8188e79a10a14f30018bf323d368015d15c5b
+producto,519,Salteña de pollo,fotos/producto519.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7360,e48570eb2b32ee9e551877fdd54f5fe00b728c0c334f6c26d7555b0f9a4ee5d2
+producto,520,Salteña de carne,fotos/producto520.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7498,e4c786739b26123d776f68744d30ecf829791cd4ff124177c3eaf42a00e659a3
+producto,521,Empanada de queso,fotos/producto521.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7312,9f02f4c04121cc493b9077d800804ab0bab6ccc90f626a02099c7c39166804b8
+producto,522,Tucumana,fotos/producto522.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",27436,7ccfc51a734821cee46f6222565c6c4f730238bd7d21506918a95a41a894e781
+producto,523,Huminta,fotos/producto523.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9294,28ef3cdf0363160030985faaa87867221dfbfdc89083d9f0e635d2f2e4ccefcb
+producto,524,Tamal,fotos/producto524.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10794,303fb85efbf2e85247929c4b6d834343a8c94e7ed259e838f47d6d237d7db5f1
+producto,525,Sándwich de pollo,fotos/producto525.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11568,064ab15a305cf3f6eb4a5389f0d2136eb2dac773baaa0eb8cb587b6cd6b17f97
+producto,526,Rollito primavera,fotos/producto526.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8876,b541611a57b6b8ec73a7c1613e4c7f677f278fd57e33f4331fa23f1a56959712
+producto,527,Helado de vainilla,fotos/producto527.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13424,b2054be6b518468f49058f844d885e1a7f61a28b168cb2ef2549f69944302ef7
+producto,528,Helado de chocolate,fotos/producto528.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16300,470829256c0c88a5d1ca036a2a8bbe845bbaf3d500bfdd27b726a0a8a09c5096
+producto,529,Helado de frutilla,fotos/producto529.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15098,9f2157f05752e4614ea0cb71b70ccfc9518d38fd847f0cf74c9b7c5feeebe483
+producto,530,Helado de canela,fotos/producto530.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15268,dd5b2d46fa2f784d3cbf996b53456a515b7b7f7b463cb87591fa9bc831e27090
+producto,531,Helado de lúcuma,fotos/producto531.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13728,ab90f838ca7c124b1c4e6732a5830122d0fe0e4b753bf3881587ac1c84d5fcae
+producto,532,Helado de coco,fotos/producto532.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12756,77a3bba508087632a5c329bdd35172a6d6fda3fd56e842e37b7839336f608350
+producto,533,Flan,fotos/producto533.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10594,7dc50cf68bf38d6302e5758a9f8154a94e904371504591f3d8f6d801368652a6
+producto,534,Gelatina de frutilla,fotos/producto534.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13596,9b12875e80e61358931b8e8c0865880d73ef072f59146e543680e239773ba80e
+producto,535,Pudín de chocolate,fotos/producto535.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13786,57d4010e7316a43e1ed40b1caba766ca3e2b6b3d4bcae4918754677f5d755348
+producto,536,Arroz con leche,fotos/producto536.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13002,db363574adcb8a44ee7aa78769d728c0c3963f48ee71bc6861c04c009d424849
+producto,537,Mousse de maracuyá,fotos/producto537.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13214,eb2394f2ca1372ab8d74b5e0f38484d618fc72fb9d0af4026ebc2910d0d0d01a
+producto,538,Puré de papa instantáneo,fotos/producto538.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12250,e86b9a7d0f40e1b29e789e71b5899c3ab06c6a8b3ece26c171d42194c81b9938
+producto,539,Polenta instantánea,fotos/producto539.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13002,0170a68b43ea27fd484f5614c91e0b86a7d461da842680168b0c9962d6be81bd
+producto,540,Avena sabor manzana,fotos/producto540.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13460,987042cd8cf3ae3fd3c7162a12963db154069722e13f0a602294d3c1f539cb3c
+producto,541,Crema de arroz instantánea,fotos/producto541.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12672,0e25a6d48aa15b9956d7fa4ffe779f834b5e4cadd3d96534a796d44d69226455
+producto,542,Espagueti integral,fotos/producto542.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11480,a0cf5092e85eaa417b556cf09845d78db6c21f4221d7335efb89ad41bbc81a11
+producto,543,Fusilli integral,fotos/producto543.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14668,5f78fda2a6b0ed13f6b6465b17799a1145d400390b3839023211f04f26ae574e
+producto,544,Cuscús integral,fotos/producto544.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15282,a338c62b615c107d6f710f8d92e73d77348e8dac2bb28cfbd5f428ff9fd9b644
+producto,545,Cereal integral,fotos/producto545.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15962,c51eeefd95837d4898c80836455302688e9d256adee9929f10f9c480d06d5791
+producto,546,Tostadas integrales,fotos/producto546.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16214,ed4d682f19044a63039da92a1d212aa3ee96a254662d538e607ca22bc72e80f7
+producto,547,Pan sin gluten,fotos/producto547.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15640,bc9eb126a7273c4bbfc126006eb5a7653cd6954ad0b39655ff169317b3516479
+producto,548,Pasta sin gluten,fotos/producto548.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12740,5c859e71e025d3341f5efa5ab3ecf0c4e0133782916da0b2faa14e8fd06d2d91
+producto,549,Harina sin gluten,fotos/producto549.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12222,6da2a3532b20629854a6f6a72ad5ae8482c95cf1bb3d374d617057b9c1ca8c14
+producto,550,Galletas sin gluten,fotos/producto550.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13920,9df34703cb790c6c097442ab45d1b286f07f29a43af209c2ad2106677663d9fc
+producto,551,Avena sin gluten,fotos/producto551.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15172,0b05a612a159a172e2d4536bbd2e6255c46e47b004de31618732835cfdecee30
+producto,552,Chocolate sin azúcar,fotos/producto552.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11252,a958c46423e24b46c5e6f3f77907df925a465ab73919d85d417ba1525026fd6f
+producto,553,Galletas sin azúcar,fotos/producto553.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14226,e4e14ae68b7aa52dfcfa4c886262fa2331fa2b2f74397646141e9ab7ad013ede
+producto,554,Gelatina sin azúcar,fotos/producto554.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14134,ffc52b84e14f379ca8c83d49e2b681291b37c3dc651ffb2178b93a4f894bfb70
+producto,555,Granola sin azúcar,fotos/producto555.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17528,4d326d62826681b295f5b6d8c0321c372a337c63de0bd71f3f1da793ad35b76c
+producto,556,Caramelos sin azúcar,fotos/producto556.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15326,e6afdcdf2c9154952a133f607fa9368c911c90be8187e6e29ffdb6a7187294f2
+producto,557,Hamburguesa de lenteja,fotos/producto557.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15664,08ae2cdf8bddc4666c278f3c4e5a17e2db9431e114b25fa2f76dcec682040345
+producto,558,Hamburguesa de quinua,fotos/producto558.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16470,b7470301716e22c051a890933ce5f69098218615a7d390cceaee761c439d3866
+producto,559,Milanesa de soya,fotos/producto559.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14484,86342b917bd5913a2411ba63e5238a0b5b563a1a4de07a232ed1d0f750d44773
+producto,560,Croquetas de garbanzo,fotos/producto560.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15468,805a4da26963a67eb9689b3ec5421a8566310a8faa5862dc3b49c60c6db3fc62
+producto,561,Falafel,fotos/producto561.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13948,c4003f4c4253985fd7073037ab5d2e4d7cc391bb59ddb1952dfdc9706b7fe99f
+producto,562,Tofu,fotos/producto562.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7498,dc289456378c1d5c674397aa41ab6f2b7af181ca2cf5f4a6ed98b77d9603cf8f
+producto,563,Seitán,fotos/producto563.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11488,0f4f74b7d026368f7f3fb626ec84e328877ded0b7a116435fdb148337f1fd087
+producto,564,Tempeh,fotos/producto564.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9746,222772ae5753927be4436b1a464c3f9fab88318041d592011beff4a8d10118b8
+producto,565,Queso vegetal,fotos/producto565.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8702,c8f8dac2538c9aa2faee20de27c6db110f6ecb964711ecb345d9f41389de2fb8
+producto,566,Soya texturizada,fotos/producto566.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14446,838f5ccdf9b060f447e6dd2254ce1052b6cc580eb29dd1c7ac47947d29e94e42
+producto,567,Puré de manzana infantil,fotos/producto567.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9306,32fab05de45e5aae709a311255799b3cf801059c223317820c53372206b0727a
+producto,568,Puré de pera infantil,fotos/producto568.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8512,5cd106d064aac141147678cd80f7e431709d3b83969a28f98fb9df42b1e04738
+producto,569,Puré de durazno infantil,fotos/producto569.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9454,14c1350ed1571df51e76719f779bbe7fd4394d0bbed8b0c4c9a773f9acf043a7
+producto,570,Puré de verduras infantil,fotos/producto570.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10150,3adbbab17838dda1cfb3371f9ba1ca0b2f581ecc65bd95982db52707ebee391e
+producto,571,Quinua orgánica,fotos/producto571.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14950,643001347d0ad827a5ab996692b3bfebee4e948249eaad17b61bb2389754e992
+producto,572,Chía orgánica,fotos/producto572.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13790,3c5e2ac378bde8c32422c83fcde88024568ce6d002ac057b5990141bb14e0831
+producto,573,Avena orgánica,fotos/producto573.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13488,ae25f5f5063eaa17d42f383fb5f2be52a896ebaef41c210f2355b376d9285fe9
+producto,574,Café orgánico,fotos/producto574.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12408,448e0b71dd5713d9d5171dda7239ba201e5916cdbca5bb10c2160c99a3f46342
+producto,575,Cacao orgánico,fotos/producto575.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13102,eb43f0bbdb5390e1f6ca5d35d4e103560bec0aa790e394d4695dd88c2f7604d6
+producto,576,Harina de coco,fotos/producto576.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12220,569dc7f62b5e6a5db4fade285e39129d2092b96d57af5b59a2f91d8e4eb5099c
+producto,577,Proteína de arveja,fotos/producto577.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12546,eb6cd07f7381ef7d932e89d67668204a0104e11b4a11b75310bb451f4ebf6494
+producto,578,Fibra de avena,fotos/producto578.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13458,76801b7b6a372d68f8a1a317a61c6d0a80487f09f7a022df05fe22b529835847
+producto,579,Levadura nutricional,fotos/producto579.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13126,7793797bba260630b09562bd5d5e3f00b853a3a1a580e3cfaccad95cf6711ad1
+producto,580,Agua mineral,fotos/producto580.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7384,e13200aaef8c8f27447789eabd55ebfb83e302385e61073d7a29e9996e8cb485
+producto,581,Agua de manantial,fotos/producto581.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6838,d570821fd49308c038d98e875fa08a230bed1e59435bce7eccb23838eddad1b8
+producto,582,Agua purificada,fotos/producto582.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6210,d80fef305043a7b0c4ed15d6cf379211f8f9dc4e355ec6636c3068f12e00e322
+producto,583,Agua de mesa,fotos/producto583.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",5922,59f72ebff04bbf3d83d750b3553426c08d5adc4e052727328f7904aaacd4c52c
+producto,584,Agua con gas,fotos/producto584.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6540,f6b521cdaa83129091e893ed1c1438acd749d40501837a03651a80c2a3a3e7da
+producto,585,Agua mineral con gas,fotos/producto585.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6340,a14eac907ba0f1da42f1608e668064d72dca637f089b554803f45b9bc721c0fb
+producto,586,Agua con gas sabor limón,fotos/producto586.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7074,f2b01fe9ef58007f4a74d5402bc16c389cba0dcbd608321ea4265cbade6f7205
+producto,587,Gaseosa de cola,e5.webp,IA heredada según README,"Ilustración del proyecto, ver FOTOS.md",6524,bee9016d66147d079e93b35dacd9d01ca2a50afb2335f9ae8172c01aa62125bb
+producto,588,Gaseosa de naranja,fotos/producto588.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7078,caae15364667e548788bdcc511b2817a785cbd674b6ee3038f908a17163c0bc0
+producto,589,Gaseosa de lima limón,fotos/producto589.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7824,dede6fee7bad31ebe883e50d6ba4b4ca871083a29fa17d18a2420f8c104026ac
+producto,590,Gaseosa de pomelo,fotos/producto590.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7104,881c143e6b8b0c25d2a1d126eb766ca09b0e39b017023370292b2a412751b38c
+producto,591,Gaseosa de papaya,fotos/producto591.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7114,31360929e502419910b91792a50af042a5997952297dec6c93a704f1756d3789
+producto,592,Ginger ale,fotos/producto592.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6714,eacffa7cb8a2a9f6f68ac5c16c45fd52150586aa820048dec7b28f4f9292ebe6
+producto,593,Agua tónica,fotos/producto593.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6320,4b8897215a0d3edd6fee3381ff9eacc1af4f2aabc3e6f339391b5375de031d2f
+producto,594,Jugo de naranja,fotos/producto594.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",5922,ebd1e5d8e6b0742f450c5c4e2db47bb4ca9305cc9c9cfa665da8219b7a8b52a7
+producto,595,Jugo de manzana,fotos/producto595.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6710,bd7b503957d8b977f2e472a99f64bdf0dde9418c9ca1419eb406fd48d9cbcf05
+producto,596,Jugo de piña,fotos/producto596.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",5726,f6caf00595be2aab0033b1cf7009f9483f54c8a0178e50c19bb18bbf34639a6d
+producto,597,Jugo de mango,fotos/producto597.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6000,0f192c1413681b69ed77e6cbe72e696ec0eea0d2704537c931821cd7d1210e31
+producto,598,Jugo de maracuyá,fotos/producto598.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6856,63d896b766b89728134377ec27e50df80e4950ce5f09925ff6458adaad161d5c
+producto,599,Jugo de uva,fotos/producto599.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6876,7be0d217a08c7b9c3b903769096645dd5d259f95cdf114db687f20b9073f3b48
+producto,600,Jugo de limón,fotos/producto600.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",5544,630f76016a3a0111088e49b25491b4bae98455445fac55cbe6930221b39cbefb
+producto,601,Jugo de durazno,fotos/producto601.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6194,3e682a5d948c0121688965692aef2679ae5ce22c78b1efcf34c4cfe0deb4de5c
+producto,602,Néctar de durazno,fotos/producto602.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7930,c81af466b7d5031aa148b8c7c4939d7b358499d242556f3f1db72d734d3a197f
+producto,603,Néctar de pera,fotos/producto603.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6938,0f2a0a6eedf2aca8a9603e615acf71f2f0daf340ab422962b053092a88f0675b
+producto,604,Néctar de mango,fotos/producto604.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7798,bdeff1e1e3c013e652552d1a960996309b04c5b3bb76c29ff5daab08842c505f
+producto,605,Néctar de manzana,fotos/producto605.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8386,56119e34fe6f55fa38c05a22bc06609d208503b689ab6b31657f28b891d3ec94
+producto,606,Néctar de naranja,fotos/producto606.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8464,374d473ed7bf7c96edd498d0b89b555b47a4649dbc79816d817d5bbb678b4dad
+producto,607,Energizante clásico,fotos/producto607.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8444,67b99cf5546c98a7d65badb8b35fde5b04960ea2cce460619687b7530b2c1768
+producto,608,Energizante sin azúcar,fotos/producto608.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8426,399f5b2efbf440857e8ae83f48b8083a078db4a3ee191bdf04c8dfcea51c8b1a
+producto,609,Energizante tropical,fotos/producto609.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10872,6cad2387c2e79cad8ee72d6d4a46a9b0ee4c13620daa7e5cae93d8d84f7f49db
+producto,610,Bebida deportiva de limón,fotos/producto610.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7264,c9fe6c55725423d3a0ac17c51df3e8c3a65024f7bd31bb97b5a358147930f456
+producto,611,Bebida deportiva de naranja,fotos/producto611.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8138,232f43e6789b3d90117c012e92316c0693c72e6f3ca365fbd3c778e940d8fcc5
+producto,612,Bebida deportiva de uva,fotos/producto612.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9172,24b805629636fe8680df47683291ae7adf2a0bc61ccb6084ca05dd957dcfb00d
+producto,613,Bebida deportiva tropical,fotos/producto613.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9836,b42f00bb5cb4aa9e3efbc1d7369a17301411ead495a2c98e3f48a45b8febb923
+producto,614,Café molido,fotos/producto614.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10728,76b29473bba5760235a91e2002b187501d1e8fc3208539a12d0c2f4a6e80319b
+producto,615,Café en grano,fotos/producto615.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11394,0a86ed1c994dcb4a5a748c49eb7aa61e6dfab2cf8041860c04c6974c8a3d68b5
+producto,616,Café soluble,fotos/producto616.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11434,eeb7c4bba699c9064b85ec65adef2e737da42158075f89da9675b2b03d937885
+producto,617,Café descafeinado,fotos/producto617.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10380,4a44f7513006fa58e5c3b68ea628a67b965f20d532e2d1a966640ad2418c50d2
+producto,618,Café tostado,fotos/producto618.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9494,ef2251e02ff6b770dc7273143891a30f78af772dcc0059c86cf084750d6f9869
+producto,619,Café de los Yungas,fotos/producto619.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10184,00dfb847ea2bbb43812b9a8200359d88fff3f6c66d59ec947ea460881e3c031f
+producto,620,Té negro,fotos/producto620.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8004,de8ffcd43597da7c311d6c5a1d2a6d04661da8e332cf73ad81571fbc387e6aa7
+producto,621,Té verde,fotos/producto621.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6796,19f37feba58318663009f29c80d9bb4c3c1f8a110a50c79773b47a2689277a90
+producto,622,Té rojo,fotos/producto622.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9004,803028a71026e07ae966a317525b3dbdfb19d7d7c5a1dc7224892fafc692449c
+producto,623,Té blanco,fotos/producto623.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6920,482d012965c98de21face34c20efed927c183f0959b47112ce4912c81b5f707e
+producto,624,Té de jazmín,fotos/producto624.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8440,941414922983b7754004b0eb63b47d50c7d56fedac3dd3d7695576ad0bdd3095
+producto,625,Té de limón,fotos/producto625.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9280,c62619bb7de0399ea5513aeed9b594fd6cd4030a2fbf77d81a0126c15770fe6d
+producto,626,Manzanilla,fotos/producto626.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9612,501cfe2cd3f05abb4f2f5a2f06f8483c84288df2baa28b339521a4131fadc154
+producto,627,Anís en infusión,fotos/producto627.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11680,38ea995fb30ab3fd475da4bb298f79fc989cd9e695a177fda4600fcd86aa4fca
+producto,628,Mate de coca,fotos/producto628.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9128,a9d37907cadf76caada73518863ae342d3c7d2155bd279892fb05f143fb17bad
+producto,629,Mate de cedrón,fotos/producto629.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9570,dac05aefc1d83b6fcbbb379d934631ed0f5558ebfa8030c2ed74b5155fdb1841
+producto,630,Mate de menta,fotos/producto630.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10364,668b5a9b83a723e47ea9a90b41d4db9b345a82384befd36430b2ad683b6d0a61
+producto,631,Infusión de jengibre,fotos/producto631.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10930,185315c7730051379bb27d5beadf714061e9441e533ad12cedfea7c6b0087307
+producto,632,Bebida de castaña,fotos/producto632.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19862,b8e2b3affd60c139dab1eb49e6e1685ffb32783c8dc2e975eff08ed808255555
+producto,633,Bebida de almendra y cacao,fotos/producto633.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8410,d5ad4f7b773527cf0af42582991819a4e2d43418b5eb5b699c0a4cc5e8ca6b6c
+producto,634,Bebida de avena y vainilla,fotos/producto634.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7680,ba2d9d2664242c011f237e8fcc9a733e460bce1dc0ae1f2fe296595bcdaa650d
+producto,635,Bebida de nuez,fotos/producto635.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7338,d99ed4870f1027bc282209947453eedf4fed062659ae6f5fdafeab2b07785bb7
+producto,636,Api morado,fotos/producto636.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13666,912f29b1b714c5d65a6e6ada41649ee29077a81e790fcfe9b9740bebaa89602d
+producto,637,Api amarillo,fotos/producto637.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12684,788a89e74241ff5948c7b75bce5cd7cce3830690c6a45d57c38833b66b33dd41
+producto,638,Tojorí instantáneo,fotos/producto638.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",35054,0052b77e71f6e381edfa9cda2dae096300e11a3f8d685d4ec4089335a1442092
+producto,639,Refresco en polvo de naranja,fotos/producto639.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13714,49a686d37f19558cad072bdca55664db96a920a431620dbec3a1a2223750274e
+producto,640,Refresco en polvo de piña,fotos/producto640.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13560,bfdaa4937189503c4bddaf66bdba5fea5031f48713de6d1d2829133c918dd1ac
+producto,641,Chocolate instantáneo,fotos/producto641.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14228,21a1d34760c76bf8285b66af44973c99a399194b0bedc728530fe14d1b03314f
+producto,642,Mocochinchi,fotos/producto642.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7832,8fce782163bde64ecd7115df484a7db2e1f876fc747c5c3d2355b46b3a6c2267
+producto,643,Chicha morada sin alcohol,fotos/producto643.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8740,564e1180e91c78603e5df6101ba2c97ab2b92468791c88803fb6d9bf1bf692c8
+producto,644,Refresco de linaza,fotos/producto644.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9060,c23afff8e0769f9585f6ba3fe2ef4122f333ff069a6349f704c36c4bfc59dbbe
+producto,645,Refresco de cebada,fotos/producto645.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7322,9778f541fc1dec4d1825e96eedde3dd8ace63bc5f0e11f2dcf8a2c19abaa5d61
+producto,646,Limonada,fotos/producto646.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",5904,04e1754f4007594852fa881888a7679ebf77c61faea15af45a20c9d8d6870230
+producto,647,Té helado,fotos/producto647.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6352,5a028c3e72c5a641e08d210e6b8189eb7a6501b33117e7ff8aeb19df417f2ae5
+producto,648,Cerveza rubia,fotos/producto648.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8052,a635fe208fea16f0af42bae5fe8d0937cf5e70a03c8bb7741bd289bfb62c25da
+producto,649,Cerveza negra,fotos/producto649.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9006,51f58a8638b7e5f25ea2066295705dbad49c3ef80d3420c162af7f28829a34ca
+producto,650,Cerveza roja,fotos/producto650.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9484,27f22a764075002cea5ad68fe8c8d510674ad250115eabfdbb67dec070331388
+producto,651,Cerveza de trigo,fotos/producto651.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7758,a3dc8dbceae662aec1f6100d08fe89cfa05b6efbf8d846343923e54cc0376ec9
+producto,652,Cerveza artesanal,fotos/producto652.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9962,bcfed374e98cf690ebdb28a2b144017e7b28ae4f6a21107719a29c3eaf85faa1
+producto,653,Vino tinto,fotos/producto653.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",4602,accfc657286313651c34279a9f2ac0a8d7763fa5a51c1188f3a8ad3a46584176
+producto,654,Vino blanco,fotos/producto654.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",4914,e2fbd2ce6c989d41cf3eb3ac71f8542f8dbe94b5275b5e21e5fbc25057e3a6cf
+producto,655,Vino rosado,fotos/producto655.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",5218,ecf57c120bf508c02496b9db6e971a55cbfc7b354b3f550ef220f24c60d0020f
+producto,656,Vino espumante,fotos/producto656.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",5432,0ed09218ae465752b9aa6174b8f431ee223871e9cb3d81e12a7bca10ce04eed0
+producto,657,Vino de altura,fotos/producto657.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",4940,09e07a31497be7077b4f91adbbfa41e157a86e0618c295f8317867e4b7807aea
+producto,658,Sidra de manzana,fotos/producto658.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",5848,0990729be4d1b27c120a85b94d9b21cff48229c2d2be995b45dd11583d4c8b9f
+producto,659,Sidra de pera,fotos/producto659.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",5422,6c746e2496f60a4c36d329b00efde0bcce1b45a7d2c8444cd6f0f21091c3af3b
+producto,660,Sidra rosada,fotos/producto660.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",5800,e9795c3d2795f0971d885126e78a5d95c96e3f61c4d699098178817eee53bdc9
+producto,661,Singani,fotos/producto661.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",4752,50c83bf0faf62e1c35d485481710474670a5a7f5290976a29710669a9ec2230a
+producto,662,Singani añejado,fotos/producto662.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6068,753030e0865f8a3cdca778d2867d4daee7c3f4c7ac7d4371cc7fbbddd3f4a731
+producto,663,Singani moscatel,fotos/producto663.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",5474,7ad6f56a1969d34ecb3a9c670b61d95cb8117179303481998a361ae64e253afc
+producto,664,Ron blanco,fotos/producto664.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",5526,ed5d41ad1af5bdbba446482b2ba3dbb141234b3adc177c8ea1fa947e2b2f4b49
+producto,665,Ron dorado,fotos/producto665.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6690,b71af31f04e5bef3d104bd65ac0ed567e0cca6093c0f51aad32da9dd178fad6f
+producto,666,Ron añejo,fotos/producto666.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6712,a6b2382a0632fab679293be192e99d98192b659ade4669cc0527d5c8a2714f69
+producto,667,Whisky escocés,fotos/producto667.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7308,efaa6b82bb95c46577a89d4d4342f053cb1570847f1749c49d35595f36071202
+producto,668,Whisky de malta,fotos/producto668.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6658,70b10eaea9f48a741ca0ef944207b3af6fb7cec506d391ec8495f6fd375387db
+producto,669,Whisky irlandés,fotos/producto669.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6348,b9d658ff6cbdd5874d878408b772172723329894ffe7e7dd8c3b4ddfb001a91d
+producto,670,Vodka clásico,fotos/producto670.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",5866,ef78f03386e73679686b37be0a0f9fd9a42cec49a3cc8031fdd56eb8eb859f6e
+producto,671,Vodka cítrico,fotos/producto671.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6118,5f53bded83c29741647226bd1c91d4d8b828021b9c7f6b03dd47e2247ee419b7
+producto,672,Vodka de frutos rojos,fotos/producto672.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7230,8e8ed703f7e99108ed111c3ff46dc0333eb402b4f74ca053ec71a3f74d004b0c
+producto,673,Gin seco,fotos/producto673.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",5662,1bdbb5c92f8b3747638326b191535101a154f4c473598c4d94e2d18c0310b6de
+producto,674,Gin rosado,fotos/producto674.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6776,45c2368893f301afb4d99deac0c464f32120fc8db38697a45a904cf1789af841
+producto,675,Gin cítrico,fotos/producto675.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6256,ffc890330250e285dc4510e23994473dfa664e8fd5ed905e3e6747473c02ccdd
+producto,676,Tequila blanco,fotos/producto676.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",5784,5b22d7b39575cf970a0ee1f4cec70b4f01545fb1f1767c5fab7d594b6f2cb6ea
+producto,677,Tequila reposado,fotos/producto677.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7596,adcd2aca2de6736bb975690de5972f6e0b33e4cbae195a23b571a059b711fe2c
+producto,678,Tequila añejo,fotos/producto678.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7734,c54a00ba77c56343b07ba90744c057b64bda7ff48851203b9cb1522426cff79f
+producto,679,Licor de café,fotos/producto679.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",6258,319e9a15dd6b3e90bd90a3d74987a136f5713c3e6e536722efec0da0ca4c8a1d
+producto,680,Licor de crema,fotos/producto680.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",5288,a369b4a2653fe1b84cde829330b8f70e56a4bdce4ced9bc9356df4bedf4226f8
+producto,681,Pisco,fotos/producto681.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",5706,318b00a910bc8c73fa09165e7c2143ccbd0e99989a87b50aa57ad5fe116dc5da
+producto,682,Brandy,fotos/producto682.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14426,369695f7b73dfd2fda822c8f3480e7c796c5bc86b3d62e7beead2d61ea0bacbd
+producto,683,Vermut,fotos/producto683.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12058,a0f6bb6ced2b02bd4bfac0099792d20ad7e0250a40629a195e4a217273a196b5
+producto,684,Leche,fotos/producto684.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18164,017745190b1e896a9db1e93718489c8c2493957dd268738562e40c3b190c8026
+producto,685,Leche natural,fotos/producto685.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",22138,03db6e91e385e1c82a7329b95ffd783574e0a8882583f3045e6ec228a18d4faf
+producto,686,Coca-Cola sabor original,fotos/producto686.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",22280,614ba76a166508065996e55a03bac8abb83b797f59c90fdcd33c9b105b91ae57
+plato,1,Ensalada de quinua,fotos/plato1.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",24584,2d6dcc04733a2da5b4c6f0e2617848d93ebb418e1a57ab6928554c15abb74106
+plato,2,Pollo con papas,fotos/plato2.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",20986,b72feb4b5caa0d2bf2c8913bb050db0bd591a9a648cd030943b890e714774388
+plato,3,Palta con huevo,fotos/plato3.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16864,d3110c7ee5428f37518b6a01c9cb2f4deb1056ff8af0e735344cac94b90fc71b
+plato,4,Arroz con huevo,fotos/plato4.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17628,c59a572d4dc17d0fca8c5c56464bb01c9e2abe50150ba4a816444765215d89e4
+plato,5,Arroz con verduras,fotos/plato5.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18890,54e52d23cdb841469d8253e4404f442ba02ceba4e2ad19354e2aebe7167d7bba
+plato,6,Avena con plátano,fotos/plato6.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19202,d6daa6ccad589e2e8fd49f3531213c479ce3aad026f1c77e6b99707562fb52e5
+plato,7,Tortitas de avena,fotos/plato7.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19020,d990c0c9ab73b088393ae0e8a1f7f6780529acddb0faaf0d4e10f141b95bf718
+plato,8,Omelet de espinaca,fotos/plato8.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18474,e455144b203cca7724da1013823e133c140caa9bdd792905e32330e2758a4ce7
+plato,9,Copa tropical,fotos/plato9.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15048,0686ab706a5345edd01e194e770687d134bb80098d7ed9496870bbe70eb8293a
+plato,10,Quinua con leche,fotos/plato10.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",20698,0e3b1a26d7abcc429ddd5925f383482f5d31c704b451edea970b6102ca754f87
+plato,11,Tomate con albahaca,fotos/plato11.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19910,9fc4133bfcbf4bb01382e193d09cf690acafd4051d343680c6b24ed8d7831915
+plato,12,Pepino al yogur,fotos/plato12.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17612,a5e4cdac1c2d1333d5371d290254ac01d460e1fa6e1ea36b40371af92b8bdb19
+plato,13,Garbanzos con atún,fotos/plato13.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",20032,cece95c29aa1e5e00691f6329b63387294fb48cbca3aea1fbcb57a7241b1c332
+plato,14,Brócoli y sésamo,fotos/plato14.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",21478,a83874a5eabf01c8ad189905624916bfea0d3b0a906aca47e6a2fe8779b85532
+plato,15,Palta con naranja,fotos/plato15.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",20428,302781afd0a2356b274615b8ce4a5ff49980204081183a86aaf37dc7707aef34
+plato,16,Crema de zapallo,fotos/plato16.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14798,c5580a14b2ddd17f9831859779886e836dbce3224b6afe5466ffb339b27cafcc
+plato,17,Sopa de lenteja roja,fotos/plato17.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18696,0895f42d6a6cf5f57e894a77c748871d5c95afa6b02c2ff46b70dcf71034897f
+plato,18,Crema de brócoli,fotos/plato18.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18110,9c5b0e31567abc829ae0d95eaf0f955819ed79fbac7fd86e3027ba40f12676f4
+plato,19,Caldo de pollo y fideos,fotos/plato19.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17226,5a01a0dd1928e49c7dc239d7ddeb5ecccdc3b9c8c1e5fafe7e3fdc944cb2f8db
+plato,20,Sopa de tomates asados,fotos/plato20.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18638,d544ae76f74929544cbf93f1b10e8f2a1a7667059dd5e470d9134f9744727579
+plato,21,Espaguetis al ajo,fotos/plato21.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19606,779a5e6ae1ce7c7d6b1b1ed2fd9eb4fb4793765f23634458209545244bc24830
+plato,22,Penne con champiñones,fotos/plato22.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19886,26eb240b399d7e4943429a0b779e799e8f22d254196b2f71d1e349d992cbad36
+plato,23,Fusilli con tomate,fotos/plato23.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",21972,eef0a7d8e8d11a5cb38de55f8f5c439ffe8c9ef2ea452699f04ac45246451110
+plato,24,Tallarines verdes,fotos/plato24.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",20742,5cdd277ca39a53b5796743066660cb56a57b6390b8b4afb5f7bb13bea65945ac
+plato,25,Macarrones gratinados,fotos/plato25.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",20530,b979a597b00df39c377dcc871bc78bc2cf26670f78d3de6488007dda3c4fde7b
+plato,26,Lomo con pimientos,fotos/plato26.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16648,1d7f826b84936df801229bef5b6bea779ba441447828103210cde9df73b80d4e
+plato,27,Estofado de res,fotos/plato27.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17714,cef393927b1e6328365f8484488ae337be0d38d1ab123dd2627bcb4cb1872ad7
+plato,28,Cerdo con manzana,fotos/plato28.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16704,bbdbdc2fb94f6fdd969894241f0552dcf80b6e636c557d99999aaaeac3b2906b
+plato,29,Albóndigas al tomate,fotos/plato29.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16682,dbb4cf8bd6132e27e4ed30fc7bca43e536ed1ed7cb03cc9bca73090041401135
+plato,30,Pollo al limón,fotos/plato30.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18894,68a51e3f364ad48eb1fa7dfa0eb6764f9d8102fa0409063ec272d44db7497a70
+plato,31,Muslos al romero,fotos/plato31.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19878,43bb5e18dcb240b910a0c831c57eea5c758b668afa82a7ff7dbdaaf52558ecca
+plato,32,Salteado de pollo y brócoli,fotos/plato32.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19598,8a21605f0a01f1e0f13dff54d6a39b4c2cda5bc4d0322f3302612eed558dfbac
+plato,33,Arroz con pollo,fotos/plato33.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15350,a95d0f3abaf78af02c4718304703b83744b5b508d3a0e3b6358e9c1c166a1946
+plato,34,Trucha al horno,fotos/plato34.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18920,3931c27b1258938de11807a8f40bb5c138f1af15d6f871d307b7399fc0882922
+plato,35,Merluza al tomate,fotos/plato35.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18852,b06703d0f3a36f259bee83bf3085cbad66ea92b1bb8f3fc99a6dc039e9886ba9
+plato,36,Salmón con brócoli,fotos/plato36.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19170,66b1ebb06ec6fc0df7256944096baef47ee7745465111643bcd506eb464abfe2
+plato,37,Berenjenas gratinadas,fotos/plato37.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17684,e76a2ae9dc32c0abc4422e72d033d82286c2e0ed15f3b5ba502f21031fefdab7
+plato,38,Tortilla de acelga,fotos/plato38.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17718,e5e7a8b0f00171769f1fba3cc725bda7e72926cdc897f6ec382d865a552ade53
+plato,39,Pimientos con cuscús,fotos/plato39.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17466,a3d663b2531fb694d38aa8d5d11083499605d680b1102acd1144235f41e369d0
+plato,40,Salteado de vainitas,fotos/plato40.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15026,b094e8087baba6322b0c4d6e57eabf9438cee64b0674a8eb8f2092f44824b055
+plato,41,Papas con ají y queso,fotos/plato41.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14190,dbe7195d8c65a1bd0ee742288f8c6982a269ace99b6e00be29bd3d18fd5e1b73
+plato,42,Choclo con queso y llajua,fotos/plato42.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18174,806f3f9b6800019d4e09d856aa8d11e2ca0c249356f8a35b82398e929006454d
+plato,43,Pesque de quinua,fotos/plato43.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",20008,ad665bc8e28429623d0d87bdbc54474f15b09b56ac3148e8fe2876e7e1192cde
+plato,44,Silpancho sencillo,fotos/plato44.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",20120,1278d0935d623dcdc896ab15d48d08038d7a04b863bea286ec1a2d1027231f81
+plato,45,Phiri de harina de maíz,fotos/plato45.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16670,be06a0d561988a1580f4ce29d1ec3dfd995b6bbf2d04371b1c5745d8a8b72c2e
+plato,46,Hummus de limón,fotos/plato46.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18756,89229065d651526178c8de8d5b0861544fc12c2d36f93690e3757000861b11df
+plato,47,Shakshuka sencilla,fotos/plato47.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18604,17b7ca42859215b139900d792dc6a5aacb6fdc10655196e5ba462b0922f5a5cb
+plato,48,Risotto de hongos,fotos/plato48.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19818,60c4982cd095a08fa8b967e7f6ea22d65512bcddcd6c94f60938bcdbc6c49cfe
+plato,49,Tabulé de cuscús,fotos/plato49.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16274,d6cbf1cf1e67f0e0ed11c17fda4412cf1695a1fcb461ba0ccd3b56dd826b467e
+plato,50,Arroz con leche,fotos/plato50.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9406,aa1631836ecd242360b209f9faad14d1fe7f9f53dadb0a0fa26e3cd733b0a50f
+plato,51,Peras a la naranja,fotos/plato51.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",10416,bbe83298b30455d1d48c5051b8e1c6976e6bb14c3fcb14ead0c0c8d469ad9b9b
+plato,52,Plátano caramelizado,fotos/plato52.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18378,a183e01ac90a41652167c4807f38c7c0736be210f446c84a7ca549565b53ea68
+plato,53,Pudín de chía y coco,fotos/plato53.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16274,799ce1fec0903c33eb41f22381d776d2c3144788815e4a56256786c5ad770052
+plato,54,Manzanas al horno,fotos/plato54.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13790,a07a6c94e0f428601331395088f8044797bd593f3487ef3ea0dcb505e081e607
+plato,55,Pipocas caseras,fotos/plato55.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17942,d8daf02608dc52cf3addc07632c58150b251dd54ca5e12a77fdd14c413154bf9
+plato,56,Guacamole fresco,fotos/plato56.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17708,582f023df319fe3c61fa851fe1ad51d0a49b34b275c5ecf10b0053b7c74629ee
+plato,57,Bastones de camote,fotos/plato57.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17748,297f75701f0e32be9b9f2bdeed60bd1561af7421191543ee37e0d65aff7528ef
+plato,58,Champiñones rellenos,fotos/plato58.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18146,994530ab98be4e4a1c87b0d36762eb380c2bf2c17a4fad27b675c910fda296dd
+plato,59,Revuelto de zapallito,fotos/plato59.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17024,dbdd7c0ff72d64dde8feb845df6bab2dd0e250af8cc9fe6cd892c12335e0b996
+plato,60,Quinua con pollo y palta,fotos/plato60.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19290,dfd46a5ab41fa42bc8c616eda76e80fe37700726060e4b92467582ed59f9cc7d
+plato,61,Majadito de charque,fotos/plato61.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18254,a07f57815624e50c4339b70a89e03e4d3f4dc2bd7a2ef534fe821db0e209267e
+plato,62,Masaco de yuca,fotos/plato62.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16828,1de619eb1f7f34d035a8d5ae1e8ced0831d1df1919c6e9949c783297f006d6bb
+plato,63,Sonso al horno,fotos/plato63.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14880,ec5c0443f1fbff22590ec58f936625545f96678556f3b1ec394432d615d9b578
+plato,64,Cuñapé,fotos/plato64.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13146,4588d604d7b41060f059d8a2d311cb7f2204085f46f6cf3bdbc608a5ba1a4a22
+plato,65,Humintas al horno,fotos/plato65.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14824,0e0abda568782242253bc62aee47ccb54e6dcc1001b0c77e6b68401e3aedef6d
+plato,66,Sajta de pollo,fotos/plato66.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16738,cea44e1d8bb9bdf4707b29a486de368f966fce943ad02214bbce8e177dbe1cd8
+plato,67,Picante de lengua,fotos/plato67.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17874,3584ce6157fd9e0c55dbaec970fbc8ff2842d0313ff63e6913407380bbcea8e5
+plato,68,Saice tarijeño,fotos/plato68.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19710,7195a9eb0bbdd32bd68540314a594faeafa7b0afc7f0553e0b0ed9d57b247762
+plato,69,Pique macho,fotos/plato69.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18618,06a892e6abb66c2ab272e331ba01d4c35a796cf27ea0133c6214e294bc61f34f
+plato,70,Fricasé paceño,fotos/plato70.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16812,5ee37dedf8bbe4e1f473c594fd79f0a3bd50f27398e78ec60fc2983a3f60d7c2
+plato,71,Plato paceño,fotos/plato71.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12512,ad3279dc6b886f2c4ec254cb61a27fd77e4836a9ec8232dcf9f68b9f5bb640d6
+plato,72,Chairo,fotos/plato72.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15444,9a3f53c50a1af7a68653f7919ba552142a9745cc54b2005f1347f098f3d7e205
+plato,73,Jakonta,fotos/plato73.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13318,c718e39b60c3a4a781b8e0573698b737e9f96bddf9a76ec1f9c55d24b187c3cc
+plato,74,Ají de papalisa,fotos/plato74.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15446,690628564f0b42b52df6b5a413c5e1253856a4bf26c75a1762168878e95b43b0
+plato,75,Chorrellana de hígado,fotos/plato75.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16982,103e389dc25ab461352c8163d05fed34f58bb01730d95502bc3f1d6c39cd96f3
+plato,76,Ají de carne en tiras,fotos/plato76.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19080,a22fddad0ee234e652baec2d764fc89aaf132cb6e042b597d062890cf9f23bee
+plato,77,Arroz con queso chaqueño,fotos/plato77.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14486,541a9e8e4b3a88d60269e8854d1148f91640d16e2421ef315b087052737af8c5
+plato,78,Locro de gallina,fotos/plato78.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16224,03b5a03612be43eb0c09e68a7cd5aa326ecf3d31efb3c1ceb8acf153a86133ca
+plato,79,Wallake de pescado,fotos/plato79.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18778,e04dcc51990b156c12902f111ce8efcb8400334f806eb8ac1de3d699812a2f16
+plato,80,Pejerrey frito del lago,fotos/plato80.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17994,89d263eb711b0296ce0e3d2ed82fc6c438b4b7fc843dc8e2e6a5d7c4d69a90d0
+plato,81,Soltero de habas,fotos/plato81.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17502,5996f1cd75099eb5722963bcb55737f45c58ba911440251c99b0f3f2a067c430
+plato,82,Queso humacha,fotos/plato82.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17608,60af9df28c3bad194a51cf35ba8ebeb8bd0f5c59ea67c7a398ee58a5bf493afd
+plato,83,Lagua de maíz,fotos/plato83.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14088,d6d1c9d0886c2709e380525c70be350806d8ad0a613fcdf5dcc4dbc34ab8436a
+plato,84,Sopa de trigo,fotos/plato84.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17570,58d942b38c21948f4185960734bafdae93b9801cff285885a247a443a2338d4d
+plato,85,Chanka de pollo,fotos/plato85.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17834,b629c137ce5939161917af06be22fa44ce317291e9dccf93eaaef5cb6afc44df
+plato,86,Anticuchos de res caseros,fotos/plato86.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19032,1d236dead820af0a354e154decec298ce6d5c0eba749fd42ea01f9c6544e8a94
+plato,87,Chicharrón de cerdo,fotos/plato87.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19158,919aff45db6dad5367009f7e3155e1ffbdfd0517dd2a4d8759caee0e16ed7283
+plato,88,Keperí al horno,fotos/plato88.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18448,88fd7db3be01eeed356eb3af3d3e979c1223c2ac19c9384a069f999d6a02e515
+plato,89,Pastel de quinua,fotos/plato89.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15996,7dda8e5d4f66ed59aaad84861f7acdeff166f5751bfb45a88b364656ba238796
+plato,90,Tawa tawas,fotos/plato90.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17860,48bab5f492c2b8ebf5e03dc392aec224fb1ace9c4af9076f156fefb843ada17f
+plato,91,Rosquetes caseros,fotos/plato91.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19736,13dd50169f157fb55bdc6908e89fdfe82c2b845db0c8ceffc5a2aadcf057e7a1
+plato,92,Empanadas de queso,fotos/plato92.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15254,973f02cbc5fb039a661347c9ac2196952bb356080630e91c1ae29784561670ea
+plato,93,Api morado,fotos/plato93.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13896,a9dbd370e49c6eebb7b5742237eb795678c23f4d12303df9fd4cae80fd81dd20
+plato,94,Mocochinchi,fotos/plato94.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",9856,ac02958d8d9d1edbd0c19cdba451296cdc6f7b64dd861a25db3f8401bc35b9cb
+plato,95,Somó cruceño,fotos/plato95.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",4466,df231457ad81468c2b8c4e81a1d7936f42eee66e291c3de40dcd8bcdb9c50e8b
+plato,96,Batido de papaya,fotos/plato96.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13324,4b82e6028cf7b34cee0134030ab86b19b35adcbff6fcd55239e9ab3883891e05
+plato,97,Muesli suizo,fotos/plato97.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18610,a241b1ba3ee329eaf242972fb44f9687e468ac1c1ca8186029195a40198dcdbc
+plato,98,Crepes de ricota,fotos/plato98.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17324,d2b68afb70abd437727932aacb44deff3ce31571b65832ebbb55dc3c0933f0b2
+plato,99,Huevos en nido de papa,fotos/plato99.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18656,18b9879df161cc7a0ad8c0d549fd42460a4f38ed29ae37f645bf7feb60974b0e
+plato,100,Arepas de maíz,fotos/plato100.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16114,d6f9c75905ced2f797cb56a58b015040ca65d349b0d3f46fd1c9503b30e46ba6
+plato,101,Gachas de amaranto,fotos/plato101.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16948,5f9b4adc8722bdeb1da6db04ebc71593a651848a8566b637f441d11d7b81c11d
+plato,102,Pan plano de sartén,fotos/plato102.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17702,37cfd136b23e02237ad36736fe10a4af21b1c35ea84d5f9921ce6324ff4a4401
+plato,103,Huevos a la copa de tomate,fotos/plato103.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14410,e6751004b2472e1b2056f0eb87f0aab73bb0ad0f368f835b6173870d124dc677
+plato,104,Granola de semillas,fotos/plato104.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",20938,eb5c3b5adbfea0a3991b468b3ad53e420d87861c8f54810db05d22e2137739df
+plato,105,Tazón de mango,fotos/plato105.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12384,88d16822b02dc051f6e296e7b69ceb41c6a5cade9b6c2478cdccde2aa903fe45
+plato,106,Café de cebada con leche,fotos/plato106.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17118,c6d7d346eb412f266b14a8abb178adde2be987f74d3d4e15d8b6c745824ca736
+plato,107,Tortilla de jamón enrollada,fotos/plato107.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14798,a3f865efa6d75dda7b5711017b3481110dce16adde5712b9e760c677539f693f
+plato,108,Tostadas de camote,fotos/plato108.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18034,914a7eb752923234a75ed36dc2e1b7880f9ad0388b7b596b58d9255875c6a92f
+plato,109,Porridge de cañahua,fotos/plato109.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17686,de2f371196f9d0fe93a093c51aca7f276e00ae7ab3107690dcce1745a60b3e17
+plato,110,Bizcocho de naranja,fotos/plato110.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15740,e0594703524279fe8c9526385b905b736a8c6f6285e311982f25c36e88632e9d
+plato,111,Hash de pavo,fotos/plato111.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17670,4b8674503b3c1a585127795ec5719f20276ab6a2aad499b4d8d3b6486e8280d7
+plato,112,Requesón con higos,fotos/plato112.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17438,33c1e074d57b30f9c445da8530ab4d0caf4a83c0314fd0bd651d89e37ac74027
+plato,113,Pan de plátano integral,fotos/plato113.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18992,f6be0ccad2c18c9f13f0b1f2e2787639fd9dc797f415d2d357dd35f3dfccf33c
+plato,114,Muffins salados de brócoli,fotos/plato114.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16786,4baebe5c057b82ff95e1e20d9b50525628f700732e5a4312056cd6fce6be0473
+plato,115,Atole de arroz,fotos/plato115.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14456,df87ab7c79b69f0d07594093dcd38138e28e5bf8ca7e389f5aff6df17d2a6869
+plato,116,Lasaña de carne,fotos/plato116.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17806,b0447cfe10c3d24f91e79413b39a6ef6e0c3a7ae1762ce58014b5ead3f9b6469
+plato,117,Pastel de papa,fotos/plato117.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14460,6d76bfe5a7acbc7e402b24ce17c9b29c8f318d626c8cdfbfa45f072ffaa3b91b
+plato,118,Arroz marinero,fotos/plato118.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18144,5d076fd25a9a3152c985e233fce39eb8979ca6a6c61d82909f785173f9dd058b
+plato,119,Guiso de frejol negro,fotos/plato119.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18466,d99bd0c856acfd6f67c95e01c261364a284e0f70d4b8135f0b28099114c56e0e
+plato,120,Pavo relleno de acelga,fotos/plato120.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16876,da1ad5a713957e03fe58517c4b2a40cc810325a0a47fbcaff56efa21445528c6
+plato,121,Chuletón con puré de zapallo,fotos/plato121.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19076,2e4f04b27de68eca175d3c9f235e9761d4de32eefceaf43d587c7ebccf54c9ac
+plato,122,Trigo salteado con hongos,fotos/plato122.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18374,1c6a84308c6c97a4b612bc8d4de728b5cf94b3eaf3954eeb10c99a6600b1d76f
+plato,123,Pescado en papillote,fotos/plato123.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18660,f90da8b4898b6bbe8ba8f471f00b64dfa3b1a7d38bbdf2778adf50b0e1db30d1
+plato,124,Pollo en salsa de mango,fotos/plato124.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14042,7c8b47831141e8096c1e7e70179c944154641fceae490c80be6bbea1f9ab742c
+plato,125,Canelones de espinaca,fotos/plato125.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18462,26ab6006a9f61e859125827448d175fb6720aa87611443b91c0b05fc132a989e
+plato,126,Lentejas con chorizo,fotos/plato126.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17590,6a64eeefdc16608e0c2bf435d30f0f23137874042c17b368cffbff7b0feaace9
+plato,127,Hamburguesas de quinua roja,fotos/plato127.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18500,46223e729f804a8036647278517eac0981fdf57261cd266fe2706989cc096ce3
+plato,128,Fideos con camarones,fotos/plato128.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17214,0d3fbdcdb0bf253eaf79a490a251c1dc6f29e9007696e01d891634f496f6854c
+plato,129,Asado de tira,fotos/plato129.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17990,c3b1a77f0a89f939df95a8c455b7e32877d1eef170665f676174bada8ad7add4
+plato,130,Ñoquis con queso azul,fotos/plato130.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11446,c9eea27cb4dd1227df0cf4dc9bebed35fa56759bf41364c4377210ebc804baf5
+plato,131,Berenjena rellena de carne,fotos/plato131.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19664,f92acf40e81d600ad332ff0c5fcb2ea4d153b08191b875fa4717783522824508
+plato,132,Malaya de falda al horno,fotos/plato132.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17858,4c97d467c9e27d0c03bbc2e941b3274dec91acb4dfb56064be2bef1ea9b7122a
+plato,133,Polenta con ragú,fotos/plato133.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17316,6e8a0ca4d2a0e3209204fa1dec7cc7cc097411092a3ee9cb6b6716ae89e0e95f
+plato,134,Brochetas de cerdo y piña,fotos/plato134.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14754,7b3558964ad991733d50e9aeab0cd89b60b1937102f1f6fae9aa5a96d695705f
+plato,135,Arvejas partidas con costilla,fotos/plato135.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17348,4247e92df0b08f32338297ab55df9712674f3e15a1211a64271488ee1290cded
+plato,136,Ravioles con mantequilla de hierbas,fotos/plato136.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15054,d80577668ff7406776f44d3cea398a798900839f4cf7eaaaed7e842c2feed3f8
+plato,137,Croquetas de pescado,fotos/plato137.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15864,6704f6f1b8e2326bf12baa0e8e3886026cf440bc4c948f8455a5221ba76f6933
+plato,138,Quinua con habas y quesillo,fotos/plato138.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18318,adaccdfc8a7039632077249b7b3254163ed089629ef3027c0775625b6a1165ec
+plato,139,Pollo crujiente de avena,fotos/plato139.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18562,17183d8d638c7fc7c2164de56d8e07d1a725d8385eff8f23187e348419dbf090
+plato,140,Cebada cremosa al puerro,fotos/plato140.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13876,b3340ef5ac26d609ee62eeeaadec2169342e9dda7539d20fcd9669b74f095eac
+plato,141,Sopa de cebolla,fotos/plato141.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18360,273b4128dbb4711143054743d40b8f8fb47df385d177dc3d025c4d8cba13e176
+plato,142,Vichyssoise,fotos/plato142.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",7584,aa6830bf559af16a6430564b113c76dbdc087b95caef474b3e6cb83e63c6e39a
+plato,143,Rollitos de lechuga y pollo,fotos/plato143.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16748,3c84422a0be494c53fd2c9aae10ba16c8becacd6e6ddf9842fc2ced2510c694c
+plato,144,Calabacines con huevo,fotos/plato144.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17124,bda79fe582ff9d46996b1380072cb69c85bf763894ae66f7b255872138b4d99c
+plato,145,Tomates rellenos fríos,fotos/plato145.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14938,d301f32cad8e687f2a39933a8bfee854275c04e36330623a1e0a2f6311f34680
+plato,146,Sopa de huevo en hebras,fotos/plato146.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15260,44038a8a713db021f2de92de6d97bc7edaa2e7d84aa7e1ebb31e83ee125e11f3
+plato,147,Tarta de puerros,fotos/plato147.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19796,8949301bbf34785f9b462ff07b197892b8af29b6a42a1099c0dfd122d733dce6
+plato,148,Champiñones al ajillo,fotos/plato148.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16708,bd514a51f7361c52181ca8b2ee5b3ddeb26bbc49d611a52763b5717b88f1f069
+plato,149,Coliflor con bechamel,fotos/plato149.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14430,dc238f7b41e92d9a0e3adb1e37d4a9e6ea3a7f9502c8c7eb8eb3f1d26fa1e83e
+plato,150,Ensalada tibia de papalisa,fotos/plato150.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15998,37c99e3dcfda64f6fb1a6d23a374c1f17af6d695039bcdf7cedbf2f1bba497cb
+plato,151,Puré de arveja y menta,fotos/plato151.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13728,49f8ed98cfd24bc957f35bac0099c0c96204063c326577b1176546e9c82eb69a
+plato,152,Tortitas de choclo,fotos/plato152.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16346,150e8abc748b42e8b3eded942c069c9defe20ceb9725713d0f77bf5e3194ffee
+plato,153,Botes de pepino,fotos/plato153.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14228,a1bdd4ba172a1298d5741a27d7483b7aa6675069ecf0ff505db317a0e2fe543d
+plato,154,Consomé de verduras,fotos/plato154.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12066,45eb1f0b749eaff83efbee447c2dfb575859f14c6fd389dca30022e1ebee68a2
+plato,155,Frittata de pimientos,fotos/plato155.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17292,199d95250ae30099990b88db49cc7d5f304f20bde10dac3f74cadf174ac8f610
+plato,156,Pizza de sartén,fotos/plato156.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18162,7ca59a0f2a66b2d65d79378f6b3045de136d523247b249281fd1d4d3459d1410
+plato,157,Crema de remolacha,fotos/plato157.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13968,36f86707773bf13505adafe5db9e0c14879b0e2aff44f60ca90516a1004df0a6
+plato,158,Sopa de conchitas,fotos/plato158.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13088,04d80344ce3a4f99739c7e0828f20a7cae74097d510e4d94d4129bda93eee8d1
+plato,159,Ensalada caprese,fotos/plato159.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16516,47db73fe19b707cddcd020ec46e73abb23419d9f578b09fb4b714ac872dcae73
+plato,160,Puré de yuca al ajo,fotos/plato160.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",11938,f072b4f2ccd11666f5479ef664cbccc04ede4a442b9cd3796d3c8b6b447ba9b9
+plato,161,Bowl de salmón y arroz integral,fotos/plato161.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18794,2663b5371b4cce06b4370066f3a3bceb92d40f2cd074834ac8a0ee175a6d9306
+plato,162,Ensalada de lenteja negra,fotos/plato162.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17658,19f28b7d4fa77eda684b672d4bb0fd0898b919b8d4554a518c035880cfbe4358
+plato,163,Batido verde,fotos/plato163.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17866,2a6296a2edde2854c39d7831385971d978ff26f043b0894dcaf9ff7f071b9588
+plato,164,Pera con berros y queso azul,fotos/plato164.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15884,43d0954f4e16c481058b519adf63b7319ffadec1c253013d7e3743667ef188f9
+plato,165,Tabulé de trigo bulgur,fotos/plato165.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18030,9acb0d35ae22ab0bfae336e1d89206acd63dc38ba637dfa684686de95d17b0e9
+plato,166,Rollos de acelga,fotos/plato166.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15404,70123c4a65ed5b60e0772c72b383b06b7e3aaf4526237d0260531f2cf77844e5
+plato,167,Palta rellena de camarón,fotos/plato167.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",12664,b255ce6d4a5e15f92b104b1d46f79d78bd5b7e4613c7541b888704e90635d48b
+plato,168,Ensalada de col morada,fotos/plato168.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17920,d779f986d8377fad9b1ceb0829d20b4a6ea404ce7b10ab25cc5edd1c44c3fba5
+plato,169,Garbanzos crujientes,fotos/plato169.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17226,65dedb73fa1b29653237587a76042546c880852dda1c6f53792ca0817113135b
+plato,170,Sopa de avena y espinaca,fotos/plato170.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14162,5770800d864cd7a599024db0a709172282b827d092194d8d62ad4132d8e11b80
+plato,171,Ensalada de cañahua,fotos/plato171.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19078,89e9d6c6b1e0082d820dd37c3f3553ea3367f16744d326b0d6cc341d5f29aa3f
+plato,172,Merluza sobre espinaca,fotos/plato172.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15422,e78051b9847e8065355e072100db7adbfafa31c01a8afd987185227f44b5bbfc
+plato,173,Bocados de avena y manzana,fotos/plato173.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15600,cc858a92ae1a5723f0b8326cf65b45d3188765c006ef020495601621dd0b1a1e
+plato,174,Carpaccio de zapallito,fotos/plato174.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15352,cdf0b92a92383c97b17611bb230c0a74c56a81e0b9c918a586eac2f8e5717680
+plato,175,Tazón de pollo y coliflor,fotos/plato175.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17568,ef84889ce08d31d86d4882592a2522db87a4075951b59f4c55b4735fc4ef3330
+plato,176,Gnocchi alla sorrentina,fotos/plato176.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17164,f138918d6ac1488bb3aebeaa6d4ea8deaa4e55bf41d8bd85d30919e3708b239c
+plato,177,Ratatouille,fotos/plato177.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18874,57283a49e312eb884ab6ce27186de940994ca003b17a35e7191d9836b10c35da
+plato,178,Tortilla española,fotos/plato178.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18028,226d3d0e2a0cb728ae187933e3760d5368f784b92a42c964673cc23038411878
+plato,179,Gazpacho andaluz,fotos/plato179.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17624,8f4d28d05cfba3bc4bdf61ffbdc39c0fa449a12ae8590751b0dc5dcfef480525
+plato,180,Fettuccine Alfredo,fotos/plato180.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",15866,fbba7215ebeb2f815b8b67096ae0402e5a3c610403a92d2cc6ab1fbbbcf53cf7
+plato,181,Dhal de coco,fotos/plato181.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18468,a5c7b9aaccd49793ad23718234b10052fd2857fb723846db5f63a5365872dbd1
+plato,182,Arroz cantonés,fotos/plato182.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18866,fc177b25298bc31ca0a0a126ce9484db013b093fc710da56fcd7aecee282077e
+plato,183,Minestrone,fotos/plato183.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19772,327fb5c94d7e9f33acd5506ea763f7ab2fac088c2d2184de81f9783515846c71
+plato,184,Ensalada griega,fotos/plato184.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18188,f9808037f0996ad29b468e531f23d76dc187621325f16a90d80c7808edc0ba95
+plato,185,Patatas bravas,fotos/plato185.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19064,24c556beeda1c453698086bedeb9ed945595d59e6038c99efd1d92328003b20c
+plato,186,Pollo glaseado a la naranja,fotos/plato186.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16980,af20f9126f2746af0a11a596c77a136ed804e54febff553af6f50a786c3cc8a4
+plato,187,Gambas al pilpil,fotos/plato187.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19746,ecc23a35e2a715061a9f4670c1938bc595796719383680b0bdde0d61c246fb4d
+plato,188,Pasta primavera,fotos/plato188.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18156,e869be6b41e6e5705b6cd264c3ff21a8e9beb95062ed0c1f1bc40cfaf706678d
+plato,189,Risotto de remolacha,fotos/plato189.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18960,9ee547bfbb6430a22872ad878029c86a36b339809123c9ae1c3342fe8c9f4c0a
+plato,190,Pescado a la puttanesca,fotos/plato190.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",17974,d507808f6d25dbc3e13f3fa9b9beda391f087b7ad2000b05efb85473be6c503c
+plato,191,Sopa francesa de pescado,fotos/plato191.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19398,25a21199463ccb8dab6cdf3e77698757a16ba87d27c6516ce7186d4fbaed75a2
+plato,192,Baba ganush,fotos/plato192.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19268,695224c5675e5d38988bfcf9cea19f665f2a3730a21fcfadf700cb16686ab689
+plato,193,Flan casero,fotos/plato193.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",8568,8467a276a64a5a4216d6825216eca9fe187af89340dbd15c861a9f5046434cbb
+plato,194,Helado de mango,fotos/plato194.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",13306,6eb7b48e8bca083f8c7a0116fc6904c82bff34d12ff1ac8351a1da1d66f883f5
+plato,195,Natilla de coco,fotos/plato195.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14160,63cdbb2725d48dd70ba695f596731e994ddfeb39c404c91ce27e15ca056c2c8d
+plato,196,Crumble de durazno,fotos/plato196.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",20492,4bd0aaf3edc6e1c1652f6045e44347b3e74f483f8f8d40ae138d1dcbe3fa85e7
+plato,197,Mousse de maracuyá,fotos/plato197.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",14024,cd572ee8b8ad3806f694c919f6bcdf46b2026794b2f6bf7479d962d8f552f64a
+plato,198,Chips de oca,fotos/plato198.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",18512,997e6cf535be1ba23f298ef50ec9a305cb4a51299287865ebb7698df54ffb22d
+plato,199,Bolitas de queso y sésamo,fotos/plato199.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",19362,4da1761da03d2e2dfc454bb1dc8f8cbe03eeb5e87d2db596e06e8569f72845fc
+plato,200,Dip de palmito,fotos/plato200.webp,OpenAI ImageGen,"Ilustración del proyecto, ver FOTOS.md",16444,726fe34a6a1c1f283bf2f9e82b604756f491a799e6f826609e3a3c86747a1aea

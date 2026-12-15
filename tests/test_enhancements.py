@@ -85,10 +85,15 @@ def test_ampliacion(beta):
         assert db.execute("PRAGMA integrity_check").fetchone()[0]=="ok"
         assert not db.execute("PRAGMA foreign_key_check").fetchall()
         filas=list(auditar(db))
-        for tipo,n,minimo in [("plato",200,50),("producto",686,171)]:
+        from pathlib import Path
+        from hashlib import sha256
+        for tipo,n in [("plato",200),("producto",686)]:
             grupo=[x for x in filas if x[0]==tipo]
             assert len(grupo)==n
-            assert sum(bool(x[3]) for x in grupo)>=minimo
+            assert all(x[3] for x in grupo)
+        hashes = {sha256((Path("nouri/static")/ruta).read_bytes()).digest()
+                  for _,_,_,ruta in filas}
+        assert len(hashes)==886
 
 
 def test_migracion_v7(tmp_path):

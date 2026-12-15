@@ -131,7 +131,11 @@ def buscar(filtros, inventario=False, limite=12, tienda=False, gestion=False):
 def presentar(fila):
     p = dict(fila)
     p["opciones"] = opciones(p["unidad_base"], p["subcategoria"])
-    p["imagen"] = p["foto_local"] or FOTOS_SKU.get(p["sku"]) or FOTOS_ID.get(p["id"])
+    foto = p["foto_local"]
+    # Las dos fichas de marca heredaban la foto de su ingrediente genérico.
+    if (p["sku"], foto) in {("NOU-PIL-1L", "e0.webp"), ("NOU-COLA-2L", "e5.webp")}:
+        foto = FOTOS_ID.get(p["id"], foto)
+    p["imagen"] = foto or FOTOS_ID.get(p["id"]) or FOTOS_SKU.get(p["sku"])
     if p["foto"] >= 0 and (not p["imagen"] and p["id"] == p["producto_id"]
                           or p.get("envase") == BASE[p["unidad_base"]]):
         p["imagen"] = f"p{p['foto']}.webp"
