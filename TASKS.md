@@ -1,5 +1,14 @@
 # Tareas de Nouri
 
+## Actualización final
+
+- [x] Períodos, tarifas, renovación, planificación asistida y compra económica.
+- [x] Cancelación transaccional, historial y bandeja por cuenta.
+- [x] Arranque, worker v3, migración del recetario y auditoría local.
+- [ ] Completar y verificar visualmente las fotografías restantes.
+- [ ] Validar cuota remota, dispositivos físicos, revisión humana y despliegue.
+
+
 ## Seguimiento de la beta local
 
 - [x] F401–406 · Copia, recuentos, propietario reservado, esquema v5, índices y validación de integridad.

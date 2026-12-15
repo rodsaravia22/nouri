@@ -1,5 +1,14 @@
 # Nouri
 
+## Actualización v8 · Nouri Plus
+
+Consulta [actualización segura en PythonAnywhere](DEPLOY.md) antes de iniciar sobre una instalación previa. Esta versión conserva las 686 fichas iniciales y amplía el recetario a 200. Prevalece sobre las cifras históricas de las fases anteriores.
+
+Desde Inicio o Mi perfil abre Nouri Plus para activar la prueba única de siete días o simular una suscripción de USD 4 por mes. Envío Normal Bs 15 y Plus Bs 5. Sin tarjetas ni pagos reales. En Mis pedidos abre el seguimiento para cancelar antes de la salida. La campana reúne los avisos internos.
+
+[Resultados y cobertura](VALIDATION.md) · [Configuración PWA](PWA.md)
+
+
 **Tu mercado, tu cocina, tu tiempo.**
 
 Proyecto final universitario de Programación I para Bolivia. Nouri propone conectar la despensa de un hogar con la elección de recetas, la planificación de comidas y la compra simulada de los ingredientes faltantes.

@@ -1,5 +1,12 @@
 # Instalación de Nouri
 
+## Worker v3
+
+Los recursos públicos se renuevan al sustituir el worker. El registro usa updateViaCache none y el worker da prioridad a la red. La pantalla inicial se activa una vez por pestaña y desaparece al cargar el documento, con salida de seguridad y movimiento reducido.
+
+La campana ofrece avisos internos al consultar Nouri. No hay Web Push externo. El [proxy del plan gratuito](https://help.pythonanywhere.com/pages/403ForbiddenError/) limita conexiones salientes. No se verificó el acceso a todos los servicios de entrega de los navegadores ni se configuraron claves de envío. [iOS requiere una web instalada en Inicio para Web Push](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/). No se solicitan permisos de notificación.
+
+
 En Chrome de escritorio abre http://127.0.0.1:5054 y busca Instalar Nouri en la barra de direcciones o en el menú. En Mi perfil aparece el botón cuando el navegador ofrece la instalación.
 
 Para teléfonos necesitas una URL HTTPS accesible con un certificado válido. La dirección de bucle local del ordenador no funciona desde otro dispositivo. No expongas el servidor de desarrollo.

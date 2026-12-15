@@ -1,5 +1,15 @@
 # Especificación de Nouri · v1.0.0 propuesta
 
+## Requisitos v8
+
+- RF33. Prueba optativa única de siete días por cuenta y plan mensual simulado de USD 4. Cancelar renovación mantiene beneficios hasta fin del período. Calcular Bs 5 con Plus vigente y Bs 15 en otro caso. El histórico conserva la tarifa confirmada.
+- RF34. Plus puede completar huecos del mes sin sustituir comidas elegidas, recibir una sugerencia según saldos y priorizar coste total de envases. Mantener el calendario manual anterior.
+- RF35. Solo el titular puede cancelar antes de la salida. Una cancelación conserva la fecha, detiene hitos y excluye recepción y ventas.
+- RF36. Bandeja por titular con lectura individual y conjunta. Eventos de pedido únicos por paso. Plus avisa de saldo bajo (hasta 100 g, 100 ml o una unidad), agotamiento, faltantes y fin de período. No inferir caducidad sin fechas.
+- RF37. 200 recetas distintas con ingredientes vinculados. Mostrar kcal orientativas solo con factores para todos los ingredientes. La aceptación fotográfica completa exige comprobar 686 fichas y 200 platos individualmente, todavía pendiente.
+- RNF18. Migración transaccional desde v7 con respaldo, integridad y reintento seguro. Arranque por sesión de pestaña, movimiento reducido y caché pública sin datos personales.
+
+
 ## Contrato de aceptación de la beta
 
 | Requisitos | Resultado exigible |

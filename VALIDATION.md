@@ -1,5 +1,19 @@
 # Validación de Nouri
 
+## Actualización v8 · 14 de diciembre de 2026
+
+101 pruebas aprobadas, 0 fallidas en 86,31 segundos en Windows. Se cargó SQLite 3.37.2 en el proceso antes de importar sqlite3 y ejecutar pytest -q --tb=short. Se conservaron los 96 casos anteriores con expectativas actualizadas de versión, tarifa y recuento. Cinco casos nuevos verifican períodos y precios, cancelación y aislamiento de avisos, mes automático y saldos, auditoría de archivos y reversión y reintento de v8. Se corrigió un fallo al seleccionar un día ya ocupado y se dejó el avance previo a la recepción en la misma transacción.
+
+Chrome local con datos ficticios completó registro, prueba Plus, despensa, plan, compra, cancelación, lectura de avisos, desconexión y acceso administrativo. Se midió el ancho del documento entre 320 y 1920 px sin detectar desbordamiento. [Planes](docs/mejoras/planes-390.jpg) · [Cancelación](docs/mejoras/cancelado-390.jpg) · [Avisos](docs/mejoras/avisos-390.jpg).
+
+### Reproducir la auditoría
+
+Desde la raíz ejecutar `python -m tools.auditar` para obtener CSV de tipo, ID, nombre y ruta con una base temporal. Ruta vacía indica falta de archivo. Se valida la firma RIFF/WebP y la existencia, no la composición visual. De 686 fichas, 171 tienen imagen asignada y 515 quedan pendientes. De 200 recetas, 50 tienen foto del plato y 150 no. Las fotos de ingredientes y las imágenes de portada anteriores no cuentan como nuevos platos. Hay 188 recetas con estimación energética aproximada basada en pesos y piezas, sin validación nutricional. La distribución por categoría es aproximada y conserva las categorías originales.
+
+Los 75 WebP nuevos son ilustraciones generadas con OpenAI ImageGen para Nouri, sin fuentes externas de terceros. Tres láminas ordenadas por filas según las recetas 1–25 y 26–50 y los productos 142–166. Para procesar una lámina propia de 5×5 con Sharp disponible en el entorno de preparación, usar `node tools/fotos.cjs lamina.png plato 1`, cambiar el inicio a 26 para la segunda o usar `producto 142` para la tercera. La herramienta evita sobrescrituras. Verificar manualmente la correspondencia antes de añadir archivos. No certificamos las marcas ni la coincidencia individual de todas las imágenes heredadas. Recursos estáticos totales 12 851 064 bytes.
+
+La v8 se ensayó con bases temporales. No se modificó producción. No se verificaron cuota remota ni teléfonos físicos. Sin caducidad de alimentos en el esquema actual. Las alertas se calculan con actividad en la aplicación y no hay envío en segundo plano.
+
 ## Revisión final · 14 de diciembre de 2026
 
 **95 aprobadas, 0 fallidas en 103,35 s** con `.venv\Scripts\python.exe -m pytest -q --tb=short`. Se añadió una prueba de la entrada wsgi.py con variables temporales, rechazo de secreto ausente, HTTP y host ajeno, reinicio sobre la misma ruta y recuentos de 686 fichas y 60 recetas. La prueba reveló una redirección en vez de rechazo al dominio ajeno. Se corrigió y repitió satisfactoriamente.
