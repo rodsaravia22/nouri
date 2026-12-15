@@ -30,10 +30,16 @@
 <details {% if not lugares %}open{% endif %}><summary>Agregar dirección</summary>{{ formulario({}) }}</details>
 </section>
 </div>
+{% include 'push.html' %}
 <section class="card bloque instalacion"><h2>Nouri en tu teléfono</h2>
 <p>En Android, abre el menú de Chrome y selecciona Instalar aplicación o Añadir a pantalla de inicio. En iPhone, abre Compartir en Safari y toca Añadir a pantalla de inicio. Activa Abrir como app web si aparece.</p>
 <small>Necesitas conexión para consultar y guardar datos. Usa HTTPS en tu teléfono.</small>
 <button class="btn" type="button" hidden id="instalar">Instalar Nouri</button></section>
+<details class="card bloque"><summary>Solicitudes sobre mis datos</summary>
+<form action="/datos/solicitar" method="post" class="cuenta">{{ token() }}
+<p>La solicitud se revisa manualmente. Tus datos se conservan mientras se procesa.</p>
+<button class="link" name="tipo" value="exportacion">Solicitar exportación</button>
+<button class="link" name="tipo" value="eliminacion">Solicitar eliminación</button></form></details>
 {% endblock %}
 {% macro formulario(d) %}
 <form method="post" action="/direcciones">{{ token() }}

@@ -1,0 +1,17 @@
+{% set perfil_push = request.endpoint=='perfil.perfil' %}
+{% if perfil_push or vapid %}
+<section class="card cuenta bloque push-opciones" id="push" data-key="{{ vapid }}" data-csrf="{{ session.csrf }}" data-perfil="{{ 1 if perfil_push else 0 }}" {% if not perfil_push %}hidden{% endif %}>
+<h2>{{ 'Configuración de notificaciones' if perfil_push else 'Activa las notificaciones de Nouri' }}</h2>
+<p>Recibe avisos de tus pedidos, despensa, recetas y suscripción directamente en tu celular.</p>
+<small>En iPhone, abre Nouri desde la pantalla de inicio con iOS 16.4 o posterior.</small>
+<p role="status" id="permiso"></p>
+<button type="button" class="btn" id="activar-push" hidden>Activar notificaciones</button>
+{% if perfil_push %}
+<form id="canales">
+{% for c in canales %}<label><input type="checkbox" name="{{ c }}" {% if not preferencias or preferencias[c] %}checked{% endif %}>{{ ['Pedidos','Despensa','Planificación','Suscripción'][loop.index0] }}</label>{% endfor %}
+<button class="link">Guardar preferencias de envío</button>
+</form>
+{% else %}<button class="link" id="posponer" type="button">Ahora no</button>{% endif %}
+</section>
+<script src="/static/push.js" defer></script>
+{% endif %}

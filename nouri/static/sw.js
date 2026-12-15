@@ -1,5 +1,5 @@
-const nombre = 'nouri-publico-v3';
-const recursos = ['/static/offline.html','/static/nouri.css','/static/beta.css',
+const nombre = 'nouri-publico-v4';
+const recursos = ['/static/arranque.js?v=4','/static/pwa.js','/static/push.js','/static/offline.html','/static/nouri.css','/static/beta.css',
                   '/static/nouri-192.png','/static/nouri-512.png','/static/nouri.svg'];
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(nombre);
@@ -17,9 +17,23 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
   const pagina = req.mode === 'navigate';
-  if (!pagina && !recursos.includes(url.pathname)) return;
+  const ruta = url.pathname + url.search;
+  if (!pagina && !recursos.includes(ruta)) return;
   event.respondWith(fetch(req).catch(async () => {
     const cache = await caches.open(nombre);
-    return await cache.match(pagina ? '/static/offline.html' : url.pathname) || Response.error();
+    return await cache.match(pagina ? '/static/offline.html' : ruta) || Response.error();
   }));
+});
+self.addEventListener('push', event => {
+  const aviso = event.data?.json() || {};
+  event.waitUntil(self.registration.showNotification('Nouri', {
+    body: aviso.texto || 'Tienes una nueva notificación.',
+    icon:'/static/nouri-192.png', tag:aviso.tag, data:aviso.ruta
+  }));
+});
+self.addEventListener('notificationclick', event => {
+  const path = event.notification.data;
+  event.notification.close();
+  const destino = ['/pedidos','/despensa','/plus','/lista','/avisos'].includes(path) ? path : '/avisos';
+  event.waitUntil(clients.openWindow(new URL(destino, self.location.origin).href));
 });

@@ -1,16 +1,28 @@
 {% extends 'base.html' %}
 {% from 'tienda.html' import token with context %}
 {% block contenido %}
-<h1>Tu plan</h1>
-<section class="reloj"><small>Plan actual</small><h2>{{ 'Nouri Plus · ' ~ g.plus.tipo if g.plus else 'Nouri Normal' }}</h2>
-{% if dias %}{{ dias }} días restantes · Hasta {{ fecha_plan(g.plus.fin) }}
-<p>{{ 'Renovación automática simulada' if g.plus.renovar else 'Sin renovación' }}</p>{% endif %}</section>
-<div class="duo"><section class="card bloque"><h2>Normal · Gratis</h2><p>Envío por Bs 15. Despensa, recetas, plan manual, lista y seguimiento.</p></section>
-<form method="post" class="card cuenta bloque">{{ token() }}<h2>Nouri Plus · USD 4/mes</h2>
-<p>Envío fijo de Bs 5. Plan mensual automático, sugerencias según tu despensa, alertas y selección de compra económica.</p>
-<small>Simulación universitaria sin tarjetas ni cobros reales. La prueba termina automáticamente. Activa Plus al registrarte o desde tu perfil.</small>
-{% if not periodos %}<button class="btn" name="accion" value="prueba">Probar gratis 7 días</button>{% endif %}
-{% if not dias %}<button class="btn" name="accion" value="pagar">Suscribirme con renovación mensual</button>
-{% elif g.plus.renovar %}<button class="btn" name="accion" value="cancelar">Cancelar renovación</button>{% endif %}</form></div>
+<div class="duo membresia">
+<section class="reloj">
+<small>NOURI PLUS</small>
+<h1>Organiza tu alimentación. Simplifica tu vida.</h1>
+<p class="precio">USD 4 <small>/ mes</small></p>
+<ul>{% for item in ['686 productos disponibles','200 recetas con fotografías','Despensa inteligente','Planificación semanal y mensual','Delivery fijo de Bs 5','Recomendaciones personalizadas','Alertas de inventario y caducidad','Listas inteligentes de compras','Seguimiento de pedidos','Notificaciones inteligentes'] %}<li>{{ item }}</li>{% endfor %}</ul>
+</section>
+<form method="post" class="card cuenta bloque">{{ token() }}
+{% if g.plus and g.plus.tipo=='Prueba' %}
+<h2>Prueba gratuita activa</h2>
+<strong>{{ horas//24 }} días y {{ horas%24 }} horas restantes</strong>
+<progress max="168" value="{{ horas }}" aria-label="Tiempo restante"></progress>
+<p>Vence el {{ fecha_plan(g.plus.fin) }}</p>
+{% elif g.plus %}<h2>Suscripción activa</h2>
+{% else %}<h2>{{ 'Tu prueba gratuita ha finalizado.' if periodos and periodos[0].tipo=='Prueba' else 'Tu suscripción ha vencido.' }}</h2>
+<p>Activa tu suscripción para seguir disfrutando de Nouri. Todos tus datos están guardados y estarán disponibles cuando reactives tu cuenta.</p>{% endif %}
+{% if pago %}<p>Desde {{ fecha_plan(pago.inicio) }} hasta {{ fecha_plan(pago.fin) }}</p>
+<p>{{ 'Renovación automática · ' ~ fecha_plan(pago.fin) if pago.renovar else 'Sin renovación' }}</p>{% endif %}
+<small>Simulación universitaria sin tarjetas ni cobros reales. La suscripción se renueva cada mes hasta que la canceles.</small>
+{% if pago %}<button class="btn" name="accion" value="{{ 'cancelar' if pago.renovar else 'renovar' }}">{{ 'Cancelar renovación' if pago.renovar else 'Activar renovación' }}</button>
+{% else %}{% if g.plus %}<p>Tu primer mes empieza al terminar la prueba.</p>{% endif %}
+<button class="btn" name="accion" value="pagar">{{ 'Activar suscripción' if g.plus else 'Reactivar mi cuenta — USD 4/mes' }}</button>{% endif %}
+<a href="/pedidos" class="link">Mis pedidos</a><a href="/perfil" class="link">Mi perfil</a></form></div>
 <h2>Historial</h2>{% for p in periodos %}<p class="card bloque">{{ p.tipo }} · {{ fecha_plan(p.inicio) }} — {{ fecha_plan(p.fin) }} · {{ 'USD 4 simulados' if p.tipo=='Plus' else 'Gratis' }}</p>{% else %}<p>Sin períodos anteriores.</p>{% endfor %}
 {% endblock %}
