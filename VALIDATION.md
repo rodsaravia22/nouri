@@ -1,5 +1,15 @@
 # Validación de Nouri
 
+## Cierre v10 · pruebas locales
+
+**112 aprobadas y 0 fallidas en 262,96 s** con Python 3.12.0, pytest y SQLite 3.37.2 en Windows. Para reproducir con esa versión de SQLite ya cargada usar `python -m pytest -q --tb=short -o tmp_path_retention_policy=failed`. Se activó esa política tras agotar espacio temporal en un intento anterior. Se ajustaron las expectativas de tarifas, arranque y esquema. La repetición completa incluye los nueve casos de tests/test_cierre.py. El último ajuste de contraste del logo se comprobó también en Chrome.
+
+- Migración de hogares con y sin prueba, período Plus previo, bloqueo al segundo exacto, solicitudes directas y perfil, renovación, cancelación, reactivación, recepción pendiente, envío de Bs 5 y rol administrativo.
+- Ensayo con WSGI y base temporal v9, respaldo, generación de clave efímera, integridad y comparación de filas con la copia. Se probaron los bloques Python de DEPLOY.md hasta la comprobación de recetas, salvo el control de permisos Unix en Windows. Auditoría con base temporal y cotejo de los 886 SHA-256 del registro. 686 fichas, 200 recetas con estimación positiva y 11 500 174 bytes asignados. Sin cambios en el catálogo fotográfico.
+- Chrome automatizado en 390 y 1366 px. Registro, inicio, perfil, Plus, despensa, mercado y recetas. Sin desbordamiento horizontal en las cinco vistas medidas. Verificación de caché v4, pantalla offline, salida del arranque, navegación sin repetir y permiso denegado simulado. [Arranque](docs/mejoras/splash390.jpg) · [Suscripción](docs/mejoras/plus390.jpg). Capturas con datos de prueba.
+- Firma VAPID y cifrado reales con clave temporal, transporte HTTP sustituido por una prueba. Se comprobaron titular, dispositivos, CSRF, restricciones de destinos, bajas, preferencias, reintentos, programación protegida y deduplicación. Dependencias verificadas con pip check y sintaxis JS con node --check.
+- Pendientes de autorización y prueba real en producción la cuota, proveedores de Web Push, ejecución periódica y recepción en dispositivos físicos. No se ha verificado entrega en Apple, Android ni Windows. Ver [PWA.md](PWA.md) y [DEPLOY.md](DEPLOY.md).
+
 ## Actualización v9 · 14 de diciembre de 2026
 
 **103 pruebas aprobadas, 0 fallidas en 259,98 segundos.** Suite completa en Windows con SQLite 3.37.2 cargado antes de importar sqlite3 y ejecutar `pytest -q --tb=short`. Se reforzó la auditoría de v8 y se añadieron dos casos para fechas por lote y energía.

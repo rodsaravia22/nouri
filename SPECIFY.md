@@ -1,12 +1,15 @@
 # Especificación de Nouri · v1.0.0 propuesta
 
-## Requisitos v8
+## Requisitos vigentes v10
 
-- RF33. Prueba optativa única de siete días por cuenta y plan mensual simulado de USD 4. Cancelar renovación mantiene beneficios hasta fin del período. Calcular Bs 5 con Plus vigente y Bs 15 en otro caso. El histórico conserva la tarifa confirmada.
+- RF33. Siete días automáticos por cuenta desde el registro. USD 4 mensuales simulados después y Bs 5 por envío nuevo. Conservar comprobantes y cancelar la renovación sin interrumpir el mes.
+- RF38. Al alcanzar el segundo de vencimiento bloquear las funciones principales incluso por URL y POST. Mantener perfil, solicitudes de datos, avisos, seguimiento, recepción, administración por rol y pago simulado. El pago anticipado respeta los días de prueba.
+- RF39. Mostrar la marca al arranque, salida automática cercana a un segundo, movimiento reducido y navegación posterior sin repetir.
+- RF40. Web Push voluntario por dispositivo, preferencias por cuenta, cola persistente, claves privadas externas, baja al salir y procesamiento sin páginas abiertas cuando exista un programador. La campana no depende de proveedores.
 - RF34. Plus puede completar huecos del mes sin sustituir comidas elegidas, recibir una sugerencia según saldos y priorizar coste total de envases. Mantener el calendario manual anterior.
 - RF35. Solo el titular puede cancelar antes de la salida. Una cancelación conserva la fecha, detiene hitos y excluye recepción y ventas.
 - RF36. Bandeja por titular con lectura individual y conjunta. Eventos de pedido únicos por paso. Plus avisa de saldo bajo (hasta 100 g, 100 ml o una unidad), agotamiento, faltantes y fin de período. No inferir caducidad sin fechas.
-- RF37. 200 recetas distintas con ingredientes vinculados. Mostrar kcal orientativas solo con factores para todos los ingredientes. La aceptación fotográfica completa exige comprobar 686 fichas y 200 platos individualmente, todavía pendiente.
+- RF37. 200 recetas distintas con ingredientes vinculados. Mostrar kcal orientativas solo con factores para todos los ingredientes. La aceptación fotográfica completa exige comprobar 686 fichas y 200 platos individualmente, ver docs/fotos.csv.
 - RNF18. Migración transaccional desde v7 con respaldo, integridad y reintento seguro. Arranque por sesión de pestaña, movimiento reducido y caché pública sin datos personales.
 
 

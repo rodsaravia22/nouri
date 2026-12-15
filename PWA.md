@@ -1,11 +1,19 @@
 # Instalación de Nouri
 
-## Worker v3
+## Worker v4
 
-Los recursos públicos se renuevan al sustituir el worker. El registro usa updateViaCache none y el worker da prioridad a la red. La pantalla inicial se activa una vez por pestaña y desaparece al cargar el documento, con salida de seguridad y movimiento reducido.
+El arranque anterior ocultaba la marca al recibir DOMContentLoaded y una marca de sessionStorage sobrevivía a aperturas en iOS. Ahora la URL inicial /?abrir=1 conserva la intención de apertura incluso al redirigir al login, luego se limpia. El CSS crítico controla la salida a los 1,06 s. Hay detección adicional de navegación standalone sin referencia. La vista de arranque es interna y comienza al recibir HTML. La pantalla nativa y las reanudaciones desde memoria dependen del sistema. La actualización del manifiesto puede tardar en instalaciones existentes.
 
-La campana ofrece avisos internos al consultar Nouri. No hay Web Push externo. El [proxy del plan gratuito](https://help.pythonanywhere.com/pages/403ForbiddenError/) limita conexiones salientes. No se verificó el acceso a todos los servicios de entrega de los navegadores ni se configuraron claves de envío. [iOS requiere una web instalada en Inicio para Web Push](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/). No se solicitan permisos de notificación.
+El worker nouri-publico-v4 elimina solo cachés públicas anteriores de Nouri. Usa red primero, página offline y lista cerrada de recursos públicos. Las vistas privadas llevan no-store y se recargan al regresar desde la caché de navegación. Las suscripciones se conservan al instalar el worker. La campana interna continúa sin VAPID. El permiso solo se pide tras pulsar Activar. Para cambiar una negativa hay que abrir los permisos del sistema. El perfil controla envío por categoría. Salir invalida todas las sesiones de la cuenta conforme al modelo existente y desvincula sus dispositivos.
 
+## Prueba física pendiente
+
+1. En [iPhone con iOS 16.4 o superior](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/) instalar en Inicio. En Android usar Chrome. En Windows repetir en Chrome y Edge con HTTPS. Cerrar y abrir desde el icono, comprobar animación, ausencia de repetición entre páginas y movimiento reducido.
+2. Registrar una cuenta de ensayo. Comprobar bienvenida, vencimiento, progreso y acceso a despensa, recetas, plan y mercado. Confirmar Bs 5, cancelar antes de la salida y completar otro pedido. En una copia local de ensayo usar las pruebas de reloj de tests/test_cierre.py para verificar bloqueo y reactivación. Nunca cambiar el reloj ni fechas de cuentas reales.
+3. En una instalación de ensayo aislada puede adelantarse el vencimiento de una cuenta recién creada ejecutando en flask shell, dentro del contexto de aplicación, `from nouri.db import conexion; db=conexion(); db.execute("UPDATE periodos SET fin=inicio+1 WHERE tipo='Prueba' AND usuario_id=(SELECT id FROM usuarios WHERE correo='movil-v10@example.test')"); db.commit()`. Usar exclusivamente una base desechable y ese correo de prueba. Tras unos segundos verificar bloqueo, perfil, recepción y reactivación por USD 4 simulados.
+4. Probar Ahora no, permiso rechazado y activación voluntaria. Generar un pedido normal con permiso concedido y el procesador activo. Verificar aviso abierto, cerrar la app y esperar preparación, bloquear pantalla y esperar el siguiente hito. Pulsar el aviso y verificar destino. Repetir tras cerrar sesión y comprobar ausencia de nuevos envíos. Verificar preferencias y segunda cuenta. El sistema operativo controla banners y modos de concentración.
+
+## Instalación
 
 En Chrome de escritorio abre http://127.0.0.1:5054 y busca Instalar Nouri en la barra de direcciones o en el menú. En Mi perfil aparece el botón cuando el navegador ofrece la instalación.
 

@@ -3,7 +3,7 @@
   "short_name": "Nouri",
   "lang": "es-BO",
   "id": "/",
-  "start_url": "/",
+  "start_url": "/?abrir=1",
   "scope": "/",
   "display": "standalone",
   "background_color": "#234D38",

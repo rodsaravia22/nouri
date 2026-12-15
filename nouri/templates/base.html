@@ -4,16 +4,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#F8F7F2">
-  <title>{{ titulo|default(activo|capitalize) }} · Nouri</title>
+  <meta name="theme-color" content="#234D38">
+  {% include 'pwa.html' %}
+<title>{{ titulo|default(activo|capitalize) }} · Nouri</title>
   <link rel="stylesheet" href="/static/nouri.css">
   <link rel="stylesheet" href="/static/beta.css">
   {% if activo in ("recetas","planificador") %}<link rel="stylesheet" href="/static/cocina.css">{% endif %}
   <script src="/static/app.js" defer></script>
   {% if activo=='mercado' or titulo=='Lista de compras' %}<link rel="stylesheet" href="/static/mercado.css">{% endif %}
-{% include 'pwa.html' %}
 </head>
 <body>
+<div id="apertura" aria-hidden="true"><strong>nouri<span>.</span></strong><i></i></div>
 {{ simbolos() }}
 <aside>
   <a class="logo" href="/">nouri<span>.</span></a>
@@ -42,6 +43,7 @@
   {% for mensaje in get_flashed_messages() %}
     <div class="aviso" role="status">{{ icon('check') }}{{ mensaje }}</div>
   {% endfor %}
+  {% if activo!='perfil' or request.endpoint!='perfil.perfil' %}{% include 'push.html' %}{% endif %}
   {% block contenido %}{% endblock %}
   <footer>Tu mercado, tu cocina, tu tiempo.</footer>
 </main>

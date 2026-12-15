@@ -8,6 +8,7 @@ from flask import Blueprint, abort, flash, g, redirect, render_template, request
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from .db import conexion
+from . import delivery
 
 bp = Blueprint("auth", __name__)
 
@@ -25,6 +26,12 @@ def identidad(nombre, correo):
             r"[\w%+\-]+(?:\.[\w%+\-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}", correo):
         raise ValueError("Revisa tu nombre y correo electrónico.")
     return nombre, correo
+
+
+def prueba(db, uid):
+    inicio = delivery.reloj()
+    db.execute("""INSERT OR IGNORE INTO periodos(usuario_id,tipo,inicio,fin)
+                  VALUES(?,'Prueba',?,?)""", (uid,inicio,inicio+7*86400))
 
 
 def iniciar(uid, version):
@@ -48,7 +55,7 @@ def acceso():
     if not g.usuario:
         if request.method != "GET" or request.endpoint == "despensa.catalogo_json":
             abort(401)
-        return redirect("/login")
+        return redirect("/login?abrir=1" if "abrir" in request.args else "/login")
     if request.blueprint == "admin" and g.usuario["rol"] != "admin":
         abort(403)
 
@@ -80,7 +87,9 @@ def registro():
             with db:
                 uid = db.execute("INSERT INTO usuarios(nombre,correo,hash) VALUES(?,?,?)",
                                  (nombre, correo, proteger(clave))).lastrowid
+                prueba(db,uid)
             iniciar(uid, 1)
+            flash("Bienvenido a Nouri. Disfruta de siete días de acceso completo totalmente gratis.")
             return redirect("/", 303)
         except ValueError as error:
             flash(str(error))
@@ -162,7 +171,8 @@ def instalar(app):
                     if not fila.rowcount:
                         raise click.ClickException("Hogar ya vinculado")
                 else:
-                    db.execute("INSERT INTO usuarios(nombre,correo,hash,rol) VALUES(?,?,?,?)", valores)
+                    fila = db.execute("INSERT INTO usuarios(nombre,correo,hash,rol) VALUES(?,?,?,?)", valores)
+                prueba(db,1 if hogar_anterior else fila.lastrowid)
         except (ValueError, sqlite3.IntegrityError) as error:
             raise click.ClickException(str(error)) from error
         click.echo("Cuenta creada")

@@ -43,6 +43,9 @@ def create_app(config=None):
         mercado.migrar(db.conexion())
         migraciones.migrar(base, app.config["DATABASE"])
 
+    from . import push
+    push.instalar(app)
+
     @app.before_request
     def proteger_formularios():
         # Flask resuelve el host antes de ejecutar los filtros de sesión.

@@ -2,17 +2,18 @@
 <html lang="es-BO">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{% include 'pwa.html' %}
 <title>{{ 'Crear cuenta' if registro else 'Iniciar sesión' }} · Nouri</title>
 <link rel="stylesheet" href="/static/nouri.css"><link rel="stylesheet" href="/static/beta.css">
-{% include 'pwa.html' %}
 </head>
 <body class="acceso">
+<div id="apertura" aria-hidden="true"><strong>nouri<span>.</span></strong><i></i></div>
 <div class="portada">
   <div class="bienvenida"><div class="logo">nouri<span>.</span></div><h1>Tu mercado,<br>tu cocina,<br>tu tiempo.</h1></div>
   <form method="post" class="cuenta">
     <div class="logo">nouri<span>.</span></div>
     <h2>{{ 'Crea tu cuenta' if registro else 'Te damos la bienvenida' }}</h2>
-    <p>{{ 'Activa tus 7 días gratis de Nouri Plus desde tu perfil.' if registro else 'Inicia sesión para entrar a tu cocina.' }}</p>
+    <p>{{ 'Siete días gratis desde el registro, sin tarjeta. Después necesitas Nouri Plus por USD 4 al mes. Simulación universitaria sin cobros.' if registro else 'Inicia sesión para entrar a tu cocina.' }}</p>
     {% for mensaje in get_flashed_messages() %}<p role="alert">{{ mensaje }}</p>{% endfor %}
     <input type="hidden" name="csrf" value="{{ session.csrf }}">
     {% if registro %}<label>Nombre<input name="nombre" autocomplete="name" maxlength="60" required value="{{ request.form.nombre }}"></label>{% endif %}

@@ -17,7 +17,7 @@ def test_fechas_por_lote(beta,monkeypatch):
         assert alta(fecha).status_code==303
     with beta.app_context():
         db=conexion()
-        assert db.execute("PRAGMA user_version").fetchone()[0]==9
+        assert db.execute("PRAGMA user_version").fetchone()[0]==10
         assert tuple(db.execute("SELECT count(*),sum(total) FROM lotes WHERE usuario_id=2").fetchone())==(3,400)
         assert not db.execute("SELECT 1 FROM lotes WHERE usuario_id=1 AND caducidad IS NOT NULL").fetchone()
     for _ in range(2):

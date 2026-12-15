@@ -105,8 +105,8 @@ def test_perfil(beta):
 
 def test_demo(beta,monkeypatch):
     from nouri import delivery
-    c = cuenta(beta)
     monkeypatch.setattr(delivery,"reloj",lambda:1800000000)
+    c = cuenta(beta)
     enviar(c,"/carrito",accion="agregar",id=7,cantidad=2)
     enviar(c,"/checkout",modo="demo",destinatario="Demo",ciudad="La Paz",direccion="Demo",pago="QR simulado")
     for t, etapa in ((0,0),(10,1),(35,2),(59,2)):
@@ -134,12 +134,12 @@ def test_admin(beta):
         db.commit()
     enviar(a,"/carrito",accion="agregar",id=7,cantidad=1)
     enviar(a,"/checkout",destinatario="A",ciudad="La Paz",direccion="Demo",pago="QR simulado")
-    assert "Bs 23,00" in b.get("/admin").text
+    assert "Bs 13,00" in b.get("/admin").text
     for ruta in ("usuarios","productos","pedidos"):
         pagina=b.get("/admin/"+ruta)
         assert pagina.status_code==200 and "scrypt:" not in pagina.text
     assert enviar(b,"/admin/productos/7",nombre="Leche",precio="10,50").status_code==303
-    assert "Bs 23,00" in a.get("/pedidos/1").text
+    assert "Bs 13,00" in a.get("/pedidos/1").text
     assert enviar(a,"/carrito",accion="agregar",id=7,cantidad=1).status_code==400
     assert enviar(b,"/admin/productos/7",accion="variante",nombre="Leche especial",
                   precio="12",formato="Bolsa",contenido=600,sku="TEST-600",disponible="on").status_code==303
@@ -161,7 +161,7 @@ def test_pwa_y_https(beta):
     manifest = c.get("/static/manifest.webmanifest")
     assert manifest.mimetype == "application/manifest+json"
     datos = json.loads(manifest.data)
-    assert datos["display"] == "standalone" and datos["start_url"] == "/"
+    assert datos["display"] == "standalone" and datos["start_url"] == "/?abrir=1"
     for icono in datos["icons"]:
         w,h = struct.unpack(">II", c.get(icono["src"]).data[16:24])
         assert f"{w}x{h}" == icono["sizes"]

@@ -13,6 +13,9 @@ window.addEventListener('beforeinstallprompt', e => {
     await e.prompt();
   };
 });
+window.addEventListener('pagehide', e => {
+  if (e.persisted) document.documentElement.style.visibility='hidden';
+});
 window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 const red = document.createElement('div');
 red.setAttribute('role','status');

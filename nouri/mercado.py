@@ -8,7 +8,7 @@ from .db import conexion
 from .medidas import MAXIMO, mostrar
 
 bp = Blueprint("mercado", __name__)
-from .plus import vigente
+
 
 
 def migrar(db):
@@ -53,7 +53,7 @@ def resumen():
         p["subtotal"] = p["cantidad"] * p["precio_centavos"]
         filas.append(p)
     subtotal = sum(p["subtotal"] for p in filas)
-    envio = (500 if vigente() else 1500) if filas else 0
+    envio = 500 if filas else 0
     return dict(filas=filas, subtotal=subtotal, envio=envio, total=subtotal+envio)
 
 
