@@ -28,7 +28,7 @@ def respaldar(db, ruta):
     copia(db, ruta.with_name(f"{ruta.stem}-antes-v{version+1}-{fecha}.sqlite3"))
 
 
-def migrar(db, ruta, objetivo=8):
+def migrar(db, ruta, objetivo=9):
     version = db.execute("PRAGMA user_version").fetchone()[0]
     if version > objetivo:
         raise RuntimeError("Base más reciente que la aplicación")

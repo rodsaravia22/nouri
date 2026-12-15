@@ -127,6 +127,7 @@ function iniciarDespensa() {
     titulo.textContent = {agregar:'Agregar alimento',editar:'Editar cantidad',eliminar:'Eliminar alimento'}[accion];
     form.action = '/despensa/' + accion;
     campos.producto.value = p.id;
+    campos.caducidad.value = p.caducidad || '';
     campos.lote.value = p.lote || '';
     resumen(p, document.querySelector('#seleccion'));
     const bloque = form.querySelector('fieldset');

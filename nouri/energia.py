@@ -3,6 +3,8 @@ Valores redondeados en kcal por 100 g, 100 ml o una pieza mediana.
 Sin ajuste por merma, absorción de fritura o ingredientes opcionales.
 """
 ENERGIA = {
+    # Aproximaciones por familia para pasta seca, papa imilla y hierbas frescas.
+    77:77,90:36,118:120,202:717,236:355,239:355,289:375,333:139,336:116,344:38,
     1:18,2:240,3:105,4:23,5:120,6:200,7:61,8:260,9:365,10:368,11:380,12:72,13:77,
     14:810,15:40,16:41,17:47,18:62,19:20,20:17,21:60,22:210,23:130,28:17,29:450,
     35:37,37:42,38:95,39:100,40:95,45:19,46:17,48:34,49:25,50:25,51:25,52:11,

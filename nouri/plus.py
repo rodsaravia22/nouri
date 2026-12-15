@@ -42,6 +42,8 @@ def revisar():
             db.execute("INSERT INTO periodos VALUES(NULL,titular(),'Plus',?,?,1)",(fin,mes(fin)))
             p = db.execute("SELECT * FROM periodos WHERE id=last_insert_rowid()").fetchone()
         g.plus = vigente()
+        if request.method == "GET":
+            caducidades(db, t)
         if g.plus and g.plus["fin"]-t <= 2*DIA:
             avisar(f"fin-{g.plus['id']}",g.plus["tipo"]+" · El período termina en menos de dos días.")
         if request.method == "GET" and db.execute("SELECT 1 FROM pedidos WHERE usuario_id=titular() AND cancelado IS NULL AND etapa<3 AND inicio_utc IS NOT NULL").fetchone():
@@ -113,3 +115,16 @@ def inventario(modificado=None):
 def recordar_lista(filas):
     if filas and vigente():
         avisar(f"faltan-{delivery.reloj()//DIA}","Faltan ingredientes del plan. Consulta tu lista de compras.")
+
+
+def caducidades(db, t):
+    hoy = datetime.fromtimestamp(t, delivery.BOLIVIA).date()
+    limite = min(hoy.toordinal()+3, hoy.max.toordinal())
+    for lote,nombre,fecha in db.execute("""SELECT l.id, f.nombre, l.caducidad
+        FROM lotes l JOIN fichas f ON l.ficha_id=f.id
+        WHERE l.usuario_id=titular() AND l.total>0 AND l.caducidad<=?""",
+        (hoy.fromordinal(limite).isoformat(),)):
+        estado = "Venció" if fecha < hoy.isoformat() else "Vence"
+        clave = f"fecha-{lote}-{fecha}-{estado}"
+        if not db.execute("SELECT 1 FROM avisos WHERE usuario_id=titular() AND evento=?", (clave,)).fetchone():
+            avisar(clave, f"{nombre} · {estado} el {fecha}")
