@@ -1,5 +1,11 @@
 # Migración de una instalación local
 
+## De v9 a v10
+
+El arranque WSGI crea un respaldo SQLite mediante backup antes de comenzar la transacción inmediata. Se crean dispositivos, preferencias_push, cola_push, limites_push, reloj_push y solicitudes_datos. La cola enlaza aviso y dispositivo, con clave compuesta. Los cambios de versión de sesión o desactivación desvinculan los dispositivos del titular. Una solicitud de datos queda registrada para atención manual, sin borrado automático.
+
+Cada cuenta con correo y sin prueba anterior recibe 604800 segundos desde la migración. Si coincide con Plus se prioriza el período de pago sin cambiar sus fechas ni su renovación. La fila histórica sin correo recibe su prueba al vincularla. Las pruebas previas, incluso vencidas, se mantienen. La restricción parcial prueba_unica impide duplicarlas. Se preservan hashes de acceso, comprobantes, inventario y planes. Se verifica integridad antes de confirmar la versión. Si falla, detener la aplicación, conservar copia y original, revisar la versión y reintentar solo tras corregir la causa. [Procedimiento](DEPLOY.md).
+
 ## Versión 8
 
 Antes de iniciar Flask sobre la versión 7 sigue [DEPLOY.md](DEPLOY.md). La fábrica conserva un respaldo local adicional. La migración agrega periodos, avisos, pedidos.cancelado y los datos de cocina.txt. Si el recetario previo difiere de las 60 filas previstas se interrumpe para revisión. Se conservan las cuentas y sus hashes. No importes una base de desarrollo sobre producción.

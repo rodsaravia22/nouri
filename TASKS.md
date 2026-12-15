@@ -1,11 +1,18 @@
 # Tareas de Nouri
 
-## Actualización final
+## Cierre v10
+
+- [x] Migrar desde v9, activar prueba única, congelar, renovar y reactivar. Conservar entregas pendientes y tarifas históricas.
+- [x] Arranque interno, worker v4, permisos explícitos, VAPID, cola y ejecutor.
+- [ ] Revisar PR, autorizar despliegue, verificar cuota e instalar configuración privada.
+- [ ] Autorizar programador si hace falta, comprobar entrega externa con móvil bloqueado y validar cierre de sesión.
+
+## Hitos anteriores
 
 - [x] Períodos, tarifas, renovación, planificación asistida y compra económica.
 - [x] Cancelación transaccional, historial y bandeja por cuenta.
 - [x] Arranque, worker v3, migración del recetario y auditoría local.
-- [ ] Completar y verificar visualmente las fotografías restantes.
+- [x] Completar las imágenes y registrar la verificación en docs/fotos.csv.
 - [ ] Validar cuota remota, dispositivos físicos, revisión humana y despliegue.
 
 

@@ -1,79 +1,233 @@
-# Actualizar rodsaravia.pythonanywhere.com
+# PythonAnywhere · actualización de v9 a v10
 
-Solo después de revisar e integrar el PR en develop. En la pestaña Web confirma que el servidor carga wsgi:application del proyecto y que el virtualenv es el indicado. Antes de migrar, pausa las escrituras y verifica que ningún proceso siga atendiendo peticiones. No ejecutes flask run, no subas instance ni cambies el archivo privado. En una consola Bash ejecuta los bloques en orden en la misma sesión.
+Solo después de la aprobación humana, integración en develop y autorización del titular. Usar la misma consola Bash. Cada error obliga a detenerse. No ejecutar sobre una base vacía. No mostrar config.sh, tokens, endpoints ni archivos PEM.
 
-## Espacio de la versión 9
+## 1. Estado, cuota y destino
 
-El [plan gratuito](https://help.pythonanywhere.com/pages/FreeAccountsFeatures/) dispone de 512 MiB. Los estáticos locales suman 21 582 423 bytes (20,58 MiB), incluidos 11 500 174 bytes de [imágenes asignadas](docs/fotos.csv). El incremento frente a v8 es de 8 731 359 bytes. Esta cifra excluye historial Git, entorno virtual, base, respaldos y otros archivos de la cuenta. No copiar láminas originales, dependencias de Sharp ni el entorno local. Comprobar la cuota antes de descargar cambios y de nuevo antes de migrar.
-
-## 1. Identificar la base y comprobar cuota
-
-```bash
+~~~bash
 set -eu
+set +x
 umask 077
+export GIT_PAGER=cat
 cd /home/rodsaravia/nouri
 source /home/rodsaravia/.virtualenvs/nouri/bin/activate
+export PRIV=/home/rodsaravia/nouri-private
 set -a
-source /home/rodsaravia/nouri-private/config.sh
+source "$PRIV/config.sh"
 set +a
-test -f "${NOURI_DATABASE:?Falta NOURI_DATABASE}"
+test "$NOURI_DATABASE" = "$PRIV/nouri.sqlite3"
+test -s "$NOURI_DATABASE"
 test "$NOURI_HOST" = rodsaravia.pythonanywhere.com
 test "$NOURI_HTTPS" = 1
+test "${#NOURI_SECRET}" -ge 32
 test -z "$(git status --porcelain)"
+test "$(git branch --show-current)" = develop
+du -sh "$HOME" "$PRIV" "$NOURI_DATABASE"
+python -c 'import sys,sqlite3;print(sys.version,sqlite3.sqlite_version);assert sqlite3.sqlite_version_info >= (3,37,0)'
+~~~
+
+[PythonAnywhere gratuito](https://help.pythonanywhere.com/pages/FreeAccountsFeatures/) ofrece 512 MiB de disco, 100 segundos de CPU y un trabajador web. Confirmar en Files antes de descargar y después de instalar dependencias. Reservar espacio para Git, dependencias y ruedas temporales, dos copias de SQLite y su diario. No extrapolar espacio libre a partir de los 92 MB históricos.
+
+~~~bash
 git fetch origin develop
+git log -1 --oneline origin/develop
 git diff --stat HEAD origin/develop
-du -sh /home/rodsaravia/nouri /home/rodsaravia/nouri-private
-du -h "$NOURI_DATABASE"
-du -sh /home/rodsaravia
-git ls-tree -r -l origin/develop nouri/static | awk '{n+=$4} END {print n, "bytes estáticos en destino"}'
-python -c 'import sqlite3,sys; print(sys.version, sqlite3.sqlite_version); assert sqlite3.sqlite_version_info >= (3,37,0)'
-```
+git cat-file -e origin/develop:nouri/v10.sql
+git merge-base --is-ancestor HEAD origin/develop
+export DESTINO=$(git rev-parse origin/develop)
+~~~
 
-Comprueba la cuota real en Files antes de continuar. Reserva espacio para el cambio, una copia manual y una por migración pendiente (v8 y v9), el diario SQLite y las pruebas. Si la configuración no apunta a la base existente o la cuota no alcanza, detente. Ninguna cifra local certifica el espacio remoto.
+Confirmar que DESTINO coincide con el merge aprobado.
 
-## 2. Copia consistente privada, antes de importar Flask
+## 2. Pausa de escrituras
 
-```bash
-export COPIA="/home/rodsaravia/nouri-private/previa-$(date -u +%Y%m%dT%H%M%SZ).sqlite3"
-git rev-parse HEAD > "$COPIA.revision"
+En Web detener temporalmente la aplicación con Disable si está disponible, sin borrar la web. Pausar tareas y consolas que escriban y esperar a que terminen las peticiones. Si no se puede garantizar la pausa, detener el procedimiento. Confirmar que WSGI usa wsgi:application, el virtualenv indicado y las variables privadas de config.sh. No sustituir el WSGI.
+
+## 3. Respaldo privado y consistente
+
+~~~bash
+export COPIA="$PRIV/antes-v10-$(date -u +%Y%m%dT%H%M%SZ).sqlite3"
 python - <<'PY'
-import os,sqlite3,pathlib
-ruta=pathlib.Path(os.environ["NOURI_DATABASE"])
-assert ruta.is_absolute() and ruta.is_file()
-copia=pathlib.Path(os.environ["COPIA"])
+from pathlib import Path
+import os,sqlite3
+ruta=Path(os.environ["NOURI_DATABASE"])
+copia=Path(os.environ["COPIA"])
 copia.touch(mode=0o600,exist_ok=False)
 with sqlite3.connect(ruta.as_uri()+"?mode=ro",uri=True) as src, sqlite3.connect(copia) as dst:
-    version=src.execute("pragma user_version").fetchone()[0]
-    assert version in (7,8,9)
+    assert src.execute("pragma user_version").fetchone()==(9,)
     src.backup(dst)
     assert dst.execute("pragma integrity_check").fetchone()==("ok",)
     assert not dst.execute("pragma foreign_key_check").fetchall()
-    assert dst.execute("select count(*) from recetas").fetchone()==((60 if version==7 else 200),)
+    assert dst.execute("select count(*) from recetas").fetchone()==(200,)
+    print("Respaldo comprobado",copia.name)
 PY
-```
+git rev-parse HEAD > "$COPIA.revision"
+python -m pip freeze > "$COPIA.paquetes"
+~~~
 
-## 3. Actualizar y validar
+## 4. Código y dependencias
 
-```bash
-git switch develop
-git pull --ff-only origin develop
-test -f nouri/v9.sql
+~~~bash
+git merge --ff-only "$DESTINO"
+test "$(git rev-parse HEAD)" = "$DESTINO"
+python -m pip install --no-cache-dir -r requirements.txt
+python -m pip check
+du -sh "$HOME"
+~~~
+
+## 5. VAPID privado
+
+Para activar Web Push tras autorización, generar una sola vez. Si ya hay claves conservar las originales. Configurar la misma ruta privada en consola y en el cargador existente de variables del proceso web. El contacto VAPID predeterminado es el origen HTTPS de Nouri. No cambiar las claves en cada despliegue.
+
+~~~bash
+export NOURI_VAPID_FILE="${NOURI_VAPID_FILE:-$PRIV/vapid.pem}"
 python - <<'PY'
+import os
+from pathlib import Path
+from cryptography.hazmat.primitives import serialization as s
+from cryptography.hazmat.primitives.asymmetric import ec
+p=Path(os.environ["NOURI_VAPID_FILE"])
+assert p.resolve().parent==Path(os.environ["PRIV"])
+if not p.exists():
+    key=ec.generate_private_key(ec.SECP256R1())
+    with p.open("xb") as f:
+        f.write(key.private_bytes(s.Encoding.PEM,s.PrivateFormat.PKCS8,s.NoEncryption()))
+assert p.stat().st_mode & 0o077 == 0
+k=s.load_pem_private_key(p.read_bytes(),password=None)
+assert isinstance(k.curve,ec.SECP256R1)
+print("Clave VAPID válida")
+PY
+~~~
+
+Si config.sh todavía no define la ruta y el cargador web acepta export, añadir solo la variable nueva. Si el WSGI lee una lista explícita de variables, incluir NOURI_VAPID_FILE en esa lista privada antes de reiniciar. Nunca pegar la clave privada en el código.
+
+~~~bash
+if ! grep -q 'NOURI_VAPID_FILE=' "$PRIV/config.sh"; then
+  printf '\nexport NOURI_VAPID_FILE=%q\n' "$NOURI_VAPID_FILE" >> "$PRIV/config.sh"
+fi
+~~~
+
+## 6. Migración y conservación
+
+La primera importación WSGI aplica v10 y genera su propio respaldo. La verificación compara cada fila anterior en las columnas originales, incluidos usuarios, hashes, pedidos, despensas, preferencias y planes. Si ya se migró y hubo una interrupción, reutilizar COPIA y repetir esta verificación sin crear otro respaldo v9.
+
+~~~bash
+python - <<'PY'
+import os
+from pathlib import Path
+assert Path(os.environ["COPIA"]).is_file()
+assert Path(os.environ["NOURI_DATABASE"]).is_file()
 from wsgi import application
 from nouri.db import conexion
-import os
 with application.app_context():
     db=conexion()
-    assert db.execute("pragma user_version").fetchone()[0]==9
+    assert db.execute("pragma user_version").fetchone()[0]==10
     assert db.execute("pragma integrity_check").fetchone()[0]=="ok"
     assert not db.execute("pragma foreign_key_check").fetchall()
     db.execute("ATTACH DATABASE ? AS previa",(os.environ["COPIA"],))
-    for t in ("usuarios","direcciones","pedidos","lineas_pedido","recepciones","lotes","planes","dias_plan","carrito","fichas","recetas","ingredientes","detalles_receta"):
-        cols=",".join(r[1] for r in db.execute("pragma previa.table_info("+t+")"))
-        assert not db.execute(f"select {cols} from previa.{t} except select {cols} from main.{t}").fetchone(),t
-    assert db.execute("select count(*) from recetas").fetchone()[0]==200
-    print("Migración e integridad correctas")
+    for (t,) in db.execute("SELECT name FROM previa.sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE 'busqueda%'"):
+        assert t.isidentifier()
+        cols=",".join('"'+r[1]+'"' for r in db.execute(f'pragma previa.table_info("{t}")'))
+        assert not db.execute(f'SELECT {cols} FROM previa."{t}" EXCEPT SELECT {cols} FROM main."{t}"').fetchone(),t
+    assert db.execute("SELECT count(*) FROM fichas").fetchone()[0]>=686
+    assert db.execute("SELECT count(*) FROM recetas").fetchone()[0]==200
+    assert not db.execute("SELECT usuario_id FROM periodos WHERE tipo='Prueba' GROUP BY usuario_id HAVING count(*)>1").fetchone()
+    print("v10, integridad y conservación correctas")
 PY
-```
+~~~
 
-En Web pulsa Reload. Verifica HTTPS, inicio de sesión anterior, inventario, pedidos, /plus y /avisos. Abre un alimento en la despensa, comprueba que su caducidad puede quedar vacía y verifica un vencimiento próximo con una cuenta de prueba. La versión 9 conserva los lotes antiguos con fecha nula. Reanuda escrituras tras validar. Si falla, mantén el servicio detenido y conserva todos los archivos. Revisa user_version antes de reintentar. Si ya es 9, repite solo la validación del paso 3. Ante discrepancias restaura en otra ruta privada desde la copia verificada con la revisión anotada y reconcilia cualquier escritura posterior antes de volver a servir. No sobrescribas la base ni rebajes user_version.
+## 7. Imágenes y recetas
+
+~~~bash
+python - <<'PY'
+import csv,hashlib,pathlib
+with open("docs/fotos.csv",encoding="utf-8-sig") as f:
+    filas=list(csv.DictReader(f))
+assert len(filas)==len({f["sha256"] for f in filas})==886
+for f in filas:
+    datos=(pathlib.Path("nouri/static")/f["ruta"]).read_bytes()
+    assert hashlib.sha256(datos).hexdigest()==f["sha256"], f["ruta"]
+print("886 WebP verificados")
+PY
+python - <<'PY'
+from wsgi import application
+from nouri.recetas import recomendaciones
+from nouri.energia import por_persona
+with application.app_context():
+    platos=recomendaciones()
+    assert len(platos)==200 and all(por_persona(p)>0 for p in platos)
+    print("200 recetas con estimación")
+PY
+~~~
+
+## 8. Procesamiento independiente de la app
+
+El ejecutor materializa renovaciones, avisos y delivery sin sesiones abiertas. La cola guarda un registro por aviso y dispositivo, con reserva de dos minutos y hasta tres intentos. El proveedor puede aceptar sin entregar. La etiqueta reduce repeticiones si el proceso se interrumpe tras enviar. No hay garantía de entrega exactamente una vez.
+
+~~~bash
+python -m flask --app wsgi:application procesar-avisos
+~~~
+
+Para una prueba supervisada usar este bucle en una consola privada con el entorno anterior. Detener con Ctrl+C. No es un servicio permanente. No mantener el bucle si se agota la CPU.
+
+~~~bash
+while true; do
+  python -m flask --app wsgi:application procesar-avisos
+  sleep 60
+done
+~~~
+
+Las [cuentas gratuitas recientes](https://help.pythonanywhere.com/pages/FreeAccountsFeatures/) no incluyen tarea diaria. Una diaria heredada tampoco cubre delivery. Los [procesos permanentes](https://help.pythonanywhere.com/pages/AlwaysOnTasks/) son de pago. El [proxy](https://help.pythonanywhere.com/pages/403ForbiddenError/) aplica una [lista](https://www.pythonanywhere.com/whitelist/) que incluye .apple.com, .googleapis.com y .notify.windows.com. Esto no acredita la aceptación de POST Web Push. Medir respuestas reales de Apple, Google y Microsoft antes de dar por válido cada navegador. Ante 403 comprobar el proxy y la configuración VAPID. No desactivar TLS ni reenviar datos a un proxy público.
+
+### Opción sujeta a autorización independiente
+
+No hay servicios externos activados. Para programar sin consola se puede evaluar [Cloudflare Workers Free](https://developers.cloudflare.com/workers/platform/limits/) con [Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/). Un disparo por minuto representa 1440 ejecuciones diarias, bajo el límite publicado de 100 000 solicitudes diarias. Comprobar los límites de CPU de ambos proveedores. Un solo trabajador web puede demorarse al enviar. Un intervalo de un minuto no garantiza mostrar todos los hitos del modo demo. No contratar ningún plan. El disparador no soluciona un bloqueo de salida hacia el proveedor push.
+
+Solo con autorización para la conexión externa, generar NOURI_TAREA independiente de VAPID en el servidor. Si ya existe reutilizarla por vía privada. Nunca mostrarla en terminal ni subirla al repositorio.
+
+~~~bash
+python - <<'PY'
+import os,secrets
+from pathlib import Path
+p=Path(os.environ["PRIV"])/"config.sh"
+assert "NOURI_TAREA=" not in p.read_text()
+with p.open("a") as f:
+    f.write("\nexport NOURI_TAREA="+secrets.token_urlsafe(48)+"\n")
+PY
+~~~
+
+Cargar NOURI_TAREA en el proceso WSGI y transferir solo ese valor por un canal privado al secreto NOURI_TAREA del Worker. Configurar Cron `* * * * *` y este controlador sin rutas públicas ni registros de cabeceras. El servidor rechaza llamadas sin HTTPS, sin secreto o separadas menos de 50 segundos. No compartir SQLite, claves VAPID ni cookies.
+
+~~~js
+export default {
+  async scheduled(event, env, ctx) {
+    const r = await fetch("https://rodsaravia.pythonanywhere.com/interno/avisos", {
+      method:"POST", redirect:"error",
+      headers:{Authorization:"Bearer "+env.NOURI_TAREA}
+    });
+    if (![204,429].includes(r.status)) throw Error("Estado "+r.status);
+  }
+};
+~~~
+
+## 9. Reinicio y validación física
+
+En Web reactivar la aplicación y pulsar Reload. Verificar HTTPS y el WSGI anterior, sin cambiar dominio ni secretos. Abrir con red la PWA instalada, cerrarla completamente y volver a abrir. El navegador puede tardar en actualizar el manifiesto.
+
+~~~bash
+curl -fsS https://rodsaravia.pythonanywhere.com/sw.js | grep nouri-publico-v4
+curl -fsS https://rodsaravia.pythonanywhere.com/static/fotos/plato200.webp -o /dev/null
+curl -fsS https://rodsaravia.pythonanywhere.com/static/fotos/producto686.webp -o /dev/null
+~~~
+
+Ejecutar [pruebas físicas](PWA.md). Con una cuenta de ensayo dar permiso en Perfil, hacer un pedido y ejecutar procesar-avisos. Comprobar recepción real en segundo plano y al bloquear. Revisar la cola sin exponer endpoints.
+
+~~~bash
+python - <<'PY'
+import os,sqlite3,pathlib
+with sqlite3.connect(pathlib.Path(os.environ["NOURI_DATABASE"]).as_uri()+"?mode=ro",uri=True) as db:
+    print(db.execute("SELECT estado,count(*) FROM cola_push GROUP BY estado").fetchall())
+PY
+~~~
+
+Ante una discrepancia mantener las escrituras detenidas, preservar todos los archivos y revisar el registro privado. Preparar recuperación en otra ruta privada con el respaldo verificado y la revisión anotada. No sobrescribir la base, no rebajar user_version ni ignorar escrituras posteriores.

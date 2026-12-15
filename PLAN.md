@@ -1,6 +1,10 @@
 # Plan técnico de Nouri
 
-## Extensión final
+## Entrega v10
+
+Migrar después del respaldo. Resolver vigencia antes de despachar la ruta. Tratar cada período como [inicio, fin) en segundos UTC con meses calendario de Bolivia. Mantener avisos como fuente de eventos y registrar entregas por dispositivo en la misma transacción. Enviar fuera del bloqueo de escritura. Verificar por separado navegación, cifrado y recepción real. No desplegar ni integrar sin revisión y autorización.
+
+## Antecedente v8
 
 Migrar a v8 antes de habilitar Plus. Conservar pedidos y usuarios, generar períodos y avisos en SQLite y añadir 140 recetas en la misma transacción. Resolver cambios temporales al consultar el servidor. Priorizar notificaciones internas. Revisar en local, solicitar revisión humana y seguir [DEPLOY.md](DEPLOY.md) solo tras integrar.
 

@@ -1,10 +1,10 @@
 # Nouri
 
-## Actualización v9 · Nouri Plus y caducidad
+## Actualización v10 · Nouri Plus y Web Push
 
 Consulta [actualización segura en PythonAnywhere](DEPLOY.md) antes de iniciar sobre una instalación previa. Esta versión conserva las 686 fichas iniciales y amplía el recetario a 200. Prevalece sobre las cifras históricas de las fases anteriores.
 
-Desde Inicio o Mi perfil abre Nouri Plus para activar la prueba única de siete días o simular una suscripción de USD 4 por mes. Envío Normal Bs 15 y Plus Bs 5. Sin tarjetas ni pagos reales. En Mis pedidos abre el seguimiento para cancelar antes de la salida. La campana reúne los avisos internos. En la despensa puedes indicar la caducidad por lote. Al abrir la aplicación se avisa desde tres días antes y al vencer. Las fechas distintas se conservan por separado.
+El registro activa siete días completos sin tarjeta. Después se requiere Nouri Plus por USD 4 mensuales simulados. El envío cuesta Bs 5. En /plus puedes programar la suscripción y gestionar su renovación. Al vencer se conserva todo y siguen disponibles perfil, avisos, historial, recepción y reactivación. Consulta [Web Push y compatibilidad](PWA.md) para habilitar la entrega fuera de la app. En Mis pedidos abre el seguimiento para cancelar antes de la salida. La campana reúne los avisos internos. En la despensa puedes indicar la caducidad por lote. Al abrir la aplicación se avisa desde tres días antes y al vencer. Las fechas distintas se conservan por separado.
 
 [Resultados y cobertura](VALIDATION.md) · [Configuración PWA](PWA.md)
 
