@@ -6,11 +6,12 @@
 <small>NOURI PLUS</small>
 <h1>Organiza tu alimentación. Simplifica tu vida.</h1>
 <p class="precio">USD 4 <small>/ mes</small></p>
-<ul>{% for item in ['686 productos disponibles','200 recetas con fotografías','Despensa inteligente','Planificación semanal y mensual','Delivery fijo de Bs 5','Recomendaciones personalizadas','Alertas de inventario y caducidad','Listas inteligentes de compras','Seguimiento de pedidos','Notificaciones inteligentes'] %}<li>{{ item }}</li>{% endfor %}</ul>
+<ul>{% for item in ['686 productos disponibles','200 recetas con fotografías','Despensa inteligente','Planificación semanal y mensual','Delivery de Bs 5 con suscripción pagada','Recomendaciones personalizadas','Alertas de inventario y caducidad','Listas inteligentes de compras','Seguimiento de pedidos','Notificaciones inteligentes'] %}<li>{{ item }}</li>{% endfor %}</ul>
 </section>
 <form method="post" class="card cuenta bloque">{{ token() }}
 {% if g.plus and g.plus.tipo=='Prueba' %}
 <h2>Prueba gratuita activa</h2>
+<p>Envío de Bs 15 durante los siete días de prueba. Bs 5 desde el inicio del mes pagado.</p>
 <strong>{{ horas//24 }} días y {{ horas%24 }} horas restantes</strong>
 <progress max="168" value="{{ horas }}" aria-label="Tiempo restante"></progress>
 <p>Vence el {{ fecha_plan(g.plus.fin) }}</p>

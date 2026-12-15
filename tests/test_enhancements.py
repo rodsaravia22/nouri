@@ -17,7 +17,7 @@ def test_periodos(beta,monkeypatch):
     assert "Prueba gratuita activa" in c.get("/plus").text
     assert enviar(c,"/plus",accion="prueba").status_code==409
     pedido(c)
-    assert "Bs 5,00" in c.get("/pedidos/1").text
+    assert "Bs 15,00" in c.get("/pedidos/1").text
     t+=6*86400
     for _ in range(2):
         assert c.get("/avisos").text.count("Tu prueba gratuita termina mañana")==1
@@ -25,7 +25,7 @@ def test_periodos(beta,monkeypatch):
     assert "Reactivar mi cuenta" in c.get("/plus").text
     assert enviar(c,"/plus",accion="prueba").status_code==409
     assert enviar(c,"/checkout").status_code==403
-    assert "Bs 5,00" in c.get("/pedidos/1").text
+    assert "Bs 15,00" in c.get("/pedidos/1").text
     assert enviar(c,"/plus",accion="pagar").status_code==303
     t+=32*86400
     assert "Renovación automática" in c.get("/plus").text

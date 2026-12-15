@@ -3,7 +3,7 @@ from urllib.parse import urlencode
 
 from flask import Blueprint, abort, flash, redirect, render_template, request
 
-from . import catalogo, lista
+from . import catalogo, lista, plus
 from .db import conexion
 from .medidas import MAXIMO, mostrar
 
@@ -41,8 +41,15 @@ def mercado():
     def enlace(n):
         return "?" + urlencode(dict(filtros, pagina=n))
 
-    return render_template("mercado.html", activo="mercado", titulo="Mercado", filas=filas,
+    return render_template("mercado.html", activo="mercado", titulo="Mercado", envio=tarifa(), filas=filas,
                            opciones=opciones, pagina=pagina, mas=mas, enlace=enlace)
+
+
+def tarifa():
+    periodo = plus.vigente()
+    if not periodo:
+        abort(403)
+    return 500 if periodo["tipo"] == "Plus" else 1500
 
 
 def resumen():
@@ -53,7 +60,7 @@ def resumen():
         p["subtotal"] = p["cantidad"] * p["precio_centavos"]
         filas.append(p)
     subtotal = sum(p["subtotal"] for p in filas)
-    envio = 500 if filas else 0
+    envio = tarifa() if filas else 0
     return dict(filas=filas, subtotal=subtotal, envio=envio, total=subtotal+envio)
 
 
