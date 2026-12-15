@@ -1,5 +1,6 @@
 {% extends 'tienda.html' %}
 {% block tienda %}
+<p>Envío por pedido · {{ envio|bs }}</p>
 <form class="buscador">
 <label class="buscar">{{ icon('search') }}<input type="search" name="q" placeholder="Buscar producto o marca" value="{{ request.args.q }}"></label>
 <button class="btn">Buscar</button>

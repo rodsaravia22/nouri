@@ -21,7 +21,7 @@ from .db import conexion
 
 bp = Blueprint("push", __name__)
 CANALES = ("pedidos", "despensa", "planificacion", "suscripcion")
-DESTINOS = dict(pedidos="/pedidos", despensa="/despensa", planificacion="/lista", suscripcion="/plus")
+DESTINOS = dict(pedidos="/pedidos", despensa="/despensa", planificacion="/lista", suscripcion="/plus", prueba="/perfil")
 PROVEEDORES = re.compile(
     r"https://(?:fcm\.googleapis\.com/(?:fcm/send|wp)/|web\.push\.apple\.com/|"
     r"(?:[a-z0-9-]+\.)*notify\.windows\.com/|updates\.push\.services\.mozilla\.com/wpush/)"
@@ -61,11 +61,45 @@ def ajustes():
     return dict(preferencias=prefs, vapid=publica(), canales=CANALES)
 
 
+def registrado(db, endpoint):
+    # Nunca enviar a una URL recibida sin verificar la asociación y ambas claves.
+    return db.execute("""SELECT *, id AS dispositivo FROM dispositivos
+        WHERE usuario_id=titular() AND endpoint=? AND clave=? AND auth=?""",
+        (endpoint,request.form.get("clave",""),request.form.get("auth",""))).fetchone()
+
+
+def probar(db, endpoint):
+    if not publica():
+        return {"estado":"configuracion"}, 503
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        fila = registrado(db,endpoint)
+        if not fila:
+            return {"estado":"desactivado"}, 409
+        # Mismo límite para todas las sesiones del titular. No bloquear la cola durante HTTP.
+        t = delivery.reloj()
+        if not db.execute("""INSERT INTO intentos VALUES(?,?,1)
+                ON CONFLICT(clave) DO UPDATE SET desde=excluded.desde
+                WHERE desde<=excluded.desde-60""",(f"push-test-{g.usuario['id']}",t)).rowcount:
+            return {"estado":"espera"}, 429
+    codigo, motivo = transmitir(dict(fila,aviso=secrets.token_hex(12)), "prueba",
+                                 "¡Tus notificaciones están funcionando correctamente!")
+    if codigo in (404,410):
+        with db:
+            db.execute("DELETE FROM dispositivos WHERE id=? AND usuario_id=titular()", (fila["id"],))
+        return {"estado":"desactivado"}, 410
+    if 200 <= codigo < 300:
+        return {"estado":"aceptado"}, 202
+    return {"estado":motivo}, 502
+
+
 @bp.post("/push")
 def dispositivo():
     db = conexion()
     accion = request.form.get("accion")
     endpoint = request.form.get("endpoint", "")
+    if accion == "prueba":
+        return probar(db,endpoint)
     with db:
         db.execute("BEGIN IMMEDIATE")
         if accion == "preferencias":
@@ -76,8 +110,7 @@ def dispositivo():
             db.execute("DELETE FROM dispositivos WHERE usuario_id=titular() AND endpoint=?", (endpoint,))
             return "", 204
         if accion == "estado":
-            return {"activo": bool(db.execute("SELECT 1 FROM dispositivos WHERE usuario_id=titular() AND endpoint=?",
-                                               (endpoint,)).fetchone())}
+            return {"activo": bool(registrado(db,endpoint))}
         if accion != "alta" or not publica():
             abort(400)
         clave, auth = request.form.get("clave",""), request.form.get("auth","")
@@ -140,8 +173,28 @@ def enviar(fila, canal, texto):
             data=json.dumps(dict(texto=texto,ruta=DESTINOS[canal],tag=tag)),
             vapid_private_key=current_app.config["VAPID_FILE"],
             vapid_claims={"sub":current_app.config["VAPID_SUBJECT"]},
-            requests_session=transporte, timeout=4, ttl=1800, headers={"Topic":tag})
+            requests_session=transporte, timeout=4, ttl=120 if canal=="prueba" else 1800,
+            headers={"Topic":tag, "Urgency":"high" if canal=="prueba" else "normal"})
     return respuesta.status_code
+
+
+def transmitir(fila, canal, texto):
+    motivo = "proveedor"
+    try:
+        codigo = enviar(fila,canal,texto)
+    except WebPushException as exc:
+        codigo = exc.response.status_code if exc.response is not None else 503
+    except requests.exceptions.ProxyError:
+        codigo, motivo = 503, "proxy"
+    except (ValueError,VapidException):
+        codigo, motivo = 400, "configuracion"
+    except (OSError,requests.RequestException):
+        codigo, motivo = 503, "conexion"
+    # Las excepciones HTTP pueden incluir la URL privada y material de autenticación.
+    proveedor = "apple" if fila["endpoint"].startswith("https://web.push.apple.com/") else "otro"
+    current_app.logger.warning("webpush canal=%s destino=%s resultado=%s codigo=%d",
+                               canal, proveedor, motivo, codigo)
+    return codigo, motivo
 
 
 def entregar(limite=10):
@@ -175,12 +228,7 @@ def entregar(limite=10):
                 db.execute("UPDATE cola_push SET estado='omitido' WHERE aviso=? AND dispositivo=?",ids)
                 continue
             db.execute("UPDATE cola_push SET proximo=?,intentos=intentos+1 WHERE aviso=? AND dispositivo=?",(t+120,*ids))
-        try:
-            codigo = enviar(fila,canal,texto)
-        except WebPushException as exc:
-            codigo = exc.response.status_code if exc.response is not None else 503
-        except (ValueError,OSError,VapidException,requests.RequestException):
-            codigo = 503
+        codigo, _ = transmitir(fila,canal,texto)
         with db:
             if codigo in (404,410):
                 db.execute("DELETE FROM dispositivos WHERE id=?", (ids[1],))
