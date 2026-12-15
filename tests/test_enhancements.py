@@ -14,18 +14,17 @@ def test_periodos(beta,monkeypatch):
     t=1800000000
     monkeypatch.setattr(delivery,"reloj",lambda:t)
     c=cuenta(beta)
-    assert enviar(c,"/plus",accion="prueba").status_code==303
+    assert "Prueba gratuita activa" in c.get("/plus").text
     assert enviar(c,"/plus",accion="prueba").status_code==409
     pedido(c)
     assert "Bs 5,00" in c.get("/pedidos/1").text
     t+=6*86400
     for _ in range(2):
-        assert c.get("/avisos").text.count("El período termina")==1
+        assert c.get("/avisos").text.count("Tu prueba gratuita termina mañana")==1
     t+=86400
-    assert "Nouri Normal" in c.get("/plus").text
+    assert "Reactivar mi cuenta" in c.get("/plus").text
     assert enviar(c,"/plus",accion="prueba").status_code==409
-    pedido(c)
-    assert "Bs 15,00" in c.get("/pedidos/2").text
+    assert enviar(c,"/checkout").status_code==403
     assert "Bs 5,00" in c.get("/pedidos/1").text
     assert enviar(c,"/plus",accion="pagar").status_code==303
     t+=32*86400
@@ -33,7 +32,7 @@ def test_periodos(beta,monkeypatch):
     assert enviar(c,"/plus",accion="cancelar").status_code==303
     assert "Sin renovación" in c.get("/plus").text
     t+=32*86400
-    assert "Nouri Normal" in c.get("/plus").text
+    assert "Reactivar mi cuenta" in c.get("/plus").text
 
 
 def test_cancelacion(beta,monkeypatch):
@@ -68,8 +67,7 @@ def test_cancelacion(beta,monkeypatch):
 def test_mensual(beta):
     c=cuenta(beta)
     plan=dict(accion="completar",inicio="2027-01-01",dias=30,plan=0)
-    assert enviar(c,"/planificador",**plan).status_code==403
-    enviar(c,"/plus",accion="prueba")
+    assert enviar(c,"/plus",accion="prueba").status_code==409
     assert enviar(c,"/planificador",**plan).status_code==303
     assert "30 de 30" in c.get("/planificador").text
     assert "Faltan ingredientes" in c.get("/avisos").text

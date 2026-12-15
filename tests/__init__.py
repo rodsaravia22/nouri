@@ -17,6 +17,7 @@ def create_app(config):
     with app.app_context():
         db = conexion()
         db.execute("UPDATE usuarios SET activo=1 WHERE id=1")
+        db.execute("INSERT OR IGNORE INTO periodos VALUES(NULL,1,'Plus',1,4102444800,0)")
         db.commit()
     app.test_client_class = ClienteHogar
     contexto = app.app_context
