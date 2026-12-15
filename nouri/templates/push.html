@@ -7,11 +7,12 @@
 <p role="status" id="permiso"></p>
 <button type="button" class="btn" id="activar-push" hidden>Activar notificaciones</button>
 {% if perfil_push %}
+<button type="button" id="probar-push" class="link" hidden>Enviar notificación de prueba</button>
 <form id="canales">
 {% for c in canales %}<label><input type="checkbox" name="{{ c }}" {% if not preferencias or preferencias[c] %}checked{% endif %}>{{ ['Pedidos','Despensa','Planificación','Suscripción'][loop.index0] }}</label>{% endfor %}
 <button class="link">Guardar preferencias de envío</button>
 </form>
 {% else %}<button class="link" id="posponer" type="button">Ahora no</button>{% endif %}
 </section>
-<script src="/static/push.js" defer></script>
+<script src="/static/push.js?v=5" defer></script>
 {% endif %}

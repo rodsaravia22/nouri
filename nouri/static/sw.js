@@ -1,5 +1,5 @@
-const nombre = 'nouri-publico-v4';
-const recursos = ['/static/arranque.js?v=4','/static/pwa.js','/static/push.js','/static/offline.html','/static/nouri.css','/static/beta.css',
+const nombre = 'nouri-publico-v5';
+const recursos = ['/static/arranque.js?v=4','/static/pwa.js','/static/push.js?v=5','/static/offline.html','/static/nouri.css','/static/beta.css',
                   '/static/nouri-192.png','/static/nouri-512.png','/static/nouri.svg'];
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(nombre);
@@ -25,7 +25,8 @@ self.addEventListener('fetch', event => {
   }));
 });
 self.addEventListener('push', event => {
-  const aviso = event.data?.json() || {};
+  let aviso;
+  try { aviso = event.data?.json() || {}; } catch { aviso = {}; }
   event.waitUntil(self.registration.showNotification('Nouri', {
     body: aviso.texto || 'Tienes una nueva notificación.',
     icon:'/static/nouri-192.png', tag:aviso.tag, data:aviso.ruta
@@ -34,6 +35,6 @@ self.addEventListener('push', event => {
 self.addEventListener('notificationclick', event => {
   const path = event.notification.data;
   event.notification.close();
-  const destino = ['/pedidos','/despensa','/plus','/lista','/avisos'].includes(path) ? path : '/avisos';
+  const destino = ['/pedidos','/despensa','/plus','/lista','/avisos','/perfil'].includes(path) ? path : '/avisos';
   event.waitUntil(clients.openWindow(new URL(destino, self.location.origin).href));
 });

@@ -46,7 +46,7 @@ def test_congelacion_y_retorno(beta,monkeypatch):
         db=conexion()
         assert db.execute("SELECT count(*) FROM periodos WHERE tipo='Prueba'").fetchone()[0]==1
         assert db.execute("SELECT count(*) FROM lotes WHERE usuario_id=2").fetchone()[0]==2
-        assert db.execute("SELECT envio_centavos FROM pedidos").fetchone()[0]==500
+        assert db.execute("SELECT envio_centavos FROM pedidos").fetchone()[0]==1500
 
 
 def test_pago_anticipado(beta,monkeypatch):
@@ -182,7 +182,7 @@ def test_inicio_pwa(beta):
     assert c.get('/?abrir=1').location=='/login?abrir=1'
     assert 'id="apertura"' in c.get('/login').text
     sw=c.get('/sw.js').text
-    assert 'nouri-publico-v4' in sw and "notificationclick" in sw and "showNotification" in sw
+    assert 'nouri-publico-v5' in sw and "notificationclick" in sw and "showNotification" in sw
     assert 'caches.delete' in sw and 'skipWaiting' in sw
     assert c.get('/perfil').headers['Cache-Control']=='private, no-store'
     assert json.loads(c.get('/static/manifest.webmanifest').data)['start_url']=='/?abrir=1'
