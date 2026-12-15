@@ -58,7 +58,7 @@ def test_catalogo(app):
         assert not db.execute("""SELECT producto_id FROM ingredientes EXCEPT
                               SELECT producto_id FROM comerciales WHERE apto AND NOT alcohol""").fetchall()
         assert all(r["items_receta"] and len(r["pasos"]) >= 2 for r in recomendaciones())
-        assert db.execute("PRAGMA user_version").fetchone()[0] == 7
+        assert db.execute("PRAGMA user_version").fetchone()[0] == 8
     cliente = app.test_client()
     assert "Ensalada de quinua" in cliente.get("/recetas?q=QUINUA&categoria=Ensaladas").text
     assert "Ensalada de quinua" not in cliente.get("/recetas?tiempo=15").text

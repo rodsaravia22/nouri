@@ -40,7 +40,7 @@ def test_reanudar_v6(tmp_path):
         migrar(db, anterior)
         migrar(db, anterior)
         verificar(db)
-        assert db.execute("PRAGMA user_version").fetchone() == (7,)
+        assert db.execute("PRAGMA user_version").fetchone() == (8,)
         assert db.execute("SELECT count(*) FROM pedidos").fetchone() == (3,)
         assert db.execute("SELECT * FROM historial_pedido ORDER BY 1,2").fetchall() == [
             (1, 0, -1), (1, 4, 0), (3, 0, 1709251200)]

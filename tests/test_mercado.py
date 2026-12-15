@@ -33,7 +33,7 @@ def test_catalogo(app, cliente):
     with app.app_context():
         db = conexion()
         assert db.execute("SELECT count(*) FROM comerciales").fetchone()[0] == 686
-        assert db.execute("SELECT count(*) FROM recetas").fetchone()[0] == 60
+        assert db.execute("SELECT count(*) FROM recetas").fetchone()[0] == 200
         alcohol = db.execute("SELECT id FROM comerciales WHERE alcohol").fetchone()[0]
     assert cliente.agregar(alcohol, 1).status_code == 400
     assert "Leche natural" in cliente.get("/mercado?q=PIL&formato=Tetra+Pak").text
@@ -51,7 +51,7 @@ def test_carrito(app, cliente):
     cliente.enviar("/carrito", accion="menos", id=7)
     cliente.enviar("/carrito", accion="quitar", id=684)
     with app.app_context():
-        assert resumen()["total"] == 2600
+        assert resumen()["total"] == 3100
     assert cliente.enviar("/carrito", accion="vaciar").status_code == 400
     cliente.enviar("/carrito", accion="vaciar", confirmar="si")
     assert "vacío" in cliente.get("/carrito").text
@@ -69,7 +69,7 @@ def test_checkout(app, cliente):
         db.commit()
         assert not resumen()["filas"]
     nuevo = create_app(dict(DATABASE=app.config["DATABASE"])).test_client()
-    assert "Bs 42,00" in nuevo.get("/pedidos/1").text
+    assert "Bs 47,00" in nuevo.get("/pedidos/1").text
     assert "Bs 8,00" in nuevo.get("/pedidos/1").text
 
 
@@ -165,7 +165,7 @@ def test_filtros_precio_y_persistencia(app, cliente):
         assert filas and all(f["subcategoria"] == "Hortalizas" for f in filas)
     cliente.agregar(7, 3)
     nuevo = create_app(dict(DATABASE=app.config["DATABASE"])).test_client()
-    assert "Bs 34,00" in nuevo.get("/carrito").text
+    assert "Bs 39,00" in nuevo.get("/carrito").text
 
 
 @pytest.mark.parametrize("pid", [0, 999, 2**63])
@@ -203,7 +203,7 @@ def test_precio_y_recepcion_concurrente(app, cliente):
     cliente.tiempo += 900
     with app.app_context():
         assert saldos()[5] == 100
-        assert conexion().execute("SELECT total_centavos FROM pedidos").fetchone()[0] == 2000
+        assert conexion().execute("SELECT total_centavos FROM pedidos").fetchone()[0] == 2500
     salida = Barrier(2, timeout=10)
 
     def recibir():
