@@ -1,6 +1,6 @@
 # Validación de Nouri · 15 de diciembre de 2026
 
-## Candidata v1.0.0
+## Regresión de v1.0.0
 
 **118 pruebas aprobadas, 0 fallidas en 147,27 s.** Ejecución completa en Windows sobre `6a6c59a` de [release/v1.0.0](https://github.com/rodsaravia22/nouri/pull/9). El código funcional corresponde a `5845a9b` de develop. Las correcciones posteriores son documentales.
 
@@ -13,7 +13,7 @@
 
 ## Control documental
 
-Se revisaron los 14 Markdown versionados y se comprobaron los 62 enlaces locales, incluidas las anclas. La matriz conserva 23 tareas identificadas con responsable, dependencias y verificación. La diferencia respecto de develop se limita a documentación.
+En la revisión previa al PR documental se revisaron los 14 Markdown versionados y se comprobaron los 62 enlaces locales, incluidas las anclas. La matriz conserva 23 tareas identificadas con responsable, dependencias y verificación. La diferencia respecto de develop se limita a documentación.
 
 ## Reproducción
 

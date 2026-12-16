@@ -1,6 +1,6 @@
 # Nouri · Innovation Challenge
 
-**Programación I · Candidata v1.0.0**
+**Programación I · [Versión oficial v1.0.0](https://github.com/rodsaravia22/nouri/releases/tag/v1.0.0)**
 
 Alejandro Jimenez · Jorge Saravia · Diego Toro
 
