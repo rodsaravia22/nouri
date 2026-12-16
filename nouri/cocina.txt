@@ -1,0 +1,148 @@
+#Bolivianas
+Majadito de charque|50|165:120 9:160 1:120 15:60 12:2|Desala el charque, hiérvelo y deshébralo. Sofríelo con cebolla y tomate|Agrega arroz y 400 ml de agua, tapa 20 minutos y corona con huevos fritos
+Masaco de yuca|40|79:500 164:100|Pela y hierve la yuca hasta ablandarla, descarta el agua y la fibra central|Desala, cuece y tuesta el charque desmenuzado. Maja con la yuca caliente
+Sonso al horno|55|79:450 193:140 201:25|Pela y hierve la yuca, escúrrela y retira la fibra|Maja con queso rallado y mantequilla, forma cilindros y dora a 200 °C por 20 minutos
+Cuñapé|35|261:150 190:200 12:1 7:30|Amasa el queso rallado con almidón, huevo y leche hasta formar una masa suave|Forma bolitas, marca la base y hornea 18 minutos a 200 °C
+Humintas al horno|55|71:450 8:100 201:40 311:25|Muele el choclo y mezcla con mantequilla derretida y azúcar|Extiende en molde, intercala queso y hornea a 180 °C hasta cuajar y dorar
+Sajta de pollo|60|120:400 64:30 15:100 13:300 73:60|Sofríe cebolla y ají molido. Añade pollo y 400 ml de agua|Cuece 35 minutos hasta cocinar por completo con las arvejas y sirve sobre papas hervidas
+Picante de lengua|150|109:450 65:40 15:100 13:300|Hierve la lengua unas dos horas hasta ablandarla, pela y rebana|Sofríe cebolla y ají molido, guisa las rodajas con caldo 15 minutos y acompaña con papa cocida
+Saice tarijeño|45|102:250 73:80 13:250 65:25 15:80|Dora la carne con cebolla y ají triturado|Añade papa en cubitos, arvejas y 300 ml de agua. Cuece hasta que espese y esté tierno
+Pique macho|40|101:280 150:120 13:400 60:20 15:60 1:100|Dora las papas en bastones al horno a 220 °C durante 30 minutos|Saltea carne y salchicha en trozos hasta cocerlas. Sirve sobre papas con tomate, cebolla y locoto
+Fricasé paceño|120|115:450 64:40 290:150 299:100 68:8|Remoja mote y chuño por separado desde la víspera. Cocina ambos hasta ablandar|Hierve el cerdo con ajo y ají molido en un litro de agua hasta que se deshaga. Sirve con mote y chuño
+Plato paceño|40|71:250 72:200 13:300 190:160|Cuece las papas y el choclo en agua hasta que estén tiernos. Hierve las habas aparte|Dora lonjas de queso en sartén y monta sobre los vegetales escurridos
+Chairo|100|103:300 299:100 16:100 50:120 13:160|Remoja el chuño desde la víspera, enjuaga y machaca. Hierve la costilla en 1 litro de agua por una hora|Incorpora chuño, zanahoria y papa picadas. Cuece 25 minutos y añade repollo en tiras los últimos diez
+Jakonta|100|106:400 13:300 50:120 87:10|Hierve el osobuco en 1 litro de agua hasta que esté tierno y retira la espuma|Agrega papa partida y repollo, hierve 25 minutos y sirve con perejil picado
+Ají de papalisa|45|81:400 6:200 15:80 65:30|Hierve y aplasta ligeramente la papalisa lavada|Dora carne picada, cebolla y ají molido. Integra la papalisa con un poco de caldo y cocina diez minutos
+Chorrellana de hígado|25|108:300 1:180 15:100 62:80|Corta el hígado en láminas y cocínalo bien en sartén caliente|Saltea cebolla y pimentón en tiras, añade tomate y vierte sobre el hígado
+Ají de carne en tiras|55|6:300 64:35 13:300 15:60|Corta la carne fina y cuece en agua con ají triturado hasta ablandar|Integra papa cocida en dados y sirve con cebolla en pluma
+Arroz con queso chaqueño|30|9:150 7:200 193:140|Cuece arroz con 350 ml de agua hasta abrir el grano|Agrega leche caliente y queso en dados. Remueve a fuego lento hasta que quede cremoso
+Locro de gallina|100|130:450 9:100 79:250 94:4|Hierve la gallina en 1 litro de agua hasta que esté tierna. Cuece aparte la yuca pelada y descarta su agua|Añade arroz al caldo por 20 minutos. Incorpora la yuca y termina con orégano
+Wallake de pescado|35|132:350 13:250 89:8 15:60|Hierve papa en rodajas con cebolla y huacataya en 700 ml de agua|Incorpora el pescado limpio, cuece suavemente hasta que se separe en lascas y sirve con caldo
+Pejerrey frito del lago|25|132:300 254:60 20:1 14:50|Limpia los pejerreyes pequeños, seca y pasa por harina de maíz|Fríe por tandas hasta cocer y dorar, escurre y sirve con limón
+Soltero de habas|25|72:240 8:120 1:160 15:50 20:1|Hierve las habas hasta ablandar, pela y enfría|Mezcla con tomate, queso en dados y cebolla fina. Exprime limón encima
+Queso humacha|35|8:200 7:180 72:150 64:20 91:5|Hierve y pela las habas. Cocina el ají molido con un poco de agua|Incorpora leche, habas y queso en cubos a fuego bajo. Termina con hierbabuena
+Lagua de maíz|35|254:80 16:80 13:160 6:120|Hierve carne en trocitos, papa y zanahoria en 800 ml de agua hasta ablandar|Disuelve harina en agua fría y agrega en hilo. Remueve diez minutos hasta espesar
+Sopa de trigo|75|284:120 103:220 16:100 69:60|Remoja trigo desde la víspera y cuece con costilla en un litro de agua|Incorpora zanahoria y puerro picados y hierve hasta que carne y grano estén tiernos
+Chanka de pollo|50|122:400 72:150 15:80 91:8|Cuece el pollo en 800 ml de agua con cebolla partida por 35 minutos|Agrega habas peladas y cocina hasta ablandarlas y cocer el pollo. Perfuma con hierbabuena
+Anticuchos de res caseros|35|6:300 13:300 65:20 68:5|Hierve papas pequeñas. Corta carne en láminas y adoba con ajo y ají molidos|Ensarta en palitos, asa por ambos lados hasta cocer y sirve con las papas
+Chicharrón de cerdo|80|113:500 290:160 68:8 20:1|Remoja el mote la víspera y hiérvelo hasta ablandar. Cuece la costilla troceada con ajo y agua hasta que se evapore|Dora en su propia grasa y sirve con mote y limón
+Keperí al horno|150|104:500 18:2 68:8 13:300|Frota el vacío con ajo, añade jugo de naranja y tapa la fuente|Hornea a 170 °C dos horas con las papas, destapa y dora hasta que esté tierno
+Pastel de quinua|50|10:140 8:100 12:2 7:80|Lava y cuece la quinua con doble volumen de agua, deja entibiar|Mezcla con leche y huevos batidos, cubre con queso y hornea 25 minutos a 180 °C hasta cuajar
+Tawa tawas|30|252:180 12:1 14:80 313:20|Amasa harina con huevo y un chorrito de agua, estira fino y corta rombos|Fríe hasta inflar y dorar ambas caras. Escurre y espolvorea azúcar
+Rosquetes caseros|45|252:180 12:2 311:45 201:30|Bate los huevos con azúcar y mantequilla, integra harina y forma aros|Escalda los aros hasta que floten y hornea a 180 °C por 20 minutos
+Empanadas de queso|45|252:200 8:140 201:40 7:80|Mezcla harina, mantequilla y leche, amasa y extiende discos|Rellena con queso desmenuzado, repulga y hornea a 200 °C por 20 minutos
+Api morado|40|288:120 311:40 20:1|Remoja el maíz desde la víspera y muélelo con agua. Cuela y reserva el líquido|Hierve con 600 ml de agua y azúcar removiendo hasta espesar. Añade unas gotas de limón
+Mocochinchi|75|21:3 312:40|Pela y corta duraznos, deshidrata a baja temperatura hasta secar y remoja una noche|Hierve en un litro de agua hasta ablandar. Añade azúcar caramelizada y enfría
+Somó cruceño|100|286:130 311:35|Remoja maíz blanco una noche y machaca parte de los granos|Hierve en abundante agua hasta ablandar, endulza y enfría con su líquido
+#Desayunos
+Batido de papaya|5|22:1 7:300 11:30|Retira piel y semillas y corta la pulpa|Licúa con leche fría y avena hasta obtener una bebida espesa
+Muesli suizo|10|233:90 38:1 216:150|Remoja avena en yogur durante la noche en frío|Ralla la manzana, integra y reparte en dos cuencos
+Crepes de ricota|25|252:100 7:220 12:1 198:120 21:1|Bate leche, huevo y harina. Cuaja capas finas por ambos lados|Rellena con ricota y durazno picado y dobla en cuartos
+Huevos en nido de papa|35|13:300 12:2 195:50|Ralla y escurre la papa, forma nidos en moldes y hornea 20 minutos a 200 °C|Añade un huevo y queso en cada hueco y hornea hasta cuajar
+Arepas de maíz|30|254:160 8:100 201:20|Cuece harina con agua caliente hasta obtener una masa firme y forma discos|Dora en mantequilla por ambos lados y abre para rellenar de queso
+Gachas de amaranto|30|282:90 7:300 39:1|Hierve amaranto en agua hasta ablandar y escurre|Agrega leche y pera en cubitos, reduce removiendo hasta espesar
+Pan plano de sartén|25|253:160 216:120 303:10|Amasa yogur con harina y deja reposar diez minutos|Divide y estira discos, unta con aceite y cuece ambos lados hasta dorar
+Huevos a la copa de tomate|25|1:350 12:2 88:8|Vacía dos tomates grandes y coloca albahaca en el fondo|Casca un huevo en cada uno y hornea a 190 °C hasta cuajar
+Granola de semillas|30|11:140 292:20 293:20 312:30 14:20|Mezcla avena y semillas con azúcar humedecida y aceite|Extiende y tuesta a 160 °C por 20 minutos removiendo a mitad. Enfría
+Tazón de mango|10|23:1 216:200 291:15|Tritura medio mango con yogur y enfría|Corta el resto en abanico y coloca encima con chía hidratada
+Café de cebada con leche|25|285:60 7:250 315:20|Tuesta cebada hasta dorar bien y muélela|Hierve con agua diez minutos, filtra y mezcla con leche caliente y panela
+Tortilla de jamón enrollada|15|12:4 154:80 195:60|Bate los huevos y vierte una capa fina en sartén antiadherente|Cubre con jamón y queso, enrolla mientras cuaja y corta en ruedas
+Tostadas de camote|30|82:300 2:1 20:1|Corta láminas largas de camote y asa a 210 °C hasta dorar|Maja palta con limón y reparte sobre las láminas
+Porridge de cañahua|20|283:90 180:300 3:1|Lava y cuece la cañahua con agua hasta tierna|Añade bebida de avena y plátano machacado y remueve hasta ligar
+Bizcocho de naranja|45|252:160 12:3 18:2 311:70|Bate huevos y azúcar hasta triplicar volumen. Incorpora ralladura y dos cucharadas de jugo|Envuelve con harina y hornea en molde pequeño a 175 °C hasta que el centro salga seco
+Hash de pavo|25|156:120 13:300 61:80 15:40|Hierve papas en dados por diez minutos y escurre|Tuesta en sartén con pimentón y cebolla picados y termina con jamón de pavo
+Requesón con higos|10|198:200 35:4 293:15|Tuesta el sésamo en seco y corta los higos en cuartos|Bate ricota y reparte con higos y semillas
+Pan de plátano integral|55|3:2 253:140 12:2 201:40|Maja plátanos maduros y mezcla con mantequilla fundida y huevos batidos|Añade harina y hornea a 180 °C unos 40 minutos hasta que al pinchar salga limpio
+Muffins salados de brócoli|35|48:150 12:3 192:40 257:50|Cuece el brócoli al vapor y pica fino|Mezcla con huevos, harina y parmesano. Reparte en moldes y hornea a 180 °C hasta cuajar
+Atole de arroz|25|256:45 7:450 311:25|Disuelve harina en un poco de leche fría|Calienta el resto con azúcar, incorpora la mezcla y remueve a fuego bajo hasta espesar
+#Almuerzos
+Lasaña de carne|65|246:160 102:250 1:400 191:120|Dora la carne y reduce con tomate triturado. Hierve las láminas según el envase|Alterna pasta, salsa y queso y gratina a 190 °C por 25 minutos
+Pastel de papa|50|13:500 102:240 15:80 7:80|Hierve papas y maja con leche. Sofríe carne y cebolla hasta cocer|Cubre el sofrito con puré y gratina a 210 °C por 15 minutos
+Arroz marinero|40|9:160 141:150 144:180 1:150|Sofríe tomate, añade arroz y 400 ml de agua y cuece 12 minutos|Agrega camarón limpio y mejillones limpios, tapa hasta cocción completa y descarta conchas cerradas
+Guiso de frejol negro|95|267:160 159:70 15:80 61:90|Remoja una noche, cambia el agua y hierve el frejol hasta ablandar|Dora tocino con cebolla y pimentón, integra al guiso y reduce
+Pavo relleno de acelga|45|126:350 45:150 194:60|Escalda y escurre acelga, mezcla con queso y enrolla en filetes finos de pavo|Sujeta los rollos y hornea a 190 °C hasta cocer completamente el centro
+Chuletón con puré de zapallo|35|114:350 56:400 201:25|Hierve y escurre zapallo, tritura con mantequilla|Dora las chuletas por ambas caras y termina tapadas hasta cocer. Sirve sobre el puré
+Trigo salteado con hongos|65|284:160 76:180 69:80 303:20|Remoja el trigo la víspera y hierve hasta tierno. Escurre|Saltea puerro y hongos laminados en aceite, añade trigo y dora
+Pescado en papillote|30|138:320 57:160 16:100 20:1|Distribuye verduras en tiras sobre papel de horno y coloca encima los filetes|Rocía con limón, cierra paquetes y hornea a 190 °C hasta que el pescado se desmenuce
+Pollo en salsa de mango|35|5:320 23:1 60:8 20:1|Tritura mango con limón y locoto sin semillas|Dora el pollo en cubos, añade salsa y cocina tapado hasta cocer completamente
+Canelones de espinaca|50|250:150 4:220 198:180 1:300|Cuece la pasta, escurre y rellena con espinaca salteada y ricota|Cubre con tomate triturado y hornea a 190 °C por 25 minutos
+Lentejas con chorizo|50|265:160 147:140 16:100 15:80|Dora chorizo en rodajas con cebolla y zanahoria|Añade lentejas lavadas y 650 ml de agua. Hierve hasta que todo esté tierno
+Hamburguesas de quinua roja|45|227:140 12:1 257:40 15:50|Enjuaga y hierve quinua hasta tierna, escurre y enfría|Liga con huevo, harina y cebolla picada. Forma discos y cocina por ambos lados hasta cuajar
+Fideos con camarones|25|240:160 141:220 68:6 306:15|Hidrata los fideos según el envase y escurre|Saltea ajo y camarones en aceite de sésamo hasta opacos. Incorpora fideos y mezcla
+Asado de tira|120|103:500 82:300 92:5 68:8|Frota costillas con ajo y romero y cubre la fuente|Asa a 170 °C hasta tiernas, agrega camote en gajos los últimos 40 minutos y destapa para dorar
+Ñoquis con queso azul|20|248:350 200:60 207:120|Funde queso en crema a fuego bajo sin hervir|Cuece los ñoquis hasta que floten, escurre y envuelve en la salsa
+Berenjena rellena de carne|50|59:450 102:200 1:160 192:30|Asa mitades de berenjena a 200 °C hasta ablandar y extrae la pulpa|Dora carne con tomate y pulpa hasta cocer. Rellena y gratina con queso
+Malaya de falda al horno|120|107:450 64:30 68:10 13:350|Hierve falda hasta ablandar y adoba con ají y ajo triturados|Coloca con papas precocidas y hornea a 210 °C hasta dorar
+Polenta con ragú|45|254:120 102:180 1:240 15:60|Dora carne y cebolla, agrega tomate y reduce a fuego lento|Vierte harina en lluvia en 500 ml de agua hirviendo, remueve hasta cocer y cubre con ragú
+Brochetas de cerdo y piña|30|112:320 29:1 62:120|Corta cerdo, piña pelada y pimentón en cubos parejos|Ensarta alternando las piezas y asa girando hasta cocer el cerdo por completo
+Arvejas partidas con costilla|80|298:160 167:230 16:100|Remoja las arvejas la víspera y hierve en agua limpia con la costilla|Agrega zanahoria picada y cuece hasta que espese y la carne esté tierna
+Ravioles con mantequilla de hierbas|20|247:350 201:40 93:4 87:8|Hierve ravioles según el envase y reserva un poco de agua|Dora mantequilla con tomillo, emulsiona con el agua y mezcla pasta y perejil
+Croquetas de pescado|40|137:300 13:250 12:1 252:40|Cuece pescado y papas por separado. Desmenuza y mezcla con puré y huevo|Forma cilindros, enharina y hornea a 210 °C hasta dorar y cuajar
+Quinua con habas y quesillo|30|229:140 72:180 197:100 89:5|Enjuaga y cocina la quinua. Hierve y pela habas aparte|Mezcla en caliente con quesillo desmenuzado y huacataya picada
+Pollo crujiente de avena|35|124:320 11:90 12:1 14:20|Pasa filetes finos por huevo batido y avena triturada|Rocía con aceite y hornea a 200 °C girando hasta dorar y cocinar el centro
+Cebada cremosa al puerro|55|285:150 69:120 204:80 192:30|Hierve cebada hasta tierna y escurre. Ablanda el puerro picado en sartén|Incorpora cebada y crema, reduce y termina con parmesano
+#Cenas
+Sopa de cebolla|45|63:400 201:25 195:60|Corta cebolla en plumas y carameliza lentamente en mantequilla|Añade 600 ml de agua, hierve 15 minutos y gratina en cuencos con queso
+Vichyssoise|40|69:250 13:200 204:90|Rehoga puerro y cuece con papas en agua hasta tiernos|Tritura con crema, cuela y deja enfriar antes de servir
+Rollitos de lechuga y pollo|25|46:150 5:250 16:90 306:10|Saltea pollo picado y zanahoria en aceite de sésamo hasta cocer|Lava las hojas, seca y envuelve el relleno tibio en ellas
+Calabacines con huevo|25|57:350 12:2 192:35|Parte los calabacines, vacía el centro y hornea 12 minutos a 200 °C|Añade huevo y parmesano en cada hueco y hornea hasta cuajar
+Tomates rellenos fríos|30|1:400 9:90 325:100 216:60|Hierve arroz, escurre y enfría rápidamente. Vacía los tomates|Mezcla arroz con palmito picado y yogur y rellena los tomates
+Sopa de huevo en hebras|15|12:2 242:60 87:8|Hierve la pasta en 600 ml de agua hasta tierna|Vierte huevo batido en hilo removiendo hasta cuajar y agrega perejil
+Tarta de puerros|50|252:140 201:60 69:200 12:2 7:80|Amasa harina con mantequilla y agua fría, forra un molde y prehornea diez minutos a 180 °C|Añade puerro salteado con leche y huevos batidos y hornea hasta cuajar
+Champiñones al ajillo|15|76:350 68:10 303:25 87:10|Limpia y corta hongos por la mitad, dora en aceite caliente|Añade ajo laminado, saltea dos minutos y sirve con perejil
+Coliflor con bechamel|35|49:450 7:240 252:20 201:20|Cuece coliflor al vapor. Tuesta harina con mantequilla|Añade leche batiendo hasta espesar, cubre la coliflor y gratina
+Ensalada tibia de papalisa|30|81:320 15:60 87:10 20:1|Hierve papalisa lavada hasta tierna y corta en mitades|Añade cebolla fina, perejil y jugo de limón mientras sigue tibia
+Puré de arveja y menta|20|96:350 95:5 201:20|Hierve arvejas y reserva parte del agua|Tritura con mantequilla y menta, ajusta textura con el agua y sirve caliente
+Tortitas de choclo|25|71:240 12:2 252:45 14:15|Tritura la mitad del choclo y mezcla con granos enteros, harina y huevo|Dora cucharadas en sartén aceitada hasta cocer ambos lados y centro
+Botes de pepino|15|58:300 194:100 156:90|Corta pepino a lo largo y vacía semillas|Pica jamón de pavo, mezcla con queso crema y rellena
+Consomé de verduras|40|53:120 70:120 69:120 16:120|Dora las verduras partidas y cubre con un litro de agua|Hierve suavemente media hora, cuela y devuelve zanahoria en cubitos
+Frittata de pimientos|25|61:100 62:100 12:4 191:60|Saltea pimientos en tiras hasta ablandar y agrega huevo batido|Reparte mozzarella y cocina tapado a fuego bajo hasta cuajar
+Pizza de sartén|30|252:160 216:100 191:120 1:160 88:5|Amasa harina y yogur, estira fino y dora una cara en sartén|Voltea, añade tomate triturado y mozzarella, tapa hasta cocer y termina con albahaca
+Crema de remolacha|40|67:300 39:1 216:70|Hierve remolacha pelada en cubos y añade pera al final|Tritura con agua de cocción y sirve con yogur
+Sopa de conchitas|25|238:100 1:200 16:80 73:70|Tritura tomate y hierve con 600 ml de agua y zanahoria en dados|Añade pasta y arvejas y cuece hasta ablandar
+Ensalada caprese|10|75:220 191:150 88:12 303:15|Parte tomates y corta mozzarella en dados|Alterna con albahaca lavada y rocía aceite
+Puré de yuca al ajo|35|79:450 68:8 7:100 201:20|Pela y hierve la yuca hasta tierna, descarta agua y fibra|Dora ajo en mantequilla y maja con yuca y leche caliente
+#Saludables
+Bowl de salmón y arroz integral|45|136:250 219:130 58:100|Cuece arroz hasta tierno y asa salmón hasta que se separe en lascas|Reparte sobre el arroz con pepino fresco laminado
+Ensalada de lenteja negra|35|266:140 51:70 75:150 20:1|Cuece lentejas hasta tiernas, escurre y enfría|Combina con rúcula, tomates partidos y zumo de limón
+Batido verde|8|4:60 29:1 91:6|Lava espinaca y hierbabuena y pela la piña|Licúa con agua fría hasta homogeneizar y sirve enseguida
+Pera con berros y queso azul|10|39:2 52:100 200:50|Lava y seca berros, corta peras en gajos finos|Distribuye en capas y termina con queso desmenuzado
+Tabulé de trigo bulgur|30|295:120 87:40 1:160 20:1|Hidrata bulgur en agua caliente hasta tierno y escurre|Añade perejil picado, tomates en cubitos y limón
+Rollos de acelga|45|45:250 227:100 102:150|Escalda hojas, cuece quinua y dora carne hasta cocer|Rellena las hojas con la mezcla y termina al vapor diez minutos
+Palta rellena de camarón|20|2:2 141:180 20:1 86:8|Cuece camarones limpios hasta opacos y enfría|Parte paltas, retira semillas y rellena con camarón, limón y cilantro
+Ensalada de col morada|15|54:180 16:100 40:1 216:60|Ralla col, zanahoria y manzana|Masajea con yogur y deja reposar cinco minutos en frío
+Garbanzos crujientes|100|272:160 303:15 92:4|Remoja la víspera y hierve en agua limpia hasta tiernos. Escurre y seca|Mezcla con aceite y romero y tuesta a 200 °C durante 25 minutos
+Sopa de avena y espinaca|20|11:80 4:150 16:80|Hierve zanahoria rallada en 600 ml de agua|Incorpora avena, remueve diez minutos y añade espinaca hasta ablandar
+Ensalada de cañahua|30|283:120 58:100 66:80 20:1|Lava y hierve cañahua hasta tierna, escurre y enfría|Agrega pepino y rábano en rodajas y aliña con limón
+Merluza sobre espinaca|25|137:300 4:220 68:6 303:15|Cuece los filetes al vapor hasta que se separen en lascas|Saltea espinaca con ajo y aceite y sirve como base
+Bocados de avena y manzana|30|11:130 38:2 292:20|Ralla manzanas y mezcla con avena y linaza molida hidratada|Forma discos y hornea a 180 °C por 20 minutos
+Carpaccio de zapallito|15|57:260 20:1 192:40 303:15|Lava y lamina el zapallito muy fino|Marina diez minutos con limón y aceite y termina con lascas de parmesano
+Tazón de pollo y coliflor|30|5:280 49:300 73:80 14:15|Ralla coliflor y saltea con arvejas cocidas en la mitad del aceite|Dora pollo en tiras con el resto hasta cocer por completo y sirve encima
+#Internacionales
+Gnocchi alla sorrentina|30|248:300 1:250 191:100 88:8|Reduce tomate triturado y hierve ñoquis hasta que floten|Mezcla con salsa y mozzarella, gratina y termina con albahaca
+Ratatouille|50|59:180 57:180 1:240 61:100 303:20|Tritura pimiento y parte del tomate y extiende en una fuente|Alterna rodajas del resto de vegetales, rocía aceite y hornea a 190 °C hasta tiernos
+Tortilla española|35|13:400 12:4 63:100 14:50|Ablanda papa laminada y cebolla en aceite y escurre|Mezcla con huevo batido y cuaja en sartén volteando a mitad
+Gazpacho andaluz|15|1:450 58:100 62:60 68:3 303:20|Lava y corta las verduras y pela el ajo|Tritura con aceite y agua fría, cuela y enfría
+Fettuccine Alfredo|20|251:180 201:45 192:70|Cuece la pasta y reserva agua de cocción|Fuera del fuego emulsiona mantequilla, parmesano y agua caliente con la pasta
+Dhal de coco|35|264:160 178:200 68:6 15:80|Rehoga cebolla y ajo, añade lentejas enjuagadas y 400 ml de agua|Cuando estén tiernas incorpora leche de coco y reduce hasta cremoso
+Arroz cantonés|40|224:150 12:2 154:80 96:80 306:15|Cuece arroz, extiende para que pierda vapor y prepara huevo revuelto aparte|Saltea jamón y arvejas cocidas en aceite de sésamo, añade arroz y huevo
+Minestrone|95|269:100 238:80 53:60 16:100 1:200|Remoja frejoles la víspera, cambia agua y hierve hasta tiernos|Añade verduras en cubos al caldo, hierve 15 minutos y cocina la pasta dentro
+Ensalada griega|15|1:200 58:150 323:60 8:100 303:15|Corta tomate y pepino en trozos y deshuesa aceitunas|Mezcla con queso en dados y aliña con aceite
+Patatas bravas|40|13:450 1:180 65:20 14:30|Corta papas en cubos, aceita y hornea a 220 °C hasta dorar|Cuece tomate con ají molido, tritura y vierte sobre las papas
+Pollo glaseado a la naranja|30|5:300 18:2 312:20 293:10|Dora tiras de pollo hasta cocer. Exprime las naranjas|Reduce el jugo con azúcar, glasea el pollo y espolvorea sésamo tostado
+Gambas al pilpil|15|142:300 68:12 303:40 65:10|Pela y limpia los langostinos. Calienta ajo laminado y ají en aceite|Agrega langostinos y remueve hasta opacos y cocidos. Sirve en la cazuela
+Pasta primavera|25|237:180 48:120 73:80 16:80 303:20|Cuece pasta y añade brócoli, arvejas y zanahoria fina los últimos minutos|Escurre cuando todo esté tierno y saltea en aceite
+Risotto de remolacha|40|226:150 67:200 15:60 192:40|Cuece remolacha en cubos y tritura. Sofríe cebolla y nacara arroz|Agrega agua caliente de a poco removiendo 20 minutos. Integra puré y parmesano
+Pescado a la puttanesca|30|138:300 1:250 326:20 323:50|Reduce tomate picado con alcaparras y aceitunas deshuesadas|Añade filetes y cocina tapado hasta que se desmenucen
+Sopa francesa de pescado|40|137:180 145:120 69:100 1:200|Rehoga puerro con tomate y añade 600 ml de agua|Cuece calamar limpio en aros hasta tierno y añade merluza al final hasta cocer
+Baba ganush|45|59:450 293:35 20:1 68:4|Asa berenjenas pinchadas a 210 °C hasta blandas y retira pulpa|Muele sésamo tostado y mezcla con pulpa, ajo y jugo de limón
+#Postres
+Flan casero|65|7:350 12:3 311:90|Carameliza la mitad del azúcar y cubre moldes. Bate el resto con leche y huevos|Vierte en moldes y hornea al baño María a 160 °C hasta cuajar. Enfría
+Helado de mango|15|23:2 216:150|Pela, corta y congela el mango en dados|Tritura con yogur, devuelve al congelador hasta firme y sirve
+Natilla de coco|25|178:350 260:30 311:45|Disuelve almidón en parte de la leche de coco fría|Calienta el resto con azúcar, integra y remueve hasta espesar. Enfría en copas
+Crumble de durazno|40|21:4 11:80 201:45 312:30|Corta duraznos sin hueso en gajos y acomoda en fuente|Arenar mantequilla con avena y azúcar, cubrir y hornear a 180 °C hasta dorar
+Mousse de maracuyá|20|28:4 205:200 208:100|Cuela pulpa de maracuyá y mezcla con leche condensada|Incorpora crema batida con movimientos envolventes y refrigera hasta firme
+#Meriendas
+Chips de oca|30|80:350 14:15|Lava y lamina oca muy fina, seca y unta aceite|Distribuye sin superponer y hornea a 180 °C hasta crujiente
+Bolitas de queso y sésamo|15|194:120 8:80 293:35|Mezcla queso crema con queso desmenuzado y enfría|Forma bolitas y rueda sobre sésamo tostado
+Dip de palmito|10|325:200 216:100 20:1|Escurre y pica palmito reservando unos dados|Tritura con yogur y limón, reincorpora los dados y enfría

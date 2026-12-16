@@ -1,0 +1,22 @@
+{% extends 'tienda.html' %}
+{% block tienda %}
+<a class="link" href="/carrito">← Editar carrito</a>
+<form method="post" class="columnas">{{ token() }}
+<div class="card panel entrega">
+<h2>Datos de entrega</h2>
+{% for lugar in lugares %}<a class="link" href="/checkout?ubicacion={{ lugar.id }}">{{ icon('home') }} {{ lugar.alias }}</a> {% endfor %}
+<a class="link" href="/perfil#direcciones">Mis direcciones</a>
+<p>Usa datos ficticios. No se hará ningún cobro ni envío real.</p>
+{% if request.method=='POST' %}<strong role="alert">Revisa los datos obligatorios y el método de pago.</strong>{% endif %}
+{% for k,t in [('destinatario','Nombre del destinatario'),('ciudad','Ciudad'),('direccion','Dirección de entrega'),('referencia','Referencia (opcional)')] %}
+<label>{{ t }}<input name="{{ k }}" maxlength="150" value="{{ datos[k] }}" {% if k!='referencia' %}required pattern=".*\S.*"{% endif %}></label>
+{% endfor %}
+<label>Tiempo de entrega simulado<select name="modo">
+<option value="normal">Normal · 35 minutos</option>
+<option value="demo" {% if request.form.modo=='demo' %}selected{% endif %}>Demostración acelerada · 60 segundos</option>
+</select></label>
+<label>Método de pago simulado<select name="pago" required>{% for pago in pagos %}<option {% if pago==datos.pago %}selected{% endif %}>{{ pago }}</option>{% endfor %}</select></label>
+</div>
+<div class="card panel"><h2>Tu pedido</h2>{{ detalle(filas) }}{{ importes(subtotal,envio,total) }}
+<button class="btn">Confirmar pedido simulado</button></div></form>
+{% endblock %}

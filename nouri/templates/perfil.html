@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from 'tienda.html' import token with context %}
+{% block contenido %}
+<div class="row titulo"><h1>Mi perfil</h1>
+<form method="post" action="/salir">{{ token() }}<button class="link">Cerrar sesión</button></form></div>
+<div class="opciones"><a href="/plus">Nouri Plus</a>
+<a href="/pedidos">{{ icon('box') }} Mis pedidos</a>
+<a href="#direcciones">{{ icon('home') }} Direcciones</a>
+{% if g.usuario.rol=='admin' %}<a href="/admin">{{ icon('pantry') }} Administración</a>{% endif %}
+</div>
+<div class="duo">
+<form method="post" class="card cuenta bloque">
+{{ token() }}<h2>Datos personales</h2>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<label>Nombre<input name="nombre" required maxlength="60" value="{{ request.form.get('nombre',g.usuario.nombre) }}"></label>
+<label>Correo electrónico<input name="correo" type="email" required value="{{ request.form.get('correo',g.usuario.correo) }}"></label>
+<label>Contraseña actual<input type="password" name="actual" autocomplete="current-password"></label>
+<small>Necesaria para cambiar el correo o la contraseña.</small>
+<details><summary>Cambiar contraseña</summary>
+<label>Nueva contraseña<input name="nueva" type="password" autocomplete="new-password" minlength="15" maxlength="128"></label>
+<label>Repetir nueva contraseña<input name="repetir" type="password" autocomplete="new-password"></label></details>
+<button class="btn">Guardar cambios</button>
+</form>
+<section id="direcciones" class="card cuenta bloque">
+<h2>Direcciones de entrega</h2>
+<p>Usa datos ficticios para la simulación.</p>
+{% for d in lugares %}
+<details><summary>{{ d.alias }}{{ ' · Principal' if d.principal }}</summary>{{ formulario(d) }}</details>
+{% else %}<p>Aún no guardaste direcciones.</p>{% endfor %}
+<details {% if not lugares %}open{% endif %}><summary>Agregar dirección</summary>{{ formulario({}) }}</details>
+</section>
+</div>
+{% include 'push.html' %}
+<section class="card bloque instalacion"><h2>Nouri en tu teléfono</h2>
+<p>En Android, abre el menú de Chrome y selecciona Instalar aplicación o Añadir a pantalla de inicio. En iPhone, abre Compartir en Safari y toca Añadir a pantalla de inicio. Activa Abrir como app web si aparece.</p>
+<small>Necesitas conexión para consultar y guardar datos. Usa HTTPS en tu teléfono.</small>
+<button class="btn" type="button" hidden id="instalar">Instalar Nouri</button></section>
+<details class="card bloque"><summary>Solicitudes sobre mis datos</summary>
+<form action="/datos/solicitar" method="post" class="cuenta">{{ token() }}
+<p>La solicitud se revisa manualmente. Tus datos se conservan mientras se procesa.</p>
+<button class="link" name="tipo" value="exportacion">Solicitar exportación</button>
+<button class="link" name="tipo" value="eliminacion">Solicitar eliminación</button></form></details>
+{% endblock %}
+{% macro formulario(d) %}
+<form method="post" action="/direcciones">{{ token() }}
+<input type="hidden" name="id" value="{{ d.id }}">
+{% for k,n in [('alias','Alias'),('destinatario','Destinatario'),('ciudad','Ciudad'),('direccion','Dirección'),('referencia','Referencia opcional')] %}
+<label>{{ n }}<input name="{{ k }}" value="{{ d[k] }}" maxlength="150" {% if k!='referencia' %}required{% endif %}></label>
+{% endfor %}
+<label><input type="checkbox" name="principal" {% if d.principal %}checked{% endif %}> Dirección principal</label>
+<button class="btn">Guardar dirección</button>
+{% if d %}<button name="accion" value="eliminar" formnovalidate class="link">Eliminar dirección</button>{% endif %}
+</form>
+{% endmacro %}

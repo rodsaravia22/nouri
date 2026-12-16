@@ -1,0 +1,8 @@
+{% extends 'tienda.html' %}
+{% block tienda %}
+{% for p in pedidos %}
+<a class="card panel pedido" href="/pedidos/{{ p.id }}"><div class="par"><h2>Pedido #{{ p.id }}</h2><b class="estado">{{ "Cancelado" if p.cancelado else etapas[4 if p.estado=='recibido' else p.etapa] }}</b></div>
+<small>{{ p.fecha }} · Envío {{ p.envio_centavos|bs }} · {{ p.ciudad }} · {{ p.direccion }}</small>
+<div class="par"><strong>{{ p.total_centavos|bs }}</strong><span>Ver detalle →</span></div></a>
+{% else %}<div class="card vacio"><h2>Aún no tienes pedidos</h2><p>Cuando confirmes una compra, podrás seguirla aquí.</p><a class="btn" href="/mercado">Explorar el mercado →</a></div>{% endfor %}
+{% endblock %}

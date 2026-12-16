@@ -1,95 +1,29 @@
 # Plan técnico de Nouri
 
-## Arquitectura propuesta
+## Cierre por GitFlow · v1.0.0
 
-Una aplicación Flask renderiza HTML5 con Jinja2. El navegador envía formularios y recibe páginas completas. Las rutas validan entradas y llaman a funciones de negocio. Estas reciben datos simples y delegan la persistencia a consultas SQLite parametrizadas. CSS3 resuelve el diseño adaptable. JavaScript vanilla queda reservado a mejoras opcionales, como previsualizar una cantidad.
+La rama release/v1.0.0 parte de 5845a9b en develop, con los PR #1 a #8 integrados. El alcance del cierre es documental. El [PR #9](https://github.com/rodsaravia22/nouri/pull/9) solicita revisión hacia main. La aprobación del PR #8 corresponde únicamente a esa entrega.
 
-Un solo proceso de aplicación y una base local bastan para el hogar de demostración. Separar los cálculos de las rutas permite explicar y probar cada regla de forma independiente.
+Tras la revisión humana del último commit de la rama de release, comprobar que la base siga siendo main y que no existan conflictos ni controles pendientes. Conservar el historial con merge commit, devolver a develop los ajustes de cierre y etiquetar el commit integrado en main. Comprobar ambos historiales antes de publicar las notas. Mantener las ramas y la base de producción intactas.
 
-## Estructura futura
+## Arquitectura del esquema v10
 
-| Ruta prevista | Responsabilidad |
-|---|---|
-| nouri/__init__.py | Crear Flask, cargar configuración y registrar módulos |
-| nouri/db.py, nouri/schema.sql, nouri/seed.sql | Conexión por solicitud, esquema y datos ilustrativos |
-| nouri/catalogo.py | Lectura compartida de productos, unidades y precios |
-| nouri/inicio.py, nouri/despensa.py | Resumen, navegación y operaciones de inventario |
-| nouri/recetas.py, nouri/plan.py, nouri/lista.py | Detalle, coincidencia, calendario y faltantes |
-| nouri/mercado.py, nouri/pedidos.py | Catálogo, carrito, importes, registro y recepción |
-| nouri/templates/ | Plantilla base y subcarpetas por módulo |
-| nouri/static/ | Estilos, fotografías, iconos y mejoras opcionales |
-| instance/nouri.sqlite3 | Datos locales excluidos de Git |
-| tests/ | Fixtures, pruebas de cálculos, rutas e integración con Pytest |
-| requirements.txt, README.md | Dependencias e instrucciones reproducibles cuando exista la aplicación |
+Migrar después del respaldo. Resolver vigencia antes de despachar la ruta. Tratar cada período como [inicio, fin) en segundos UTC con meses calendario de Bolivia. Mantener avisos como fuente de eventos y registrar entregas por dispositivo en la misma transacción. Enviar fuera del bloqueo de escritura. Verificar por separado navegación, cifrado y recepción real. No desplegar ni integrar sin revisión y autorización.
 
-## Modelo relacional
+## Flujo de datos
 
-Las claves id son enteras. Los campos terminados en _id referencian la tabla correspondiente. Las parejas indicadas como clave evitan filas duplicadas. Se activarán las claves foráneas en cada conexión.
-
-| Tabla | Clave | Otros campos y restricciones |
+| Requisitos | Implementación | Decisión de diseño |
 |---|---|---|
-| productos | id | nombre único, unidad_base, referencia positiva, precio_centavos no negativo, foto |
-| despensa | producto_id | cantidad no negativa |
-| recetas | id | nombre, preparación ordenada, foto |
-| ingredientes | receta_id + producto_id | cantidad positiva |
-| planes | id | inicio en fecha ISO, duración de 7 o 30, activo con índice único parcial para el valor verdadero |
-| dias_plan | plan_id + fecha | receta_id, fecha dentro del intervalo validada en servidor |
-| carrito | producto_id | cantidad positiva |
-| pedidos | id | fecha, dirección, estado, envío_centavos, total_centavos, recibido_en opcional |
-| lineas_pedido | pedido_id + producto_id | nombre, unidad, cantidad, referencia, precio_centavos y subtotal_centavos históricos |
-
-Un producto tiene como máximo una fila en despensa y una en carrito. Recetas y productos se relacionan muchos a muchos mediante ingredientes. Cada plan contiene varias fechas y cada fecha asignada apunta a una receta. Un pedido agrupa líneas que conservan la referencia al producto. Impedir borrar productos referenciados o cambiar su unidad base. Quitar de despensa solo elimina la fila de inventario.
-
-La lista se calcula al consultarla, sin tabla propia. El catálogo inicial compartirá identificadores entre los módulos. La carga inicial debe poder repetirse sin duplicar datos ni reiniciar saldos. Se propone incluir arroz y huevos para reproducir los ejemplos.
-
-## Contratos entre módulos
-
-Los nombres son propuestas de funciones Python internas. Las cantidades se intercambian en la unidad del catálogo y los importes en centavos de Bs.
-
-| Proveedor | Entrada → salida | Consumidor y garantía |
-|---|---|---|
-| Catálogo | identificador → nombre, unidad, referencia, precio y foto | Todos usan el mismo identificador. Producto desconocido produce error. |
-| Despensa | consulta → diccionario de producto a cantidad | Inicio, recetas y lista leen el saldo actual. Ausencia equivale a cero. |
-| Recetas | receta y saldos → detalle, suficientes, total y porcentaje | Inicio y recetas ordenan con RN02. Plan usa los requisitos completos. |
-| Plan | plan activo → asignaciones por fecha con ingredientes | Lista agrega por producto antes de restar saldos. Sin plan devuelve lista vacía. |
-| Lista | asignaciones y saldos → faltantes positivos por producto | Mercado vuelve a calcular al transferir y combina con RN04. |
-| Mercado | carrito y dirección → pedido con líneas y total | Pedidos usa precios de servidor y aplica RN05. |
-| Despensa | conexión, producto y cantidad recibida → nuevo saldo | Pedidos reutiliza la conexión abierta. La operación de inventario no confirma la transacción por su cuenta. |
-| Pedidos | identificador → recibido o ya recibido | Inicio y despensa vuelven a leer los saldos. Un identificador inexistente devuelve error. |
-
-### Operaciones críticas
-
-1. **Registrar.** En una transacción validar dirección y carrito, leer precios, calcular cada línea con aritmética decimal y guardar cabecera y detalle. Vaciar el carrito y confirmar juntos. Ante error conservar el carrito.
-2. **Recibir.** En una transacción intentar cambiar a recibido solo el pedido en camino. Si ninguna fila cambia, distinguir entre inexistente y ya recibido, sin sumar. Si cambia una, agregar todas las cantidades a despensa y confirmar. Cualquier fallo revierte también el estado.
-3. **Navegar.** Usar GET para lecturas y POST para cambios con protección frente a solicitudes falsificadas. Redirigir tras el éxito. Ante datos inválidos conservar los campos y mostrar un mensaje junto al control.
-
-## Interfaz
-
-Diseñar primero para móvil. En inicio, mostrar un resumen de despensa, la receta del día, recomendaciones y acceso a faltantes. La barra inferior incluye Inicio, Despensa, Recetas, Plan y Mercado. La lista se abre desde Plan y el carrito y los pedidos desde Mercado. En escritorio, ampliar a columnas y trasladar la navegación a la cabecera.
-
-| Color | Uso |
-|---|---|
-| Verde bosque #234D38 | Encabezados, navegación activa y botones destacados |
-| Verde principal #367C54 | Acciones y enlaces |
-| Verde suave #DCE9D9 | Selección y fondos secundarios |
-| Crema #F8F7F2 | Fondo general |
-| Blanco #FFFFFF | Tarjetas y superficies |
-| Texto principal #202B24 | Lectura y etiquetas |
-
-Usar tipografía moderna del sistema, tarjetas redondeadas, espacio generoso, iconos lineales con etiquetas y fotografías locales de alimentos con permiso de uso y texto alternativo. Indicar coincidencias con porcentaje y cantidades, además del color. Para 30 días, agrupar por semana en móvil. Incluir estados vacíos, foco visible, controles táctiles de al menos 44 px y confirmación de eliminación. Mostrar precios en Bs, envío separado y aviso de simulación antes del pedido.
+| RF01–02, RF10, P01–05 | inicio, importar, medidas, catalogo y despensa | Las fichas comerciales identifican envases. Los lotes conservan presentación y caducidad. El saldo culinario agrupa por ingrediente en g, ml o unidades. |
+| RF03–06, RF34, RF37 | recetas, energia, plan y lista | Se comparan cantidades suficientes, se agregan las necesidades de 7 o 30 días y se descuenta el saldo una vez. |
+| RF07–09, RF21–25, RF35 | mercado, pedidos y delivery | El servidor calcula envases e importes en centavos, conserva el precio histórico y acredita todas las líneas en una transacción. |
+| RF11–18, RF26–31, RF33, RF38 | auth, perfil, admin y plus | La sesión determina el titular. La vigencia controla el acceso y la tarifa. El panel requiere rol administrativo. |
+| RF19–20, RF32, RF36, RF39–40 | pwa, plantillas, sw.js y push | La PWA limita la caché a recursos públicos. La campana funciona sin permiso Web Push. Cloudflare Workers invoca el procesador cada minuto. |
 
 ## Integración
 
-1. Partir de la documentación en `main`, crear `develop` desde ella y luego `feature/pantry` desde `develop`. Al recibir las instrucciones de diseño y programación, preparar Flask, esquema, catálogo, datos de ejemplo e inventario en la rama de Alejandro. Coordinar los datos con Jorge y Diego.
-2. Revisar y fusionar A01–A04 en `develop`. Alejandro continúa con despensa e inicio. Cuando cada integrante comience su módulo, crear su rama desde la base integrada en `develop`. Jorge trabajará en `feature/recipes-planner` y Diego en `feature/market-delivery`.
-3. Integrar entregas pequeñas en `develop` por revisión. Coordinar cambios al esquema con Alejandro. Conectar la transferencia cuando estén listos lista y carrito. Verificar el recorrido completo antes del cierre.
-4. Crear `release/v1.0.0` desde el commit de `develop` que haya superado la validación integrada I01. Aplicar solo correcciones de cierre y repetir las pruebas. Tras aprobación, integrar en `main`, etiquetar v1.0.0 y devolver correcciones a `develop`.
+Los PR [#1](https://github.com/rodsaravia22/nouri/pull/1), [#2](https://github.com/rodsaravia22/nouri/pull/2) y [#3](https://github.com/rodsaravia22/nouri/pull/3) conectaron despensa, planificación y mercado. Los PR #4 y #5 incorporaron cuentas, PWA y compatibilidad de migraciones. Los PR #6 a #8 completaron el recetario, Plus, avisos y tarifas. [Tareas y dependencias](TASKS.md) · [Contratos](INTEGRACION.md).
 
-Publicar únicamente las ramas, etiquetas y cambios autorizados.
+## Verificación integrada I01
 
-## Estrategia de pruebas
-
-- **Unitarias.** Pytest parametrizado para suficiencia exacta, parcial y nula, empates, suma de días, máximo del carrito, precios por kg, litro y unidad, y redondeo de medio centavo.
-- **Integración.** Usar cliente de pruebas Flask con SQLite temporal por caso. Verificar claves, fechas límite, entradas inválidas, persistencia al reabrir, precio histórico, doble confirmación y reversión tras un fallo en la segunda línea.
-- **Recorrido.** Registrar 300 g, planificar dos veces 200 g, transferir dos veces el faltante de 100 g, pedir, recibir dos veces y comprobar 400 g finales antes del consumo manual.
-- **Interfaz.** Revisar RNF01 en móvil y escritorio, textos de simulación, estados vacíos y navegación por teclado. Registrar resultados reales y pendientes en cada revisión. No hay pruebas de aplicación ejecutadas en esta fase.
+Seguir el [recorrido de defensa](README.md#recorrido-para-la-defensa) con datos ficticios. Contrastar el saldo antes y después de recibir, repetir la confirmación y comprobar el aislamiento con otra cuenta. Probar vencimiento y renovación con reloj controlado. Ejecutar pytest, comparar el registro de imágenes y comprobar integridad en una base temporal. Consultar [resultados y límites](VALIDATION.md) y el [procedimiento de actualización](DEPLOY.md).

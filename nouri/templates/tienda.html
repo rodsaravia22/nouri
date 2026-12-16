@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% macro token() %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endmacro %}
+{% macro imagen(p) %}
+<div class="producto">{% if p.imagen %}<img loading="lazy" decoding="async" src="/static/{{ p.imagen }}" alt="{{ p.nombre }}">{% else %}{{ icon('bag') }}<small>{{ p.subcategoria }}</small>{% endif %}</div>
+{% endmacro %}
+{% macro detalle(filas,editar=false) %}
+{% for p in filas %}
+<div class="linea">
+{{ imagen(p) }}
+<div><strong>{{ p.nombre }} {{ p.marca }}</strong><small>{{ p.formato }} · {{ medir(p.contenido,p.unidad_base) }} · {{ p.precio_centavos|bs }}</small>
+<small>{{ p.cantidad }} × {{ medir(p.contenido,p.unidad_base) }} = {{ medir(p.cantidad*p.contenido,p.unidad_base) }}</small>
+{% if editar %}<form method="post">{{ token() }}<input type="hidden" name="id" value="{{ p.id }}">
+<button name="accion" value="menos" aria-label="Disminuir" {% if p.cantidad==1 %}disabled{% endif %}>−</button>{{ p.cantidad }}<button name="accion" value="mas" aria-label="Aumentar">+</button>
+<button name="accion" value="quitar" aria-label="Eliminar {{ p.nombre }}">{{ icon('trash') }}</button></form>{% endif %}</div><b>{{ p.subtotal|bs }}</b>
+</div>{% endfor %}
+{% endmacro %}
+{% macro importes(sub,env,total) %}
+<p class="par">Subtotal <b>{{ sub|bs }}</b></p><p class="par">Envío <b>{{ env|bs }}</b></p>
+<h2 class="par">Total <span>{{ total|bs }}</span></h2>
+{% endmacro %}
+{% block contenido %}
+<section class="tienda">
+<div class="par"><h1>{{ titulo }}</h1><a class="link" href="{{ '/mercado' if request.path=='/pedidos' else '/pedidos' }}">{{ icon('box') }}{{ 'Mercado' if request.path=='/pedidos' else 'Mis pedidos' }}</a></div>
+<p class="nota">Simulación académica · Precios referenciales en Bs</p>
+{% block tienda %}{% endblock %}
+</section>
+{% endblock %}

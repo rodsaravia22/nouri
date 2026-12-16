@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{% include 'pwa.html' %}
+<title>{{ 'Crear cuenta' if registro else 'Iniciar sesión' }} · Nouri</title>
+<link rel="stylesheet" href="/static/nouri.css"><link rel="stylesheet" href="/static/beta.css">
+</head>
+<body class="acceso">
+<div id="apertura" aria-hidden="true"><strong>nouri<span>.</span></strong><i></i></div>
+<div class="portada">
+  <div class="bienvenida"><div class="logo">nouri<span>.</span></div><h1>Tu mercado,<br>tu cocina,<br>tu tiempo.</h1></div>
+  <form method="post" class="cuenta">
+    <div class="logo">nouri<span>.</span></div>
+    <h2>{{ 'Crea tu cuenta' if registro else 'Te damos la bienvenida' }}</h2>
+    <p>{{ 'Siete días gratis sin tarjeta, con envío de Bs 15. Después necesitas Nouri Plus por USD 4 al mes, con envío de Bs 5. Simulación universitaria sin cobros.' if registro else 'Inicia sesión para entrar a tu cocina.' }}</p>
+    {% for mensaje in get_flashed_messages() %}<p role="alert">{{ mensaje }}</p>{% endfor %}
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    {% if registro %}<label>Nombre<input name="nombre" autocomplete="name" maxlength="60" required value="{{ request.form.nombre }}"></label>{% endif %}
+    <label>Correo electrónico<input name="correo" type="email" maxlength="254" required autocomplete="username" value="{{ request.form.correo }}" placeholder="nombre@ejemplo.com"></label>
+    <label>Contraseña<input name="clave" type="password" maxlength="128" required autocomplete="{{ 'new-password' if registro else 'current-password' }}" {% if registro %}minlength="15" placeholder="Mínimo 15 caracteres"{% endif %}></label>
+    {% if registro %}<label>Confirmar contraseña<input name="repetir" type="password" required autocomplete="new-password"></label>{% endif %}
+    <button type="button" class="link" id="ver">Mostrar contraseña</button>
+    <button class="btn">{{ 'Crear cuenta' if registro else 'Iniciar sesión' }}</button>
+    <p>{{ '¿Ya tienes una cuenta?' if registro else '¿Primera vez en Nouri?' }} <a class="link" href="{{ '/login' if registro else '/registro' }}">{{ 'Iniciar sesión' if registro else 'Crear cuenta' }}</a></p>
+  </form>
+</div>
+<script src="/static/acceso.js"></script>
+</body></html>

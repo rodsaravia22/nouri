@@ -1,0 +1,51 @@
+{% from 'ui.html' import icon, simbolos, foto %}
+<!doctype html>
+<html lang="es-BO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#234D38">
+  {% include 'pwa.html' %}
+<title>{{ titulo|default(activo|capitalize) }} · Nouri</title>
+  <link rel="stylesheet" href="/static/nouri.css">
+  <link rel="stylesheet" href="/static/beta.css">
+  {% if activo in ("recetas","planificador") %}<link rel="stylesheet" href="/static/cocina.css">{% endif %}
+  <script src="/static/app.js" defer></script>
+  {% if activo=='mercado' or titulo=='Lista de compras' %}<link rel="stylesheet" href="/static/mercado.css">{% endif %}
+</head>
+<body>
+<div id="apertura" aria-hidden="true"><strong>nouri<span>.</span></strong><i></i></div>
+{{ simbolos() }}
+<aside>
+  <a class="logo" href="/">nouri<span>.</span></a>
+  <nav aria-label="Principal">
+    {% for clave, etiqueta, dibujo in [('inicio','Inicio','home'),('despensa','Despensa','pantry'),('recetas','Recetas','chef'),('planificador','Planificador','calendar'),('mercado','Mercado','bag')] %}
+    <a href="{{ '/' if clave=='inicio' else '/'+clave }}" {% if activo==clave %}aria-current="page"{% endif %}>{{ icon(dibujo) }}{{ etiqueta }}</a>
+    {% endfor %}
+  </nav>
+  <div class="extra">
+    <a href="/perfil"><span class="avatar">{{ g.usuario.nombre[0]|upper }}</span>Mi perfil</a>
+    {% if g.usuario.rol=='admin' %}<a href="/admin">{{ icon('box') }}Administración</a>{% endif %}
+    <a href="/carrito">{{ icon('cart') }}Mi carrito <b>{{ carrito }}</b></a>
+    <a href="/pedidos">{{ icon('box') }}Mis pedidos</a>
+  </div>
+  <p class="lema">{{ icon('leaf') }}Tu mercado,<br>tu cocina, tu tiempo.</p>
+</aside>
+<main>
+  <header>
+    <a class="logo" href="/">nouri<span>.</span></a>
+    <div class="fecha">{{ icon('calendar') }}{{ fecha }}</div>
+    <a class="round" href="/avisos" aria-label="Notificaciones, {{ pendientes }} sin leer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 10a7 7 0 0 1 14 0q0 5 2 7H3q2-2 2-7M9 20q3 3 6 0"/></svg>{% if pendientes %}<b>{{ pendientes }}</b>{% endif %}</a>
+    <a class="round" href="/carrito" aria-label="Carrito, {{ carrito }} productos">{{ icon('cart') }}{% if carrito %}<b>{{ carrito }}</b>{% endif %}</a>
+    <a class="avatar" href="/perfil" aria-label="Mi perfil">{{ g.usuario.nombre[0]|upper }}</a>
+  </header>
+  {% if ultimo and request.path!='/avisos' %}<a hidden class="emergente" href="/avisos" data-aviso="{{ ultimo.id }}" role="status">{{ ultimo.mensaje }}</a>{% endif %}
+  {% for mensaje in get_flashed_messages() %}
+    <div class="aviso" role="status">{{ icon('check') }}{{ mensaje }}</div>
+  {% endfor %}
+  {% if activo!='perfil' or request.endpoint!='perfil.perfil' %}{% include 'push.html' %}{% endif %}
+  {% block contenido %}{% endblock %}
+  <footer>Tu mercado, tu cocina, tu tiempo.</footer>
+</main>
+</body>
+</html>

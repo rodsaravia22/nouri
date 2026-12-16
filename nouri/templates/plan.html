@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% macro campos() %}
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+<input type="hidden" name="plan" value="{{ actual.id if actual else 0 }}">
+<input type="hidden" name="inicio" value="{{ inicio }}">
+<input type="hidden" name="dias" value="{{ dias }}">
+{% endmacro %}
+{% block contenido %}
+<div class="cocina">
+<div class="linea"><h1>Planificador</h1><a class="btn" href="/lista">{{ icon('bag') }} Lista del plan activo</a></div>
+<p>Una comida por día. Planificar no descuenta alimentos de tu despensa.</p>
+<form class="herramientas">
+<label>Inicio<input required type="date" name="inicio" value="{{ inicio }}"></label>
+<label>Duración<select name="dias">{% for n in [7,30] %}<option {% if n==dias %}selected{% endif %} value="{{ n }}">{{ n }} días</option>{% endfor %}</select></label>
+{% if request.args.get('receta') %}<input type="hidden" name="receta" value="{{ rid }}"><input type="hidden" name="tandas" value="{{ tandas }}">{% endif %}
+<button class="btn">Ver calendario</button>
+</form>
+{% if guardados %}<details><summary>Planes guardados</summary>{% for g in guardados %}<a class="link" href="?inicio={{ g.inicio }}&dias={{ g.duracion }}">{{ g.inicio }} · {{ g.duracion }} días {{ '· activo' if g.activo }}</a> {% endfor %}</details>{% endif %}
+<div class="linea"><h2>{{ 'Plan semanal' if dias==7 else 'Plan mensual' }} <small>{{ comidas|length }} de {{ dias }}</small></h2>
+{% if plan and plan.activo %}<strong>Plan activo</strong>{% else %}<form method="post">{{ campos() }}<button class="link" name="accion" value="activar">Activar este plan</button></form>{% endif %}</div>
+{% if not comidas %}<p>Aún no hay comidas. Elige una fecha y guarda tu primera receta.</p>{% endif %}
+{% if dias==30 and g.plus %}<form method="post">{{ campos() }}<button class="btn" name="accion" value="completar">Plus · Completar días libres según mi despensa</button></form>{% endif %}
+<form id="elegir" class="card herramientas" method="post">
+{{ campos() }}
+<label>Fecha<select name="fecha">{% for dia,texto in fechas.items() %}<option value="{{ dia }}" {% if dia==seleccion %}selected{% endif %}>{{ texto }}{{ ' · ' ~ comidas[dia].nombre if dia in comidas }}</option>{% endfor %}</select></label>
+<label>Receta y porciones base<select required name="receta"><option value="">Elige una receta</option>{% for r in recetas %}<option value="{{ r.id }}" {% if rid==r.id %}selected{% endif %}>{{ r.nombre }} · {{ r.porciones }} pers.</option>{% endfor %}</select></label>
+<label>Multiplicar por<select name="tandas">{% for n in range(1,7) %}<option {% if n==tandas %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+<button name="accion" value="guardar" class="btn">Guardar comida</button>
+<small>Guardar activa el plan y reemplaza la comida de esa fecha. Los demás planes se conservan.</small>
+</form>
+<div class="calendario">
+{% for dia,texto in fechas.items() %}{% set comida=comidas.get(dia) %}
+<div class="card dia {{ 'elegido' if seleccion==dia }}"><strong>{{ texto }}</strong>
+{% if comida %}
+<a href="/recetas/{{ comida.receta_id }}?tandas={{ comida.tandas }}"><span aria-hidden="true">{{ comida.icono }}</span>{{ comida.nombre }}<small>{{ comida.tandas*comida.porciones }} pers.</small></a>
+{% endif %}
+<div class="linea"><a class="link" aria-label="{{ 'Cambiar' if comida else 'Añadir' }} {{ texto }}" href="?inicio={{ inicio }}&dias={{ dias }}&fecha={{ dia }}#elegir">{{ 'Cambiar' if comida else '+ Añadir' }}</a>
+{% if comida and plan.activo %}<form method="post">{{ campos() }}<input type="hidden" name="fecha" value="{{ dia }}"><button name="accion" value="quitar" aria-label="Quitar {{ texto }}">{{ icon('trash') }}</button></form>{% endif %}</div>
+</div>{% endfor %}</div></div>
+{% endblock %}
