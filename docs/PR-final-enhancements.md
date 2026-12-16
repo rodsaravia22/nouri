@@ -1,10 +1,5 @@
-# feat: Nouri Plus, cancelaciones, notificaciones y 200 recetas
+# Integración de Plus y recetario · PR #6
 
-Origen `feature/final-enhancements` → destino `develop`. Borrador para revisión humana.
+[PR #6](https://github.com/rodsaravia22/nouri/pull/6) integrado en develop mediante d3aa154 desde `feature/final-enhancements`. Incorporó períodos, cancelación, bandeja, planificación asistida, caducidad por lote y 200 recetas. Los PR #7 y #8 completaron el esquema v10 y ajustaron vigencia, envío y Web Push.
 
-- Migraciones v8 y v9 con respaldo y prueba de reversión. Mantiene tarifas históricas y datos de usuario.
-- Nouri Plus simulado, beneficios por cuenta, envío de Bs 5 o Bs 15, cancelación antes de salida y bandeja privada.
-- 200 recetas con estimación energética, caducidad opcional por lote, 886 asignaciones WebP y caché pública v3.
-- SQLite 3.37.2, 103 pruebas aprobadas. Ver VALIDATION.md para capturas y limitaciones.
-
-Revisar el reintento v7 → v8 → v9 en una copia, dos titulares, vencimiento de Plus, restricciones de cancelación y recepción única. Verificar el registro docs/fotos.csv, dispositivos físicos y espacio en PythonAnywhere. No desplegar antes de revisar DEPLOY.md.
+La [especificación](../SPECIFY.md) recoge RF33–40. Consultar [validación](../VALIDATION.md) y [notas de entrega](RELEASE-v1.0.0.md).

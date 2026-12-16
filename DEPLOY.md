@@ -1,6 +1,6 @@
 # Operación de Nouri · v1.0.0
 
-El cierre de la versión no requiere cambios en SQLite v10, claves, configuración WSGI ni código de producción. Las instrucciones de actualización solo se usan ante un despliegue autorizado. No repetir la migración ni volver a generar secretos.
+[Nouri en PythonAnywhere](https://rodsaravia.pythonanywhere.com/) usa HTTPS, Python 3.12 y esquema v10 compatible con SQLite 3.37.2. El cierre de la versión no requiere cambios en SQLite v10, claves, configuración WSGI ni código de producción. Las instrucciones de actualización solo se usan ante un despliegue autorizado. No repetir la migración ni volver a generar secretos.
 
 ## Cloudflare
 
@@ -8,7 +8,7 @@ El Worker **nouri-notificaciones** ejecuta un Cron Trigger `* * * * *` cada minu
 
 1. En Workers & Pages → nouri-notificaciones → Settings → Variables and Secrets comprobar que existe el **Secret** cifrado `NOURI_TAREA`. En PythonAnywhere, el proceso WSGI debe recibir el mismo valor desde la configuración privada. Mantener el secreto existente. No copiarlo a Git, al navegador, al código del Worker ni a los registros.
 2. En Settings → Triggers comprobar que existe un único [Cron Trigger](https://developers.cloudflare.com/workers/configuration/cron-triggers/) por minuto. Usar el controlador scheduled. No se necesita una ruta pública de activación.
-3. El ejemplo anterior usaba `redirect: "error"`, opción que puede fallar antes de enviar la petición en fechas de compatibilidad sin soporte para ella. La corrección de referencia usa `redirect: "manual"` y la URL canónica sin barra final. Tratar cualquier 3xx como error de configuración. No seguir Location con el secreto ni reenviar el encabezado a otro destino. Ver [modos de redirección de Workers](https://developers.cloudflare.com/workers/runtime-apis/request/) y [gestión de secretos](https://developers.cloudflare.com/workers/configuration/secrets/).
+3. El Worker de referencia usa `redirect: "manual"` y la URL canónica sin barra final. Tratar cualquier 3xx como error de configuración. No seguir Location con el secreto ni reenviar el encabezado a otro destino. Ver [modos de redirección de Workers](https://developers.cloudflare.com/workers/runtime-apis/request/) y [gestión de secretos](https://developers.cloudflare.com/workers/configuration/secrets/).
 
 Ejemplo de referencia para revisión o recuperación. No sustituir un Worker activo que ya funciona.
 
@@ -33,7 +33,7 @@ El usuario confirmó la ejecución cada minuto con HTTP 204 y la recepción auto
 
 ## Procedimiento de actualización desde v10
 
-Solo con revisión, merge y autorización de despliegue. No hay migración de esquema, cambio de dependencias ni rotación de VAPID. Conservar el Worker nouri-notificaciones, su secreto y su programación. Usar una misma consola Bash sin trazas de credenciales. Detenerse ante cualquier error.
+Solo después de integrar, etiquetar y autorizar el despliegue. Este procedimiento requiere un checkout limpio en main. Si el servidor usa otra rama, detenerse y preparar el cambio por separado. No hay migración de esquema, cambio de dependencias ni rotación de VAPID. Conservar el Worker nouri-notificaciones, su secreto y su programación. Usar una misma consola Bash sin trazas de credenciales. Detenerse ante cualquier error.
 
 ## 1. Verificar destino y cuota
 
@@ -55,10 +55,12 @@ test "$NOURI_HTTPS" = 1
 test "${#NOURI_SECRET}" -ge 32
 test -r "$NOURI_VAPID_FILE"
 test "${#NOURI_TAREA}" -ge 40
-test "$(git branch --show-current)" = develop
+test "$(git branch --show-current)" = main
 test -z "$(git status --porcelain)"
-git fetch origin develop
-export DESTINO=$(git rev-parse origin/develop)
+git fetch origin main refs/tags/v1.0.0:refs/tags/v1.0.0
+DESTINO=$(git rev-parse --verify "refs/tags/v1.0.0^{commit}")
+export DESTINO
+git merge-base --is-ancestor "$DESTINO" origin/main
 git merge-base --is-ancestor HEAD "$DESTINO"
 git log -1 --oneline "$DESTINO"
 git diff --stat HEAD "$DESTINO"
