@@ -30,7 +30,7 @@ Las asignaciones corresponden al registro SDD. Los grupos sin atribución indivi
 | A10 | Consultar catálogo y operar lotes en móvil | P04, RF02 | despensa, plantillas, CSS y JS | Alejandro Jimenez | A09 | test_busqueda y recorrido de Chrome | Completada |
 | A11 | Preparar lectura culinaria y recepción por ficha | P05, RF03, RF09 | catalogo.py | Alejandro Jimenez | A09 | test_contratos | Completada |
 
-A06 presenta la sugerencia cuando hay coincidencias y enlaza la lista calculada por J03. M01 aplica el precio de cada presentación completa. I01 reúne la regresión sobre la integración de develop y los recorridos documentados. R01 cubre la preparación y la solicitud de revisión del [PR #9](https://github.com/rodsaravia22/nouri/pull/9). La aprobación corresponde al revisor.
+A06 presenta la sugerencia cuando hay coincidencias y enlaza la lista calculada por J03. M01 aplica el precio de cada presentación completa. I01 reúne la regresión sobre la integración de develop y los recorridos documentados. R01 cubre la preparación y la solicitud de revisión del [PR #9](https://github.com/rodsaravia22/nouri/pull/9). La instalación limpia y las 118 pruebas aprobadas constan en [VALIDATION.md](VALIDATION.md). Diego Toro aprobó la revisión e1b6b66.
 
 ## Cuentas, PWA y administración · RF11–RF32
 
@@ -55,9 +55,13 @@ Dependencia de los módulos integrados. Verificación en test_beta, test_sqlite 
 - [x] Preparar release/v1.0.0 desde 5845a9b, repetir instalación y regresión y solicitar revisión hacia main.
 - [x] Comprobar HTTPS en PythonAnywhere. Registrar el reporte del usuario sobre iPhone, laptop, recepción automática y Cloudflare Workers cada minuto con HTTP 204.
 
-## Controles sin evidencia de cierre
+## Cierre de GitFlow · 16 de diciembre de 2026
 
-- [ ] Obtener aprobación humana del último commit del PR #9 y revisar los controles de GitHub.
-- [ ] Tras la aprobación, integrar en main y devolver los ajustes a develop según [GitFlow](PLAN.md).
-- [ ] Verificar el commit integrado antes de etiquetar v1.0.0 y publicar la versión.
-- [ ] Verificar Android físico y cuota libre remota. No hay constancia de estos controles.
+- [x] R01 · Verificar la instalación, la regresión y la solicitud de revisión del PR #9. GitHub registra la aprobación de Diego Toro y la integración en main mediante d1d1092.
+- [x] Incorporar d1d1092 en develop por avance rápido y comparar su contenido con la revisión aprobada.
+
+La [etiqueta v1.0.0](https://github.com/rodsaravia22/nouri/tree/v1.0.0) identifica el código y la documentación de entrega. La [publicación oficial](https://github.com/rodsaravia22/nouri/releases/tag/v1.0.0) reúne las notas y el enlace a la aplicación.
+
+## Límites de la validación
+
+No hay evidencia de una prueba física en Android ni de la cuota libre del alojamiento. La cuota se comprueba antes de un nuevo despliegue según [DEPLOY.md](DEPLOY.md).

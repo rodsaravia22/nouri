@@ -2,9 +2,9 @@
 
 ## Cierre por GitFlow · v1.0.0
 
-La rama release/v1.0.0 parte de 5845a9b en develop, con los PR #1 a #8 integrados. El alcance del cierre es documental. El [PR #9](https://github.com/rodsaravia22/nouri/pull/9) solicita revisión hacia main. La aprobación del PR #8 corresponde únicamente a esa entrega.
+La rama `release/v1.0.0` partió de `5845a9b` en develop, con los PR #1 a #8 integrados. Diego Toro aprobó el último commit de esa rama, `e1b6b66`, e integró el [PR #9](https://github.com/rodsaravia22/nouri/pull/9) en main el 16 de diciembre de 2026. Develop avanzó hasta el mismo commit de integración, `d1d1092`.
 
-Tras la revisión humana del último commit de la rama de release, comprobar que la base siga siendo main y que no existan conflictos ni controles pendientes. Conservar el historial con merge commit, devolver a develop los ajustes de cierre y etiquetar el commit integrado en main. Comprobar ambos historiales antes de publicar las notas. Mantener las ramas y la base de producción intactas.
+Las correcciones de cierre se integran mediante un PR documental hacia main. Develop incorpora el mismo historial por avance rápido. La etiqueta [v1.0.0](https://github.com/rodsaravia22/nouri/releases/tag/v1.0.0) identifica la revisión final de main. La publicación en GitHub es independiente del despliegue en PythonAnywhere.
 
 ## Arquitectura del esquema v10
 
